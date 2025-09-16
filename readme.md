@@ -1,5 +1,6 @@
 # DIGITAL WHITEBOARD
-> Outline a brief description of your project.
+> We are creating a digital whiteboard that allows a user to collaborate with others 
+  and use various fonts, colors and tools on the whiteboard.
 > Live demo [_here_](https://www.example.com). <!-- If you have the project hosted somewhere, include the link here. -->
 
 ## Table of Contents
@@ -17,11 +18,13 @@
 
 
 ## General Information
-- Provide general information about your project here.
-- What problem does it (intend to) solve?
-- What is the purpose of your project?
-- Why did you undertake it?
-<!-- You don't have to answer all the questions - just the ones relevant to your project. -->
+- Our team, Callisto, is made up of Angelica Barrientos, Megan Botha, Mason Meinscher, Julia Macron and Oscar Gucwa.
+- This project is a digital whiteboard that will let users create, share and save 
+  whiteboards as well as use several tools to draw, write and erase what is written on the whiteboard.
+- We are making this digital whiteboard to help people who are in the education field, specifically math and 
+  computer science students so they can work together onn problems or general school activities.
+- We hope that students who use our project will be able to study and work together smoothly and collaborate to solve problems.
+  We hope that with this app students can improve their knowledge and grades.
 
 
 ## Technologies Used
