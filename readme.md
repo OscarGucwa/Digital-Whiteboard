@@ -28,16 +28,20 @@
 
 
 ## Technologies Used
-- Tech 1 - version 1.0
-- Tech 2 - version 2.0
-- Tech 3 - version 3.0
+- Frontend: HTML5 Canvas with Flutter
+- Backend: MongoDB with OAuth2
+- Collaboration: WebSockets with Node.js and Operational Transforms
 
 
 ## Features
 List the ready features here:
-- Awesome feature 1
-- Awesome feature 2
-- Awesome feature 3
+- Tools: Ability to write on a white background with different markers, pens, pencils
+- Eraser: Ability to erase markings on the background
+- Create whiteboard: Ability to create, save, and share whiteboards with other students
+- Summary: Ability to use AI to summerize the session
+- Tutoring: Ability to use AI to help solve problems in detail
+- Files: Ability to sort whiteboards into files to organize them
+- History: Ability to get a history of the whiteboard's versions
 
 
 ## Screenshots
@@ -59,7 +63,7 @@ Provide various use cases and code examples here.
 
 
 ## Project Status
-Project is: _in progress_ / _complete_ / _no longer being worked on_. If you are no longer working on it, provide reasons why.
+Project is: in progress
 
 
 ## Room for Improvement
