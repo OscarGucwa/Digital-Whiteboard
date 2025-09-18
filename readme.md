@@ -36,18 +36,18 @@
 ## Features
 List the ready features here:
 - Tools: Ability to write on a white background with different markers, pens, pencils. As a student, I can write and draw on the 
-whiteboard with different tools in order to solve problems and share my thought process clearly.
+  whiteboard with different tools in order to solve problems and share my thought process clearly.
 - Eraser: Ability to erase markings on the background. As a student, I can erase mistakes on the whiteboard in order to correct my 
-work and keep the board clear for collaboration.
+  work and keep the board clear for collaboration.
 - Create whiteboard: Ability to create, save, and share whiteboards with other students
 - Summary: Ability to use AI to summerize the session. As a student, I can use AI to summarize a session in order to quickly review 
-key points from a collaborative session.
+  key points from a collaborative session.
 - Tutoring: Ability to use AI to help solve problems in detail. As a tutor, I can collaborate on a shared whiteboard with students 
-in real time in order to provide step-by-step guidance during lessons.
+  in real time in order to provide step-by-step guidance during lessons.
 - Files: Ability to sort whiteboards into files to organize them. As a student, I can organize my whiteboards into files in order to 
-keep my study materials structured by class or topic.
+  keep my study materials structured by class or topic.
 - History: Ability to get a history of the whiteboard's versions. As a student, I can view the history of my whiteboards in order to 
-revisit past work and track changes.
+  revisit past work and track changes.
 
 
 ## Screenshots
