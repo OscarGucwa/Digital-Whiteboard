@@ -1,4 +1,5 @@
 # DIGITAL WHITEBOARD
+![Icon!](icon.ico)
 > We are creating a digital whiteboard that allows a user to collaborate with others 
   and use various fonts, colors and tools on the whiteboard.
 > Live demo [_here_](https://www.example.com). <!-- If you have the project hosted somewhere, include the link here. -->
