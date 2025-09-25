@@ -1,4 +1,4 @@
-> For maintenance in Bitbucket that isn't logged in Jira.
+> For maintenance in Bitbucket that isn't logged in Jira (the assignee is different than the one to do Bitbucket work).
 # Sept. 25, 2025
 - Julia Macron
     - Set development_branch to the development branch, since it was locked to main before.
