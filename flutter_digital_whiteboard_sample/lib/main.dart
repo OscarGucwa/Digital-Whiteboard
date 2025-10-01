@@ -210,12 +210,14 @@ class ImageContent extends PaintContent {
 
 
 class StickyNote{
+  final int id;
   Offset position;
   Size size;
   Color color;
   String text;
   bool selected;
   StickyNote({
+    required this.id,
     required this.position,
     required this.size,
     required this.color,
@@ -287,6 +289,7 @@ class _StickyNoteWidget extends StatefulWidget{
 
 class _StickyNoteWidgetState extends State<_StickyNoteWidget> {
   late final TextEditingController _controller;
+  final FocusNode _focusNode = FocusNode();
 
   final List<Color> _palette = [
     Colors.amberAccent,
@@ -314,6 +317,7 @@ class _StickyNoteWidgetState extends State<_StickyNoteWidget> {
   @override
   void dispose(){
     _controller.dispose();
+    _focusNode.dispose();
     super.dispose();
   }
 
@@ -340,91 +344,98 @@ class _StickyNoteWidgetState extends State<_StickyNoteWidget> {
   Widget build(BuildContext context) {
     final note = widget.note;
 
-    return Material(
-      color: Colors.transparent,
-      child: ConstrainedBox(
-        constraints: BoxConstraints(
-          minWidth: widget.minSize.width,
-          minHeight: widget.minSize.height,
-        ),
-        child: Container(
-          decoration: _boxDecoration(note.selected, note.color),
-          child: Column(
-            children: [
-              //Title bar - drag here
-              GestureDetector(
-                behavior: HitTestBehavior.translucent,
-                onTapDown: (_) => widget.onTap(),
-                onPanUpdate: (d) {
-                  //screen delta -> board delta
-                  widget.onDragBoardDelta(Offset(d.delta.dx / widget.scale, d.delta.dy/ widget.scale));
-                },
-                child: Container(
-                  height: 32,
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: Row(
-                    children: [
-                      const Icon(Icons.drag_indicator, size: 16),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: Row(
-                            children: _palette
-                              .map((c) => _ColorDot(
-                                color: c,
-                                selected: c.value == note.color.value,
-                                onTap: () => widget.onColorChanged(c),
-                              ))
-                              .toList(),
+    return Listener(
+      onPointerDown: (_) => widget.onTap(),
+      child: Material(
+        color: Colors.transparent,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            minWidth: widget.minSize.width,
+            minHeight: widget.minSize.height,
+          ),
+          child: Container(
+            decoration: _boxDecoration(note.selected, note.color),
+            child: Column(
+              children: [
+                //Title bar - drag here
+                GestureDetector(
+                  behavior: HitTestBehavior.translucent,
+                  onTapDown: (_) => widget.onTap(),
+                  onPanUpdate: (d) {
+                    //screen delta -> board delta
+                    widget.onDragBoardDelta(Offset(d.delta.dx / widget.scale, d.delta.dy/ widget.scale));
+                  },
+                  child: Container(
+                    height: 32,
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.drag_indicator, size: 16),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              children: _palette
+                                .map((c) => _ColorDot(
+                                  color: c,
+                                  selected: c.value == note.color.value,
+                                  onTap: () => widget.onColorChanged(c),
+                                ))
+                                .toList(),
+                            ),
                           ),
                         ),
-                      ),
-                      IconButton(
-                        visualDensity: VisualDensity.compact,
-                        tooltip: 'Delete',
-                        icon: const Icon(Icons.delete_outline),
-                        onPressed: widget.onDelete,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              // Text area
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                  child: TextField(
-                    controller: _controller,
-                    maxLines: null,
-                    decoration: const InputDecoration(
-                      isCollapsed: true,
-                      border: InputBorder.none,
+                        IconButton(
+                          visualDensity: VisualDensity.compact,
+                          tooltip: 'Delete',
+                          icon: const Icon(Icons.delete_outline),
+                          onPressed: widget.onDelete,
+                        ),
+                      ],
                     ),
-                    style: const TextStyle(fontSize: 16, height: 1.25, fontWeight: FontWeight.w500),
-                    onChanged: widget.onTextChanged,
-                    onTap: widget.onTap,
                   ),
                 ),
-              ),
-              //Resize handle - bottom-right
-              Align(
-                alignment: Alignment.bottomRight,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onPanUpdate: (d) {
-                    widget.onResizeBoardDelta(Offset(d.delta.dx/widget.scale, d.delta.dy/widget.scale));
-                  },
-                  child: const Padding(
-                    padding: EdgeInsets.all(6.0),
-                    child: Icon(Icons.open_in_full, size: 16),
+                // Text area
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    child: TextField(
+                      focusNode: _focusNode,
+                      controller: _controller,
+                      maxLines: null,
+                      decoration: const InputDecoration(
+                        isCollapsed: true,
+                        border: InputBorder.none,
+                      ),
+                      style: const TextStyle(fontSize: 16, height: 1.25, fontWeight: FontWeight.w500),
+                      onChanged: widget.onTextChanged,
+                      onTap: () {
+                        widget.onTap();
+                        _focusNode.requestFocus();
+                      },
+                    ),
                   ),
                 ),
-              ),
-            ],
+                //Resize handle - bottom-right
+                Align(
+                  alignment: Alignment.bottomRight,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onPanUpdate: (d) {
+                      widget.onResizeBoardDelta(Offset(d.delta.dx/widget.scale, d.delta.dy/widget.scale));
+                    },
+                    child: const Padding(
+                      padding: EdgeInsets.all(6.0),
+                      child: Icon(Icons.open_in_full, size: 16),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
-      )
+        )
+      ),
     );
   }
 }
@@ -667,46 +678,64 @@ class _MyHomePageState extends State<MyHomePage> {
                         // Sticky notes overlay — only captures events where a note exists.
                         ...List.generate(_notes.length, (i) {
                           final note = _notes[i];
-                          final r = _toScreenRect(note); // screen-space rect
+                          
 
-                          return Positioned(
-                            left: r.left,
-                            top: r.top,
-                            width: r.width,
-                            height: r.height,
-                            child: _StickyNoteWidget(
-                              note: note,
-                              minSize: const Size(_noteMinW, _noteMinH),
-                              scale: _currentScale,
-                              onTap: () {
-                                setState(() {
-                                  for (final n in _notes) n.selected = false;
-                                  note.selected = true;
-                                });
-                                _bringNoteToFront(i);
-                              },
-                              onDragBoardDelta: (delta) {
-                                setState(() {
-                                  final newX = (note.position.dx + delta.dx)
-                                      .clamp(0.0, boardWidth - note.size.width);
-                                  final newY = (note.position.dy + delta.dy)
-                                      .clamp(0.0, boardHeight - note.size.height);
-                                  note.position = Offset(newX, newY);
-                                });
-                              },
-                              onResizeBoardDelta: (delta) {
-                                setState(() {
-                                  final newW = (note.size.width + delta.dx)
-                                      .clamp(_noteMinW, boardWidth - note.position.dx);
-                                  final newH = (note.size.height + delta.dy)
-                                      .clamp(_noteMinH, boardHeight - note.position.dy);
-                                  note.size = Size(newW, newH);
-                                });
-                              },
-                              onColorChanged: (c) => setState(() => note.color = c),
-                              onDelete: () => setState(() => _notes.removeAt(i)),
-                              onTextChanged: (t) => setState(() => note.text = t),
-                            ),
+                          return StatefulBuilder(
+                            key: ValueKey('note-host-${note.id}'),
+                            builder: (context, localSetState) {
+                              Rect _toScreenRect(StickyNote n) {
+                                final boardRect = Rect.fromLTWH(n.position.dx,n.position.dy,n.size.width,n.size.height);
+                                return MatrixUtils.transformRect(_transformationController.value, boardRect);
+                              }
+                              final r = _toScreenRect(note); // screen-space rect
+
+                              double boardWidth = constraints.maxWidth;
+                              double boardHeight = constraints.maxHeight;
+
+                              return Positioned(
+                                left: r.left,
+                                top: r.top,
+                                width: r.width,
+                                height: r.height,
+                                child: RepaintBoundary(
+                                  child: _StickyNoteWidget(
+                                    key: ValueKey('note-${note.id}'),
+                                    note: note,
+                                    minSize: const Size(_noteMinW, _noteMinH),
+                                    scale: _currentScale,
+                                    onTap: () {
+                                      setState(() {
+                                        for (final n in _notes) n.selected = false;
+                                        note.selected = true;
+                                      });
+                                      _bringNoteToFront(i);
+                                    },
+                                    onDragBoardDelta: (delta) {
+                                      //only this note re-renders
+                                      setState(() {
+                                        final newX = (note.position.dx + delta.dx)
+                                            .clamp(0.0, boardWidth - note.size.width);
+                                        final newY = (note.position.dy + delta.dy)
+                                            .clamp(0.0, boardHeight - note.size.height);
+                                        note.position = Offset(newX, newY);
+                                      });
+                                    },
+                                    onResizeBoardDelta: (delta) {
+                                      setState(() {
+                                        final newW = (note.size.width + delta.dx)
+                                            .clamp(_noteMinW, boardWidth - note.position.dx);
+                                        final newH = (note.size.height + delta.dy)
+                                            .clamp(_noteMinH, boardHeight - note.position.dy);
+                                        note.size = Size(newW, newH);
+                                      });
+                                    },
+                                    onColorChanged: (c) => setState(() => note.color = c),
+                                    onDelete: () => setState(() => _notes.removeAt(i)),
+                                    onTextChanged: (t) => setState(() => note.text = t),
+                                  ),
+                                ),
+                              );
+                            }
                           );
                         }),
                       ],
@@ -738,11 +767,14 @@ class _MyHomePageState extends State<MyHomePage> {
     return (s == 0)? 1.0 : s;
   }
 
+  int _nextNoteId = 0;
+
   void _addStickyNote() {
     setState(() {
       for (final n in _notes) n.selected=false;
       _notes.add(
         StickyNote(
+          id: _nextNoteId++,
           position: const Offset(60,60), //board coords
           size: const Size(220,160),
           color: Colors.amber.shade200,
