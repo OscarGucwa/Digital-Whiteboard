@@ -20,8 +20,6 @@ import 'package:http/http.dart' as http;
 
 //import 'test_data.dart'; //required to put predefined "test lines" on the white board
 
-import 'package:flutter/rendering.dart' show MatrixUtils;
-
 Future<ui.Image> _getImage(String path) async {
   final Completer<ImageInfo> completer = Completer<ImageInfo>();
   final NetworkImage img = NetworkImage(path);
@@ -448,7 +446,7 @@ class _StickyNoteWidgetState extends State<_StickyNoteWidget> {
                               children: _palette
                                 .map((c) => _ColorDot(
                                   color: c,
-                                  selected: c.value == note.color.value,
+                                  selected: c.toARGB32() == note.color.toARGB32(),
                                   onTap: () => widget.onColorChanged(c),
                                 ))
                                 .toList(),
@@ -765,16 +763,6 @@ void initState() {
               Expanded(
                 child: LayoutBuilder(
                   builder: (BuildContext context, BoxConstraints constraints) {
-                    // The DrawingBoard uses these raw constraints as "board" size.
-                    final boardWidth = constraints.maxWidth;
-                    final boardHeight = constraints.maxHeight;
-
-                    // Helper to transform a board-space rect to screen-space rect
-                    Rect _toScreenRect(StickyNote n) {
-                      final boardRect = Rect.fromLTWH(n.position.dx, n.position.dy, n.size.width, n.size.height);
-                      return MatrixUtils.transformRect(_transformationController.value, boardRect);
-                    }
-
                     return Stack(
                       children: [
                         // Drawing board stays at the bottom
@@ -840,11 +828,11 @@ void initState() {
                           return StatefulBuilder(
                             key: ValueKey('note-host-${note.id}'),
                             builder: (context, localSetState) {
-                              Rect _toScreenRect(StickyNote n) {
+                              Rect toScreenRect(StickyNote n) {
                                 final boardRect = Rect.fromLTWH(n.position.dx,n.position.dy,n.size.width,n.size.height);
                                 return MatrixUtils.transformRect(_transformationController.value, boardRect);
                               }
-                              final r = _toScreenRect(note); // screen-space rect
+                              final r = toScreenRect(note); // screen-space rect
 
                               double boardWidth = constraints.maxWidth;
                               double boardHeight = constraints.maxHeight;
@@ -862,7 +850,7 @@ void initState() {
                                     scale: _currentScale,
                                     onTap: () {
                                       setState(() {
-                                        for (final n in _notes) n.selected = false;
+                                        for (final n in _notes) {n.selected = false;}
                                         note.selected = true;
                                       });
                                       _bringNoteToFront(i);
@@ -928,7 +916,7 @@ void initState() {
 
   void _addStickyNote() {
     setState(() {
-      for (final n in _notes) n.selected=false;
+      for (final n in _notes) {n.selected=false;}
       _notes.add(
         StickyNote(
           id: _nextNoteId++,
