@@ -145,6 +145,8 @@ class ApiStore implements WhiteboardStore {
   }
 }
 
+
+
 /// Custom drawn triangles
 class Triangle extends PaintContent {
   Triangle();
@@ -273,6 +275,237 @@ class ImageContent extends PaintContent {
   }
 }
 
+
+class StickyNote{
+  final int id;
+  Offset position;
+  Size size;
+  Color color;
+  String text;
+  bool selected;
+  StickyNote({
+    required this.id,
+    required this.position,
+    required this.size,
+    required this.color,
+    required this.text,
+    this.selected = false,
+  });
+}
+
+class _ColorDot extends StatelessWidget{
+  final Color color;
+  final bool selected;
+  final VoidCallback onTap;
+  const _ColorDot({
+    required this.color, 
+    required this.selected, 
+    required this.onTap
+  });
+  
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          width: 18,
+          height: 18,
+          decoration: BoxDecoration(
+            color: color,
+            shape: BoxShape.circle,
+            border: Border.all(
+              color: selected ? Colors.black87 : Colors.black26,
+              width: selected ? 1.5 : 1,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _StickyNoteWidget extends StatefulWidget{
+  final StickyNote note;
+  final Size minSize;
+  final double scale;
+  final VoidCallback onTap;
+  final ValueChanged<Offset> onDragBoardDelta;
+  final ValueChanged<Offset> onResizeBoardDelta;
+  final ValueChanged<Color> onColorChanged;
+  final VoidCallback onDelete;
+  final ValueChanged<String> onTextChanged;
+
+  const _StickyNoteWidget({
+    super.key,
+    required this.note,
+    required this.minSize,
+    required this.scale,
+    required this.onTap,
+    required this.onDragBoardDelta,
+    required this.onResizeBoardDelta,
+    required this.onColorChanged,
+    required this.onDelete,
+    required this.onTextChanged,
+  });
+
+  @override
+  State<_StickyNoteWidget> createState() => _StickyNoteWidgetState();
+}
+
+class _StickyNoteWidgetState extends State<_StickyNoteWidget> {
+  late final TextEditingController _controller;
+  final FocusNode _focusNode = FocusNode();
+
+  final List<Color> _palette = [
+    Colors.amberAccent,
+    Colors.lightGreenAccent,
+    Colors.lightBlueAccent,
+    Colors.pinkAccent,
+    Colors.limeAccent,
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.note.text);
+  }
+
+  @override
+  void didUpdateWidget(covariant _StickyNoteWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.note.text != widget.note.text &&
+      _controller.text != widget.note.text) {
+        _controller.text = widget.note.text;
+    }
+  }
+
+  @override
+  void dispose(){
+    _controller.dispose();
+    _focusNode.dispose();
+    super.dispose();
+  }
+
+  BoxDecoration _boxDecoration(bool selected, Color color) {
+    return BoxDecoration(
+      color: color,
+      borderRadius: BorderRadius.circular(10),
+      border: Border.all(
+        color: selected ? Colors.black.withValues(alpha: 0.6) : Colors.black26,
+        width: selected ? 1.5 : 1.0,
+      ),
+      boxShadow: [
+        BoxShadow(
+          blurRadius: selected ? 10 : 6,
+          spreadRadius: selected ? 1 : 0.5,
+          offset: const Offset(1,2),
+          color: Colors.black.withValues(alpha:0.15)
+        )
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final note = widget.note;
+
+    return Listener(
+      onPointerDown: (_) => widget.onTap(),
+      child: Material(
+        color: Colors.transparent,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            minWidth: widget.minSize.width,
+            minHeight: widget.minSize.height,
+          ),
+          child: Container(
+            decoration: _boxDecoration(note.selected, note.color),
+            child: Column(
+              children: [
+                //Title bar - drag here
+                GestureDetector(
+                  behavior: HitTestBehavior.translucent,
+                  onTapDown: (_) => widget.onTap(),
+                  onPanUpdate: (d) {
+                    //screen delta -> board delta
+                    widget.onDragBoardDelta(Offset(d.delta.dx / widget.scale, d.delta.dy/ widget.scale));
+                  },
+                  child: Container(
+                    height: 32,
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.drag_indicator, size: 16),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              children: _palette
+                                .map((c) => _ColorDot(
+                                  color: c,
+                                  selected: c.toARGB32() == note.color.toARGB32(),
+                                  onTap: () => widget.onColorChanged(c),
+                                ))
+                                .toList(),
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          visualDensity: VisualDensity.compact,
+                          tooltip: 'Delete',
+                          icon: const Icon(Icons.delete_outline),
+                          onPressed: widget.onDelete,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                // Text area
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    child: TextField(
+                      focusNode: _focusNode,
+                      controller: _controller,
+                      maxLines: null,
+                      decoration: const InputDecoration(
+                        isCollapsed: true,
+                        border: InputBorder.none,
+                      ),
+                      style: const TextStyle(fontSize: 16, height: 1.25, fontWeight: FontWeight.w500),
+                      onChanged: widget.onTextChanged,
+                      onTap: () {
+                        widget.onTap();
+                        _focusNode.requestFocus();
+                      },
+                    ),
+                  ),
+                ),
+                //Resize handle - bottom-right
+                Align(
+                  alignment: Alignment.bottomRight,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onPanUpdate: (d) {
+                      widget.onResizeBoardDelta(Offset(d.delta.dx/widget.scale, d.delta.dy/widget.scale));
+                    },
+                    child: const Padding(
+                      padding: EdgeInsets.all(6.0),
+                      child: Icon(Icons.open_in_full, size: 16),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        )
+      ),
+    );
+  }
+}
 void main() {
   FlutterError.onError = (FlutterErrorDetails details) {
     FlutterError.dumpErrorToConsole(details);
@@ -530,62 +763,127 @@ void initState() {
               Expanded(
                 child: LayoutBuilder(
                   builder: (BuildContext context, BoxConstraints constraints) {
-                    return DrawingBoard(
-                      // boardPanEnabled: false,
-                      // boardScaleEnabled: false,
-                      transformationController: _transformationController,
-                      controller: _drawingController,
-                      background: Container(
-                        width: constraints.maxWidth,
-                        height: constraints.maxHeight,
-                        color: Colors.white,
-                      ),
-                      showDefaultActions: true,
-                      showDefaultTools: true,
-                      defaultToolsBuilder: (Type t, _) {
-                        return DrawingBoard.defaultTools(t, _drawingController)
-                          ..insert(
-                            1,
-                            DefToolItem(
-                              icon: Icons.change_history_rounded,
-                              isActive: t == Triangle,
-                              onTap: () => _drawingController
-                                  .setPaintContent(Triangle()),
-                            ),
-                          )
-                          ..insert(
-                            2,
-                            DefToolItem(
-                              icon: Icons.image_rounded,
-                              isActive: t == ImageContent,
-                              onTap: () async {
-                                showDialog(
-                                  context: context,
-                                  barrierDismissible: false,
-                                  builder: (BuildContext c) {
-                                    return const Center(
-                                      child: CircularProgressIndicator(),
+                    return Stack(
+                      children: [
+                        // Drawing board stays at the bottom
+                        DrawingBoard(
+                          transformationController: _transformationController,
+                          controller: _drawingController,
+                          background: Container(
+                            width: constraints.maxWidth,
+                            height: constraints.maxHeight,
+                            color: Colors.white,
+                          ),
+                          showDefaultActions: true,
+                          showDefaultTools: true,
+                          defaultToolsBuilder: (Type t, _) {
+                            return DrawingBoard.defaultTools(t, _drawingController)
+                              ..insert(
+                                1,
+                                DefToolItem(
+                                  icon: Icons.change_history_rounded,
+                                  isActive: t == Triangle,
+                                  onTap: () => _drawingController.setPaintContent(Triangle()),
+                                ),
+                              )
+                              ..insert(
+                                2,
+                                DefToolItem(
+                                  icon: Icons.image_rounded,
+                                  isActive: t == ImageContent,
+                                  onTap: () async {
+                                    showDialog(
+                                      context: context,
+                                      barrierDismissible: false,
+                                      builder: (BuildContext c) => const Center(child: CircularProgressIndicator()),
                                     );
+                                    try {
+                                      _drawingController.setPaintContent(
+                                        ImageContent(await _getImage(_imageUrl), imageUrl: _imageUrl),
+                                      );
+                                    } finally {
+                                      if (context.mounted) Navigator.pop(context);
+                                    }
                                   },
-                                );
+                                ),
+                              )
+                              ..insert(
+                                3,
+                                DefToolItem(
+                                  icon: Icons.note_add,
+                                  isActive: t == StickyNote,
+                                  onTap: () {
+                                    _addStickyNote();
+                                  },
+                                ),
+                              );
+                          },
+                        ),
 
-                                try {
-                                  _drawingController
-                                      .setPaintContent(ImageContent(
-                                    await _getImage(_imageUrl),
-                                    imageUrl: _imageUrl,
-                                  ));
-                                } catch (e) {
-                                  //
-                                } finally {
-                                  if (context.mounted) {
-                                    Navigator.pop(context);
-                                  }
-                                }
-                              },
-                            ),
+                        // Sticky notes overlay — only captures events where a note exists.
+                        ...List.generate(_notes.length, (i) {
+                          final note = _notes[i];
+                          
+
+                          return StatefulBuilder(
+                            key: ValueKey('note-host-${note.id}'),
+                            builder: (context, localSetState) {
+                              Rect toScreenRect(StickyNote n) {
+                                final boardRect = Rect.fromLTWH(n.position.dx,n.position.dy,n.size.width,n.size.height);
+                                return MatrixUtils.transformRect(_transformationController.value, boardRect);
+                              }
+                              final r = toScreenRect(note); // screen-space rect
+
+                              double boardWidth = constraints.maxWidth;
+                              double boardHeight = constraints.maxHeight;
+
+                              return Positioned(
+                                left: r.left,
+                                top: r.top,
+                                width: r.width,
+                                height: r.height,
+                                child: RepaintBoundary(
+                                  child: _StickyNoteWidget(
+                                    key: ValueKey('note-${note.id}'),
+                                    note: note,
+                                    minSize: const Size(_noteMinW, _noteMinH),
+                                    scale: _currentScale,
+                                    onTap: () {
+                                      setState(() {
+                                        for (final n in _notes) {n.selected = false;}
+                                        note.selected = true;
+                                      });
+                                      _bringNoteToFront(i);
+                                    },
+                                    onDragBoardDelta: (delta) {
+                                      //only this note re-renders
+                                      setState(() {
+                                        final newX = (note.position.dx + delta.dx)
+                                            .clamp(0.0, boardWidth - note.size.width);
+                                        final newY = (note.position.dy + delta.dy)
+                                            .clamp(0.0, boardHeight - note.size.height);
+                                        note.position = Offset(newX, newY);
+                                      });
+                                    },
+                                    onResizeBoardDelta: (delta) {
+                                      setState(() {
+                                        final newW = (note.size.width + delta.dx)
+                                            .clamp(_noteMinW, boardWidth - note.position.dx);
+                                        final newH = (note.size.height + delta.dy)
+                                            .clamp(_noteMinH, boardHeight - note.position.dy);
+                                        note.size = Size(newW, newH);
+                                      });
+                                    },
+                                    onColorChanged: (c) => setState(() => note.color = c),
+                                    onDelete: () => setState(() => _notes.removeAt(i)),
+                                    onTextChanged: (t) => setState(() => note.text = t),
+                                  ),
+                                ),
+                              );
+                            }
                           );
-                      },
+                        }),
+                      ],
                     );
                   },
                 ),
@@ -602,5 +900,39 @@ void initState() {
         ),
       ),
     );
+  }
+  final List<StickyNote> _notes = [];
+  static const double _noteMinW = 120;
+  static const double _noteMinH = 90;
+
+  double get _currentScale{
+    //InteractiveViewer uses uniform scale, m[0] is enough
+    final m = _transformationController.value.storage;
+    final s = m[0];
+    return (s == 0)? 1.0 : s;
+  }
+
+  int _nextNoteId = 0;
+
+  void _addStickyNote() {
+    setState(() {
+      for (final n in _notes) {n.selected=false;}
+      _notes.add(
+        StickyNote(
+          id: _nextNoteId++,
+          position: const Offset(60,60), //board coords
+          size: const Size(220,160),
+          color: Colors.amber.shade200,
+          text: 'New note',
+          selected: true,
+        ),
+      );
+    });
+  }
+  void _bringNoteToFront(int index) {
+    setState((){
+      final n = _notes.removeAt(index);
+      _notes.add(n);
+    });
   }
 }
