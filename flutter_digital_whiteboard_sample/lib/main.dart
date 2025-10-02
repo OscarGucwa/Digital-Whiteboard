@@ -1,4 +1,4 @@
-//This example file is published here: 
+//This example file is published here:
 //https://pub.dev/packages/flutter_drawing_board/example by fluttercandies.com
 
 //The project is based on the example
@@ -18,16 +18,24 @@ import 'package:flutter_drawing_board/paint_extension.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  runApp(const MyApp());
+}
+
 //import 'test_data.dart'; //required to put predefined "test lines" on the white board
 
 Future<ui.Image> _getImage(String path) async {
   final Completer<ImageInfo> completer = Completer<ImageInfo>();
   final NetworkImage img = NetworkImage(path);
-  img.resolve(ImageConfiguration.empty).addListener(
-    ImageStreamListener((ImageInfo info, _) {
-      completer.complete(info);
-    }),
-  );
+  img
+      .resolve(ImageConfiguration.empty)
+      .addListener(
+        ImageStreamListener((ImageInfo info, _) {
+          completer.complete(info);
+        }),
+      );
 
   final ImageInfo imageInfo = await completer.future;
 
@@ -38,11 +46,11 @@ const Map<String, dynamic> _testLine1 = <String, dynamic>{
   'type': 'StraightLine',
   'startPoint': <String, dynamic>{
     'dx': 68.94337550070736,
-    'dy': 62.05980083656557
+    'dy': 62.05980083656557,
   },
   'endPoint': <String, dynamic>{
     'dx': 277.1373386828114,
-    'dy': 277.32029957032194
+    'dy': 277.32029957032194,
   },
   'paint': <String, dynamic>{
     'blendMode': 3,
@@ -53,19 +61,19 @@ const Map<String, dynamic> _testLine1 = <String, dynamic>{
     'strokeCap': 1,
     'strokeJoin': 1,
     'strokeWidth': 4.0,
-    'style': 1
-  }
+    'style': 1,
+  },
 };
 
 const Map<String, dynamic> _testLine2 = <String, dynamic>{
   'type': 'StraightLine',
   'startPoint': <String, dynamic>{
     'dx': 106.35164817830423,
-    'dy': 255.9575653134524
+    'dy': 255.9575653134524,
   },
   'endPoint': <String, dynamic>{
     'dx': 292.76034659254094,
-    'dy': 92.125586665872
+    'dy': 92.125586665872,
   },
   'paint': <String, dynamic>{
     'blendMode': 3,
@@ -76,9 +84,10 @@ const Map<String, dynamic> _testLine2 = <String, dynamic>{
     'strokeCap': 1,
     'strokeJoin': 1,
     'strokeWidth': 4.0,
-    'style': 1
-  }
+    'style': 1,
+  },
 };
+
 /// ------------------------------------------------------------
 /// Persistence Interface & Stores
 /// ------------------------------------------------------------
@@ -92,7 +101,10 @@ class LocalPrefsStore implements WhiteboardStore {
   static String _key(String boardId) => 'wb.$boardId.v1';
 
   @override
-  Future<void> saveBoard(String boardId, List<Map<String, dynamic>> json) async {
+  Future<void> saveBoard(
+    String boardId,
+    List<Map<String, dynamic>> json,
+  ) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_key(boardId), jsonEncode(json));
   }
@@ -114,12 +126,15 @@ class ApiStore implements WhiteboardStore {
   ApiStore({required this.baseUrl, this.authToken});
 
   Map<String, String> get _headers => {
-        'Content-Type': 'application/json',
-        if (authToken != null) 'Authorization': 'Bearer $authToken',
-      };
+    'Content-Type': 'application/json',
+    if (authToken != null) 'Authorization': 'Bearer $authToken',
+  };
 
   @override
-  Future<void> saveBoard(String boardId, List<Map<String, dynamic>> json) async {
+  Future<void> saveBoard(
+    String boardId,
+    List<Map<String, dynamic>> json,
+  ) async {
     final uri = Uri.parse('$baseUrl/boards/$boardId');
     final body = jsonEncode({
       'items': json,
@@ -182,7 +197,9 @@ class Triangle extends PaintContent {
   @override
   void drawing(Offset nowPoint) {
     A = Offset(
-        startPoint.dx + (nowPoint.dx - startPoint.dx) / 2, startPoint.dy);
+      startPoint.dx + (nowPoint.dx - startPoint.dx) / 2,
+      startPoint.dy,
+    );
     B = Offset(startPoint.dx, nowPoint.dy);
     C = nowPoint;
   }
@@ -306,8 +323,9 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage> {
   late final WhiteboardStore _store;
-final String _boardId = 'default';
-Timer? _saveDebounce;
+  final String _boardId = 'default';
+  Timer? _saveDebounce;
+
   /// 绘制控制器
   final DrawingController _drawingController = DrawingController();
 
@@ -317,100 +335,98 @@ Timer? _saveDebounce;
   double _colorOpacity = 1;
 
   void _scheduleSave() {
-  _saveDebounce?.cancel();
-  _saveDebounce = Timer(const Duration(milliseconds: 400), _persistBoard);
-}
-
-Future<void> _persistBoard() async {
-  try {
-    final list = _drawingController.getJsonList();
-    await _store.saveBoard(_boardId, list);
-  } catch (e) {
-    debugPrint('Persist failed: $e');
+    _saveDebounce?.cancel();
+    _saveDebounce = Timer(const Duration(milliseconds: 400), _persistBoard);
   }
-}
 
-Future<void> _restoreBoard() async {
-  try {
-    final items = await _store.loadBoard(_boardId);
-    if (items == null) return;
-
-    final contents = <PaintContent>[];
-    for (final m in items) {
-      final c = await _contentFromJson(m);
-      if (c != null) contents.add(c);
+  Future<void> _persistBoard() async {
+    try {
+      final list = _drawingController.getJsonList();
+      await _store.saveBoard(_boardId, list);
+    } catch (e) {
+      debugPrint('Persist failed: $e');
     }
-    if (contents.isNotEmpty && mounted) {
-      _drawingController.clear();
-      _drawingController.addContents(contents);
-      setState(() {});
+  }
+
+  Future<void> _restoreBoard() async {
+    try {
+      final items = await _store.loadBoard(_boardId);
+      if (items == null) return;
+
+      final contents = <PaintContent>[];
+      for (final m in items) {
+        final c = await _contentFromJson(m);
+        if (c != null) contents.add(c);
+      }
+      if (contents.isNotEmpty && mounted) {
+        _drawingController.clear();
+        _drawingController.addContents(contents);
+        setState(() {});
+      }
+    } catch (e) {
+      debugPrint('Restore failed: $e');
     }
-  } catch (e) {
-    debugPrint('Restore failed: $e');
   }
-}
 
-Future<PaintContent?> _contentFromJson(Map<String, dynamic> data) async {
-  final String? type = data['type'] as String?;
-  if (type == null) return null;
+  Future<PaintContent?> _contentFromJson(Map<String, dynamic> data) async {
+    final String? type = data['type'] as String?;
+    if (type == null) return null;
 
-  switch (type) {
-    case 'SimpleLine':
-      return SimpleLine.fromJson(data);
-    case 'StraightLine':
-      return StraightLine.fromJson(data);
-    case 'Eraser':
-      return Eraser.fromJson(data);
-    case 'SmoothLine':
-      return SmoothLine.fromJson(data);
-    case 'Rectangle':
-      return Rectangle.fromJson(data);
-    case 'Circle':
-      return Circle.fromJson(data);
+    switch (type) {
+      case 'SimpleLine':
+        return SimpleLine.fromJson(data);
+      case 'StraightLine':
+        return StraightLine.fromJson(data);
+      case 'Eraser':
+        return Eraser.fromJson(data);
+      case 'SmoothLine':
+        return SmoothLine.fromJson(data);
+      case 'Rectangle':
+        return Rectangle.fromJson(data);
+      case 'Circle':
+        return Circle.fromJson(data);
 
-    case 'Triangle':
-      return Triangle.fromJson(data);
+      case 'Triangle':
+        return Triangle.fromJson(data);
 
-    case 'ImageContent':
-      final String url = (data['imageUrl'] as String?) ?? '';
-      if (url.isEmpty) return null;
-      final ui.Image img = await _getImage(url);
-      return ImageContent.data(
-        startPoint: jsonToOffset(data['startPoint'] as Map<String, dynamic>),
-        size: jsonToOffset(data['size'] as Map<String, dynamic>),
-        image: img,
-        imageUrl: url,
-        paint: jsonToPaint(data['paint'] as Map<String, dynamic>),
-      );
+      case 'ImageContent':
+        final String url = (data['imageUrl'] as String?) ?? '';
+        if (url.isEmpty) return null;
+        final ui.Image img = await _getImage(url);
+        return ImageContent.data(
+          startPoint: jsonToOffset(data['startPoint'] as Map<String, dynamic>),
+          size: jsonToOffset(data['size'] as Map<String, dynamic>),
+          image: img,
+          imageUrl: url,
+          paint: jsonToPaint(data['paint'] as Map<String, dynamic>),
+        );
 
-    default:
-      return null;
+      default:
+        return null;
+    }
   }
-}
 
-
-    @override
-void initState() {
-  super.initState();
-  _store = LocalPrefsStore(); // use ApiStore(...) later for Mongo
-  _drawingController.addListener(_scheduleSave);
-  _restoreBoard();
-}
-
+  @override
+  void initState() {
+    super.initState();
+    _store = LocalPrefsStore(); // use ApiStore(...) later for Mongo
+    _drawingController.addListener(_scheduleSave);
+    _restoreBoard();
+  }
 
   @override
   void dispose() {
     _saveDebounce?.cancel();
-  _drawingController.removeListener(_scheduleSave);
-  _persistBoard();
+    _drawingController.removeListener(_scheduleSave);
+    _persistBoard();
     _drawingController.dispose();
     super.dispose();
   }
 
   /// 获取画板数据 `getImageData()`
   Future<void> _getImageData() async {
-    final Uint8List? data =
-        (await _drawingController.getImageData())?.buffer.asUint8List();
+    final Uint8List? data = (await _drawingController.getImageData())?.buffer
+        .asUint8List();
     if (data == null) {
       debugPrint('获取图片数据失败');
       return;
@@ -423,7 +439,9 @@ void initState() {
           return Material(
             color: Colors.transparent,
             child: InkWell(
-                onTap: () => Navigator.pop(c), child: Image.memory(data)),
+              onTap: () => Navigator.pop(c),
+              child: Image.memory(data),
+            ),
           );
         },
       );
@@ -441,12 +459,15 @@ void initState() {
             child: InkWell(
               onTap: () => Navigator.pop(c),
               child: Container(
-                constraints:
-                    const BoxConstraints(maxWidth: 500, maxHeight: 800),
+                constraints: const BoxConstraints(
+                  maxWidth: 500,
+                  maxHeight: 800,
+                ),
                 padding: const EdgeInsets.all(20.0),
                 child: SelectableText(
-                  const JsonEncoder.withIndent('  ')
-                      .convert(_drawingController.getJsonList()),
+                  const JsonEncoder.withIndent(
+                    '  ',
+                  ).convert(_drawingController.getJsonList()),
                 ),
               ),
             ),
@@ -479,30 +500,35 @@ void initState() {
         leading: PopupMenuButton<Color>(
           icon: const Icon(Icons.color_lens),
           onSelected: (ui.Color value) => _drawingController.setStyle(
-              color: value.withValues(alpha: _colorOpacity)),
+            color: value.withValues(alpha: _colorOpacity),
+          ),
           itemBuilder: (_) {
             return <PopupMenuEntry<ui.Color>>[
               PopupMenuItem<Color>(
                 child: StatefulBuilder(
-                  builder: (BuildContext context,
-                      Function(void Function()) setState) {
-                    return Slider(
-                      value: _colorOpacity,
-                      onChanged: (double v) {
-                        setState(() => _colorOpacity = v);
-                        _drawingController.setStyle(
-                          color: _drawingController.drawConfig.value.color
-                              .withValues(alpha: _colorOpacity),
+                  builder:
+                      (
+                        BuildContext context,
+                        Function(void Function()) setState,
+                      ) {
+                        return Slider(
+                          value: _colorOpacity,
+                          onChanged: (double v) {
+                            setState(() => _colorOpacity = v);
+                            _drawingController.setStyle(
+                              color: _drawingController.drawConfig.value.color
+                                  .withValues(alpha: _colorOpacity),
+                            );
+                          },
                         );
                       },
-                    );
-                  },
                 ),
               ),
               ...Colors.accents.map((ui.Color color) {
                 return PopupMenuItem<ui.Color>(
-                    value: color,
-                    child: Container(width: 100, height: 50, color: color));
+                  value: color,
+                  child: Container(width: 100, height: 50, color: color),
+                );
               }),
             ];
           },
@@ -511,19 +537,20 @@ void initState() {
         systemOverlayStyle: SystemUiOverlayStyle.dark,
         actions: <Widget>[
           //IconButton(
-              //icon: const Icon(Icons.line_axis), onPressed: _addTestLine), //test line button does not work without 'test_data.dart'
+          //icon: const Icon(Icons.line_axis), onPressed: _addTestLine), //test line button does not work without 'test_data.dart'
           IconButton(
-              icon: const Icon(Icons.javascript_outlined), onPressed: _getJson),
+            icon: const Icon(Icons.javascript_outlined),
+            onPressed: _getJson,
+          ),
           IconButton(icon: const Icon(Icons.check), onPressed: _getImageData),
           IconButton(
-              icon: const Icon(Icons.restore_page_rounded),
-              onPressed: _restBoard),
+            icon: const Icon(Icons.restore_page_rounded),
+            onPressed: _restBoard,
+          ),
         ],
       ),
       body: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle(
-          systemNavigationBarColor: Colors.grey,
-        ),
+        value: SystemUiOverlayStyle(systemNavigationBarColor: Colors.grey),
         child: SafeArea(
           child: Column(
             children: <Widget>[
@@ -549,8 +576,9 @@ void initState() {
                             DefToolItem(
                               icon: Icons.change_history_rounded,
                               isActive: t == Triangle,
-                              onTap: () => _drawingController
-                                  .setPaintContent(Triangle()),
+                              onTap: () => _drawingController.setPaintContent(
+                                Triangle(),
+                              ),
                             ),
                           )
                           ..insert(
@@ -570,11 +598,12 @@ void initState() {
                                 );
 
                                 try {
-                                  _drawingController
-                                      .setPaintContent(ImageContent(
-                                    await _getImage(_imageUrl),
-                                    imageUrl: _imageUrl,
-                                  ));
+                                  _drawingController.setPaintContent(
+                                    ImageContent(
+                                      await _getImage(_imageUrl),
+                                      imageUrl: _imageUrl,
+                                    ),
+                                  );
                                 } catch (e) {
                                   //
                                 } finally {
