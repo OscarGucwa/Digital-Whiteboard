@@ -15,6 +15,9 @@ import 'package:flutter_drawing_board/flutter_drawing_board.dart';
 import 'package:flutter_drawing_board/paint_contents.dart';
 import 'package:flutter_drawing_board/paint_extension.dart';
 
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:http/http.dart' as http;
+
 //import 'test_data.dart'; //required to put predefined "test lines" on the white board
 
 Future<ui.Image> _getImage(String path) async {
@@ -76,6 +79,71 @@ const Map<String, dynamic> _testLine2 = <String, dynamic>{
     'style': 1
   }
 };
+/// ------------------------------------------------------------
+/// Persistence Interface & Stores
+/// ------------------------------------------------------------
+
+abstract class WhiteboardStore {
+  Future<void> saveBoard(String boardId, List<Map<String, dynamic>> json);
+  Future<List<Map<String, dynamic>>?> loadBoard(String boardId);
+}
+
+class LocalPrefsStore implements WhiteboardStore {
+  static String _key(String boardId) => 'wb.$boardId.v1';
+
+  @override
+  Future<void> saveBoard(String boardId, List<Map<String, dynamic>> json) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_key(boardId), jsonEncode(json));
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>?> loadBoard(String boardId) async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_key(boardId));
+    if (raw == null || raw.isEmpty) return null;
+    final List data = jsonDecode(raw) as List;
+    return data.cast<Map<String, dynamic>>();
+  }
+}
+
+class ApiStore implements WhiteboardStore {
+  final String baseUrl;
+  final String? authToken;
+
+  ApiStore({required this.baseUrl, this.authToken});
+
+  Map<String, String> get _headers => {
+        'Content-Type': 'application/json',
+        if (authToken != null) 'Authorization': 'Bearer $authToken',
+      };
+
+  @override
+  Future<void> saveBoard(String boardId, List<Map<String, dynamic>> json) async {
+    final uri = Uri.parse('$baseUrl/boards/$boardId');
+    final body = jsonEncode({
+      'items': json,
+      'updatedAt': DateTime.now().toUtc().toIso8601String(),
+    });
+    final res = await http.put(uri, headers: _headers, body: body);
+    if (res.statusCode >= 400) {
+      throw Exception('API save failed: ${res.statusCode} ${res.body}');
+    }
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>?> loadBoard(String boardId) async {
+    final uri = Uri.parse('$baseUrl/boards/$boardId');
+    final res = await http.get(uri, headers: _headers);
+    if (res.statusCode == 404) return null;
+    if (res.statusCode >= 400) {
+      throw Exception('API load failed: ${res.statusCode} ${res.body}');
+    }
+    final data = jsonDecode(res.body) as Map<String, dynamic>;
+    final items = (data['items'] as List?)?.cast<Map<String, dynamic>>();
+    return items;
+  }
+}
 
 /// Custom drawn triangles
 class Triangle extends PaintContent {
@@ -237,6 +305,9 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+  late final WhiteboardStore _store;
+final String _boardId = 'default';
+Timer? _saveDebounce;
   /// 绘制控制器
   final DrawingController _drawingController = DrawingController();
 
@@ -245,8 +316,93 @@ class _MyHomePageState extends State<MyHomePage> {
 
   double _colorOpacity = 1;
 
+  void _scheduleSave() {
+  _saveDebounce?.cancel();
+  _saveDebounce = Timer(const Duration(milliseconds: 400), _persistBoard);
+}
+
+Future<void> _persistBoard() async {
+  try {
+    final list = _drawingController.getJsonList();
+    await _store.saveBoard(_boardId, list);
+  } catch (e) {
+    debugPrint('Persist failed: $e');
+  }
+}
+
+Future<void> _restoreBoard() async {
+  try {
+    final items = await _store.loadBoard(_boardId);
+    if (items == null) return;
+
+    final contents = <PaintContent>[];
+    for (final m in items) {
+      final c = await _contentFromJson(m);
+      if (c != null) contents.add(c);
+    }
+    if (contents.isNotEmpty && mounted) {
+      _drawingController.clear();
+      _drawingController.addContents(contents);
+      setState(() {});
+    }
+  } catch (e) {
+    debugPrint('Restore failed: $e');
+  }
+}
+
+Future<PaintContent?> _contentFromJson(Map<String, dynamic> data) async {
+  final String? type = data['type'] as String?;
+  if (type == null) return null;
+
+  switch (type) {
+    case 'SimpleLine':
+      return SimpleLine.fromJson(data);
+    case 'StraightLine':
+      return StraightLine.fromJson(data);
+    case 'Eraser':
+      return Eraser.fromJson(data);
+    case 'SmoothLine':
+      return SmoothLine.fromJson(data);
+    case 'Rectangle':
+      return Rectangle.fromJson(data);
+    case 'Circle':
+      return Circle.fromJson(data);
+
+    case 'Triangle':
+      return Triangle.fromJson(data);
+
+    case 'ImageContent':
+      final String url = (data['imageUrl'] as String?) ?? '';
+      if (url.isEmpty) return null;
+      final ui.Image img = await _getImage(url);
+      return ImageContent.data(
+        startPoint: jsonToOffset(data['startPoint'] as Map<String, dynamic>),
+        size: jsonToOffset(data['size'] as Map<String, dynamic>),
+        image: img,
+        imageUrl: url,
+        paint: jsonToPaint(data['paint'] as Map<String, dynamic>),
+      );
+
+    default:
+      return null;
+  }
+}
+
+
+    @override
+void initState() {
+  super.initState();
+  _store = LocalPrefsStore(); // use ApiStore(...) later for Mongo
+  _drawingController.addListener(_scheduleSave);
+  _restoreBoard();
+}
+
+
   @override
   void dispose() {
+    _saveDebounce?.cancel();
+  _drawingController.removeListener(_scheduleSave);
+  _persistBoard();
     _drawingController.dispose();
     super.dispose();
   }
