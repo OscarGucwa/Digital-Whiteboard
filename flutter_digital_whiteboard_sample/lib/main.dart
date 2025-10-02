@@ -1,28 +1,33 @@
 //This example file is published here: 
 //https://pub.dev/packages/flutter_drawing_board/example by fluttercandies.com
 
-//The project is based on the example
-
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
+// Flutter SDK imports
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
+// Flutter drawing board imports
 import 'package:flutter_drawing_board/flutter_drawing_board.dart';
 import 'package:flutter_drawing_board/paint_contents.dart';
 import 'package:flutter_drawing_board/paint_extension.dart';
 
+// Persistence libraries
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:http/http.dart' as http;
+import 'package:http/http.dart' as http;  // REST calls for future API's
 
 //import 'test_data.dart'; //required to put predefined "test lines" on the white board
 
+// Helper: load an image from a network URL asynchronously and return a ui.Image
 Future<ui.Image> _getImage(String path) async {
   final Completer<ImageInfo> completer = Completer<ImageInfo>();
   final NetworkImage img = NetworkImage(path);
+
+  // Resolve the image
   img.resolve(ImageConfiguration.empty).addListener(
     ImageStreamListener((ImageInfo info, _) {
       completer.complete(info);
@@ -34,6 +39,7 @@ Future<ui.Image> _getImage(String path) async {
   return imageInfo.image;
 }
 
+// example JSON for a line (testing purpose)
 const Map<String, dynamic> _testLine1 = <String, dynamic>{
   'type': 'StraightLine',
   'startPoint': <String, dynamic>{
@@ -57,6 +63,7 @@ const Map<String, dynamic> _testLine1 = <String, dynamic>{
   }
 };
 
+// (testing purpose)
 const Map<String, dynamic> _testLine2 = <String, dynamic>{
   'type': 'StraightLine',
   'startPoint': <String, dynamic>{
@@ -79,15 +86,15 @@ const Map<String, dynamic> _testLine2 = <String, dynamic>{
     'style': 1
   }
 };
-/// ------------------------------------------------------------
-/// Persistence Interface & Stores
-/// ------------------------------------------------------------
-
+// ------------------------------------------------------------
+// Persistence Interface & Stores
+// ------------------------------------------------------------
+// Defines interface for saving/loading a board
 abstract class WhiteboardStore {
   Future<void> saveBoard(String boardId, List<Map<String, dynamic>> json);
   Future<List<Map<String, dynamic>>?> loadBoard(String boardId);
 }
-
+// Implementation using shared preferences for local storage (currently) / local storage on the web (future)
 class LocalPrefsStore implements WhiteboardStore {
   static String _key(String boardId) => 'wb.$boardId.v1';
 
@@ -107,9 +114,10 @@ class LocalPrefsStore implements WhiteboardStore {
   }
 }
 
+// remote persistance with REST API
 class ApiStore implements WhiteboardStore {
-  final String baseUrl;
-  final String? authToken;
+  final String baseUrl; // API base URL
+  final String? authToken; // bearer token
 
   ApiStore({required this.baseUrl, this.authToken});
 
@@ -145,7 +153,7 @@ class ApiStore implements WhiteboardStore {
   }
 }
 
-/// Custom drawn triangles
+// Custom drawn triangles
 class Triangle extends PaintContent {
   Triangle();
 
@@ -157,6 +165,7 @@ class Triangle extends PaintContent {
     required Paint paint,
   }) : super.paint(paint);
 
+  // Factory to recreate triangle from JSON
   factory Triangle.fromJson(Map<String, dynamic> data) {
     return Triangle.data(
       startPoint: jsonToOffset(data['startPoint'] as Map<String, dynamic>),
@@ -200,7 +209,8 @@ class Triangle extends PaintContent {
 
   @override
   Triangle copy() => Triangle();
-
+  
+  // Serialize to JSON
   @override
   Map<String, dynamic> toContentJson() {
     return <String, dynamic>{
@@ -229,6 +239,7 @@ class ImageContent extends PaintContent {
     required Paint paint,
   }) : super.paint(paint);
 
+  // Recreating image from JSON (requires ui.image object)
   factory ImageContent.fromJson(Map<String, dynamic> data) {
     return ImageContent.data(
       startPoint: jsonToOffset(data['startPoint'] as Map<String, dynamic>),
@@ -273,6 +284,7 @@ class ImageContent extends PaintContent {
   }
 }
 
+// entry point
 void main() {
   FlutterError.onError = (FlutterErrorDetails details) {
     FlutterError.dumpErrorToConsole(details);
@@ -283,7 +295,7 @@ void main() {
 
   runApp(const MyApp());
 }
-
+// root widget
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -297,6 +309,7 @@ class MyApp extends StatelessWidget {
   }
 }
 
+// Main screen widget
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key});
 
@@ -304,23 +317,28 @@ class MyHomePage extends StatefulWidget {
   State<MyHomePage> createState() => _MyHomePageState();
 }
 
+// State class for board screen
 class _MyHomePageState extends State<MyHomePage> {
+  // Store strategy (local now, API later)
   late final WhiteboardStore _store;
-final String _boardId = 'default';
-Timer? _saveDebounce;
+final String _boardId = 'default'; // Storage key
+Timer? _saveDebounce; // Debounce timer
+
   /// 绘制控制器
-  final DrawingController _drawingController = DrawingController();
+  final DrawingController _drawingController = DrawingController(); // Comtroller for strokes
 
   final TransformationController _transformationController =
-      TransformationController();
+      TransformationController(); // Pan/Zoom
 
-  double _colorOpacity = 1;
+  double _colorOpacity = 1; // Current opacity slider
 
+  // Debounced auto save whenever board changes
   void _scheduleSave() {
   _saveDebounce?.cancel();
   _saveDebounce = Timer(const Duration(milliseconds: 400), _persistBoard);
 }
 
+// Persist board to save
 Future<void> _persistBoard() async {
   try {
     final list = _drawingController.getJsonList();
@@ -330,6 +348,7 @@ Future<void> _persistBoard() async {
   }
 }
 
+// Restoring the board from JSON
 Future<void> _restoreBoard() async {
   try {
     final items = await _store.loadBoard(_boardId);
@@ -350,6 +369,7 @@ Future<void> _restoreBoard() async {
   }
 }
 
+// Converting JSON back to PaintContent objects
 Future<PaintContent?> _contentFromJson(Map<String, dynamic> data) async {
   final String? type = data['type'] as String?;
   if (type == null) return null;
@@ -394,7 +414,7 @@ void initState() {
   super.initState();
   _store = LocalPrefsStore(); // use ApiStore(...) later for Mongo
   _drawingController.addListener(_scheduleSave);
-  _restoreBoard();
+  _restoreBoard(); // Load exisiting content on startup
 }
 
 
@@ -402,12 +422,12 @@ void initState() {
   void dispose() {
     _saveDebounce?.cancel();
   _drawingController.removeListener(_scheduleSave);
-  _persistBoard();
+  _persistBoard(); // Save the final state
     _drawingController.dispose();
     super.dispose();
   }
 
-  /// 获取画板数据 `getImageData()`
+  // Export image from canvas
   Future<void> _getImageData() async {
     final Uint8List? data =
         (await _drawingController.getImageData())?.buffer.asUint8List();
@@ -430,7 +450,7 @@ void initState() {
     }
   }
 
-  /// 获取画板内容 Json `getJsonList()`
+  // Export current board as JSON and show in dialog
   Future<void> _getJson() async {
     showDialog<void>(
       context: context,
@@ -466,6 +486,7 @@ void initState() {
   //   _drawingController.addContent(Eraser.fromJson(tData[1]));
   // }
 
+  // Reset pan/zoom
   void _restBoard() {
     _transformationController.value = Matrix4.identity();
   }
@@ -482,6 +503,7 @@ void initState() {
               color: value.withValues(alpha: _colorOpacity)),
           itemBuilder: (_) {
             return <PopupMenuEntry<ui.Color>>[
+              // Opacity slider
               PopupMenuItem<Color>(
                 child: StatefulBuilder(
                   builder: (BuildContext context,
@@ -498,7 +520,7 @@ void initState() {
                     );
                   },
                 ),
-              ),
+              ), // Predefined accent colors
               ...Colors.accents.map((ui.Color color) {
                 return PopupMenuItem<ui.Color>(
                     value: color,
