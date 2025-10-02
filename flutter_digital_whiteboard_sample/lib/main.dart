@@ -148,6 +148,7 @@ class ApiStore implements WhiteboardStore {
 }
 
 
+
 /// Custom drawn triangles
 class Triangle extends PaintContent {
   Triangle();
