@@ -5,9 +5,12 @@
 
 import 'dart:io';
 
+// Flutter SDK imports
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
+// Flutter drawing board imports
 import 'package:flutter_drawing_board/flutter_drawing_board.dart';
 import 'package:flutter_drawing_board/paint_contents.dart';
 import 'package:flutter_drawing_board/paint_extension.dart';
@@ -70,6 +73,7 @@ class MyApp extends StatelessWidget {
   }
 }
 
+// Main screen widget
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key});
 
@@ -77,23 +81,28 @@ class MyHomePage extends StatefulWidget {
   State<MyHomePage> createState() => _MyHomePageState();
 }
 
+// State class for board screen
 class _MyHomePageState extends State<MyHomePage> {
+  // Store strategy (local now, API later)
   late final WhiteboardStore _store;
-final String _boardId = 'default';
-Timer? _saveDebounce;
+final String _boardId = 'default'; // Storage key
+Timer? _saveDebounce; // Debounce timer
+
   /// 绘制控制器
-  final DrawingController _drawingController = DrawingController();
+  final DrawingController _drawingController = DrawingController(); // Comtroller for strokes
 
   final TransformationController _transformationController =
-      TransformationController();
+      TransformationController(); // Pan/Zoom
 
-  double _colorOpacity = 1;
+  double _colorOpacity = 1; // Current opacity slider
 
+  // Debounced auto save whenever board changes
   void _scheduleSave() {
   _saveDebounce?.cancel();
   _saveDebounce = Timer(const Duration(milliseconds: 400), _persistBoard);
 }
 
+// Persist board to save
 Future<void> _persistBoard() async {
   try {
     final list = _drawingController.getJsonList();
@@ -103,6 +112,7 @@ Future<void> _persistBoard() async {
   }
 }
 
+// Restoring the board from JSON
 Future<void> _restoreBoard() async {
   try {
     final items = await _store.loadBoard(_boardId);
@@ -123,6 +133,7 @@ Future<void> _restoreBoard() async {
   }
 }
 
+// Converting JSON back to PaintContent objects
 Future<PaintContent?> _contentFromJson(Map<String, dynamic> data) async {
   final String? type = data['type'] as String?;
   if (type == null) return null;
@@ -167,7 +178,7 @@ void initState() {
   super.initState();
   _store = LocalPrefsStore(); // use ApiStore(...) later for Mongo
   _drawingController.addListener(_scheduleSave);
-  _restoreBoard();
+  _restoreBoard(); // Load exisiting content on startup
 }
 
 
@@ -175,12 +186,12 @@ void initState() {
   void dispose() {
     _saveDebounce?.cancel();
   _drawingController.removeListener(_scheduleSave);
-  _persistBoard();
+  _persistBoard(); // Save the final state
     _drawingController.dispose();
     super.dispose();
   }
 
-  /// 获取画板数据 `getImageData()`
+  // Export image from canvas
   Future<void> _getImageData() async {
     final Uint8List? data =
         (await _drawingController.getImageData())?.buffer.asUint8List();
@@ -203,7 +214,7 @@ void initState() {
     }
   }
 
-  /// 获取画板内容 Json `getJsonList()`
+  // Export current board as JSON and show in dialog
   Future<void> _getJson() async {
     showDialog<void>(
       context: context,
@@ -239,6 +250,7 @@ void initState() {
   //   _drawingController.addContent(Eraser.fromJson(tData[1]));
   // }
 
+  // Reset pan/zoom
   void _restBoard() {
     _transformationController.value = Matrix4.identity();
   }
@@ -255,6 +267,7 @@ void initState() {
               color: value.withValues(alpha: _colorOpacity)),
           itemBuilder: (_) {
             return <PopupMenuEntry<ui.Color>>[
+              // Opacity slider
               PopupMenuItem<Color>(
                 child: StatefulBuilder(
                   builder: (BuildContext context,
@@ -271,7 +284,7 @@ void initState() {
                     );
                   },
                 ),
-              ),
+              ), // Predefined accent colors
               ...Colors.accents.map((ui.Color color) {
                 return PopupMenuItem<ui.Color>(
                     value: color,
