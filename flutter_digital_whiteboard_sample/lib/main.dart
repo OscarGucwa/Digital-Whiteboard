@@ -1,22 +1,14 @@
-//This example file is published here: 
+//The example file we used is published here: 
 //https://pub.dev/packages/flutter_drawing_board/example by fluttercandies.com
 
-//The project is based on the example
+//Our project uses the example as a foundation/starting point
 
-import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
-import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_drawing_board/flutter_drawing_board.dart';
-import 'package:flutter_drawing_board/paint_contents.dart';
-import 'package:flutter_drawing_board/paint_extension.dart';
 
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:http/http.dart' as http;
+import 'my_home_page.dart';
 
 //import 'test_data.dart'; //required to put predefined "test lines" on the white board
 
