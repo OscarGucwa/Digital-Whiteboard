@@ -14,6 +14,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_drawing_board/flutter_drawing_board.dart';
 import 'package:flutter_drawing_board/paint_contents.dart';
 import 'package:flutter_drawing_board/paint_extension.dart';
+import 'selection_content.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
@@ -816,7 +817,17 @@ void initState() {
                                     _addStickyNote();
                                   },
                                 ),
+                              )
+                              ..insert(
+                                4,
+                                DefToolItem(
+                                  icon: Icons.select_all,
+                                  isActive: t == SelectionContent,
+                                  onTap: () =>
+                                    _drawingController.setPaintContent(SelectionContent()),
+                                ),
                               );
+
                           },
                         ),
 
