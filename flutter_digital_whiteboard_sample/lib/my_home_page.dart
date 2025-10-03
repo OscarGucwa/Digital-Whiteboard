@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_drawing_board/flutter_drawing_board.dart';
 import 'package:flutter_drawing_board/paint_contents.dart';
 import 'package:flutter_drawing_board/paint_extension.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'store.dart';
 import 'triangle.dart';
@@ -35,6 +36,40 @@ class _MyHomePageState extends State<MyHomePage> {
       TransformationController();
 
   double _colorOpacity = 1;
+  static String _notesKey(String boardId) => 'wb.$boardId.notes.v1';
+
+  Future<void> _persistNotes() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final payload = _notes.map((n) => n.toMap()).toList();
+      await prefs.setString(_notesKey(_boardId), jsonEncode(payload));
+    } catch (e) {
+    debugPrint('Persist notes failed: $e');
+    }
+  }
+
+  Future<void> _restoreNotes() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final raw = prefs.getString(_notesKey(_boardId));
+      if (raw == null || raw.isEmpty) return;
+      final List data = jsonDecode(raw) as List;
+      final restored = data.cast<Map<String, dynamic>>().map(StickyNoteJson.fromMap).toList();
+
+      // maintain z-order & selection as saved
+      setState(() {
+        _notes
+          ..clear()
+          ..addAll(restored);
+        // ensure _nextNoteId continues from max id + 1
+        if (_notes.isNotEmpty) {
+          _nextNoteId = (_notes.map((n) => n.id).reduce((a, b) => a > b ? a : b)) + 1;
+        }
+      });
+    } catch (e) {
+      debugPrint('Restore notes failed: $e');
+    }
+  }
 
   void _scheduleSave() {
   _saveDebounce?.cancel();
@@ -45,6 +80,8 @@ class _MyHomePageState extends State<MyHomePage> {
     try {
       final list = _drawingController.getJsonList();
       await _store.saveBoard(_boardId, list);
+      await _persistNotes();
+      await _persistTransform();
     } catch (e) {
       debugPrint('Persist failed: $e');
     }
@@ -115,6 +152,8 @@ class _MyHomePageState extends State<MyHomePage> {
     _store = LocalPrefsStore(); // use ApiStore(...) later for Mongo
     _drawingController.addListener(_scheduleSave);
     _restoreBoard();
+    _restoreNotes();
+    _restoreTransform();
   }
 
 
@@ -123,6 +162,7 @@ class _MyHomePageState extends State<MyHomePage> {
     _saveDebounce?.cancel();
     _drawingController.removeListener(_scheduleSave);
     _persistBoard();
+    _persistNotes();
     _drawingController.dispose();
     super.dispose();
   }
@@ -345,6 +385,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                         note.selected = true;
                                       });
                                       _bringNoteToFront(i);
+                                      _scheduleSave();
                                     },
                                     onDragBoardDelta: (delta) {
                                       //only this note re-renders
@@ -355,6 +396,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                             .clamp(0.0, boardHeight - note.size.height);
                                         note.position = Offset(newX, newY);
                                       });
+                                      _scheduleSave();
                                     },
                                     onResizeBoardDelta: (delta) {
                                       setState(() {
@@ -364,10 +406,20 @@ class _MyHomePageState extends State<MyHomePage> {
                                             .clamp(_noteMinH, boardHeight - note.position.dy);
                                         note.size = Size(newW, newH);
                                       });
+                                      _scheduleSave();
                                     },
-                                    onColorChanged: (c) => setState(() => note.color = c),
-                                    onDelete: () => setState(() => _notes.removeAt(i)),
-                                    onTextChanged: (t) => setState(() => note.text = t),
+                                    onColorChanged: (c) {
+                                      setState(() => note.color = c);
+                                      _scheduleSave();
+                                    },
+                                    onDelete: () {
+                                      setState(() => _notes.removeAt(i));
+                                      _scheduleSave();
+                                    },
+                                    onTextChanged: (t) {
+                                      setState(() => note.text = t);
+                                      _scheduleSave();
+                                    },
                                   ),
                                 ),
                               );
@@ -419,11 +471,33 @@ class _MyHomePageState extends State<MyHomePage> {
         ),
       );
     });
+    _scheduleSave();
   }
   void _bringNoteToFront(int index) {
     setState((){
       final n = _notes.removeAt(index);
       _notes.add(n);
     });
+    _scheduleSave();
+  }
+    static String _xformKey(String boardId) => 'wb.$boardId.xform.v1';
+
+  Future<void> _persistTransform() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final m = _transformationController.value.storage; // List<double> (16)
+      await prefs.setString(_xformKey(_boardId), jsonEncode(m));
+    } catch (_) {}
+  }
+
+  Future<void> _restoreTransform() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final raw = prefs.getString(_xformKey(_boardId));
+      if (raw == null || raw.isEmpty) return;
+      final List<dynamic> vals = jsonDecode(raw);
+      final Matrix4 mat = Matrix4.fromList(vals.cast<double>());
+      setState(() => _transformationController.value = mat);
+    } catch (_) {}
   }
 }

@@ -19,6 +19,37 @@ class StickyNote{
   });
 }
 
+Map<String, dynamic> offsetToMap(Offset o) => {'dx': o.dx, 'dy': o.dy};
+Offset offsetFromMap(Map<String, dynamic> m) =>
+    Offset((m['dx'] as num).toDouble(), (m['dy'] as num).toDouble());
+
+Map<String, dynamic> sizeToMap(Size s) => {'w': s.width, 'h': s.height};
+Size sizeFromMap(Map<String, dynamic> m) =>
+    Size((m['w'] as num).toDouble(), (m['h'] as num).toDouble());
+
+int colorToInt(Color c) => c.toARGB32();        // ARGB int
+Color colorFromInt(int v) => Color(v);
+
+extension StickyNoteJson on StickyNote {
+  Map<String, dynamic> toMap() => {
+    'id': id,
+    'position': offsetToMap(position),
+    'size': sizeToMap(size),
+    'color': colorToInt(color),
+    'text': text,
+    'selected': selected,
+  };
+
+  static StickyNote fromMap(Map<String, dynamic> m) => StickyNote(
+    id: m['id'] as int,
+    position: offsetFromMap(m['position'] as Map<String, dynamic>),
+    size: sizeFromMap(m['size'] as Map<String, dynamic>),
+    color: colorFromInt(m['color'] as int),
+    text: (m['text'] as String?) ?? '',
+    selected: (m['selected'] as bool?) ?? false,
+  );
+}
+
 class StickyNoteWidget extends StatefulWidget{
   final StickyNote note;
   final Size minSize;
