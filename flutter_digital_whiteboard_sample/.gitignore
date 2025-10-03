@@ -47,3 +47,11 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Firebase service accounts and env files
+serviceAccount*.json
+*.env
+
+# Firebase mobile config (optional if public repo)
+google-services.json
+GoogleService-Info.plist
