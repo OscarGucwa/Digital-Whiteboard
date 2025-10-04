@@ -48,3 +48,19 @@ Thumbs.db
 *.mov
 *.wmv
 
+
+flutter_digital_whiteboard/.dart_tool/
+
+flutter_digital_whiteboard/android/
+
+flutter_digital_whiteboard/build/
+
+flutter_digital_whiteboard/ios/
+
+flutter_digital_whiteboard/linux/
+
+flutter_digital_whiteboard/macos/
+
+flutter_digital_whiteboard/windows/
+
+flutter_digital_whiteboard/
