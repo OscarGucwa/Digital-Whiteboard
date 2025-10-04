@@ -29,7 +29,8 @@ class _MyHomePageState extends State<MyHomePage> {
   late final WhiteboardStore _store;
   final String _boardId = 'default';
   Timer? _saveDebounce;
-  /// 绘制控制器 
+
+  /// 绘制控制器
   final DrawingController _drawingController = DrawingController();
 
   final TransformationController _transformationController =
@@ -44,7 +45,7 @@ class _MyHomePageState extends State<MyHomePage> {
       final payload = _notes.map((n) => n.toMap()).toList();
       await prefs.setString(_notesKey(_boardId), jsonEncode(payload));
     } catch (e) {
-    debugPrint('Persist notes failed: $e');
+      debugPrint('Persist notes failed: $e');
     }
   }
 
@@ -54,7 +55,10 @@ class _MyHomePageState extends State<MyHomePage> {
       final raw = prefs.getString(_notesKey(_boardId));
       if (raw == null || raw.isEmpty) return;
       final List data = jsonDecode(raw) as List;
-      final restored = data.cast<Map<String, dynamic>>().map(StickyNoteJson.fromMap).toList();
+      final restored = data
+          .cast<Map<String, dynamic>>()
+          .map(StickyNoteJson.fromMap)
+          .toList();
 
       // maintain z-order & selection as saved
       setState(() {
@@ -63,7 +67,8 @@ class _MyHomePageState extends State<MyHomePage> {
           ..addAll(restored);
         // ensure _nextNoteId continues from max id + 1
         if (_notes.isNotEmpty) {
-          _nextNoteId = (_notes.map((n) => n.id).reduce((a, b) => a > b ? a : b)) + 1;
+          _nextNoteId =
+              (_notes.map((n) => n.id).reduce((a, b) => a > b ? a : b)) + 1;
         }
       });
     } catch (e) {
@@ -72,8 +77,8 @@ class _MyHomePageState extends State<MyHomePage> {
   }
 
   void _scheduleSave() {
-  _saveDebounce?.cancel();
-  _saveDebounce = Timer(const Duration(milliseconds: 400), _persistBoard);
+    _saveDebounce?.cancel();
+    _saveDebounce = Timer(const Duration(milliseconds: 400), _persistBoard);
   }
 
   Future<void> _persistBoard() async {
@@ -145,17 +150,15 @@ class _MyHomePageState extends State<MyHomePage> {
     }
   }
 
-
   @override
   void initState() {
     super.initState();
-    _store = LocalPrefsStore(); // use ApiStore(...) later for Mongo
+    _store = FirestoreStore(); // Firebase DB
     _drawingController.addListener(_scheduleSave);
     _restoreBoard();
     _restoreNotes();
     _restoreTransform();
   }
-
 
   @override
   void dispose() {
@@ -169,8 +172,8 @@ class _MyHomePageState extends State<MyHomePage> {
 
   /// 获取画板数据 `getImageData()`
   Future<void> _getImageData() async {
-    final Uint8List? data =
-        (await _drawingController.getImageData())?.buffer.asUint8List();
+    final Uint8List? data = (await _drawingController.getImageData())?.buffer
+        .asUint8List();
     if (data == null) {
       debugPrint('获取图片数据失败');
       return;
@@ -183,7 +186,9 @@ class _MyHomePageState extends State<MyHomePage> {
           return Material(
             color: Colors.transparent,
             child: InkWell(
-                onTap: () => Navigator.pop(c), child: Image.memory(data)),
+              onTap: () => Navigator.pop(c),
+              child: Image.memory(data),
+            ),
           );
         },
       );
@@ -201,12 +206,15 @@ class _MyHomePageState extends State<MyHomePage> {
             child: InkWell(
               onTap: () => Navigator.pop(c),
               child: Container(
-                constraints:
-                const BoxConstraints(maxWidth: 500, maxHeight: 800),
+                constraints: const BoxConstraints(
+                  maxWidth: 500,
+                  maxHeight: 800,
+                ),
                 padding: const EdgeInsets.all(20.0),
                 child: SelectableText(
-                  const JsonEncoder.withIndent('  ')
-                  .convert(_drawingController.getJsonList()),
+                  const JsonEncoder.withIndent(
+                    '  ',
+                  ).convert(_drawingController.getJsonList()),
                 ),
               ),
             ),
@@ -222,7 +230,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
   //   final json = _drawingController.getJsonList();
   //   debugPrint(const JsonEncoder.withIndent('  ').convert(json));
-    
+
   //   _drawingController.addContent(StraightLine.fromJson(testLine1));
   //   _drawingController
   //       .addContents(<PaintContent>[StraightLine.fromJson(testLine2)]);
@@ -243,30 +251,35 @@ class _MyHomePageState extends State<MyHomePage> {
         leading: PopupMenuButton<Color>(
           icon: const Icon(Icons.color_lens),
           onSelected: (ui.Color value) => _drawingController.setStyle(
-              color: value.withValues(alpha: _colorOpacity)),
+            color: value.withValues(alpha: _colorOpacity),
+          ),
           itemBuilder: (_) {
             return <PopupMenuEntry<ui.Color>>[
               PopupMenuItem<Color>(
                 child: StatefulBuilder(
-                  builder: (BuildContext context,
-                      Function(void Function()) setState) {
-                    return Slider(
-                      value: _colorOpacity,
-                      onChanged: (double v) {
-                        setState(() => _colorOpacity = v);
-                        _drawingController.setStyle(
-                          color: _drawingController.drawConfig.value.color
-                              .withValues(alpha: _colorOpacity),
+                  builder:
+                      (
+                        BuildContext context,
+                        Function(void Function()) setState,
+                      ) {
+                        return Slider(
+                          value: _colorOpacity,
+                          onChanged: (double v) {
+                            setState(() => _colorOpacity = v);
+                            _drawingController.setStyle(
+                              color: _drawingController.drawConfig.value.color
+                                  .withValues(alpha: _colorOpacity),
+                            );
+                          },
                         );
                       },
-                    );
-                  },
                 ),
               ),
               ...Colors.accents.map((ui.Color color) {
                 return PopupMenuItem<ui.Color>(
-                    value: color,
-                    child: Container(width: 100, height: 50, color: color));
+                  value: color,
+                  child: Container(width: 100, height: 50, color: color),
+                );
               }),
             ];
           },
@@ -275,19 +288,20 @@ class _MyHomePageState extends State<MyHomePage> {
         systemOverlayStyle: SystemUiOverlayStyle.dark,
         actions: <Widget>[
           //IconButton(
-              //icon: const Icon(Icons.line_axis), onPressed: _addTestLine), //test line button does not work without 'test_data.dart'
+          //icon: const Icon(Icons.line_axis), onPressed: _addTestLine), //test line button does not work without 'test_data.dart'
           IconButton(
-              icon: const Icon(Icons.javascript_outlined), onPressed: _getJson),
+            icon: const Icon(Icons.javascript_outlined),
+            onPressed: _getJson,
+          ),
           IconButton(icon: const Icon(Icons.check), onPressed: _getImageData),
           IconButton(
-              icon: const Icon(Icons.restore_page_rounded),
-              onPressed: _restBoard),
+            icon: const Icon(Icons.restore_page_rounded),
+            onPressed: _restBoard,
+          ),
         ],
       ),
       body: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle(
-          systemNavigationBarColor: Colors.grey,
-        ),
+        value: SystemUiOverlayStyle(systemNavigationBarColor: Colors.grey),
         child: SafeArea(
           child: Column(
             children: <Widget>[
@@ -308,13 +322,17 @@ class _MyHomePageState extends State<MyHomePage> {
                           showDefaultActions: true,
                           showDefaultTools: true,
                           defaultToolsBuilder: (Type t, _) {
-                            return DrawingBoard.defaultTools(t, _drawingController)
+                            return DrawingBoard.defaultTools(
+                                t,
+                                _drawingController,
+                              )
                               ..insert(
                                 1,
                                 DefToolItem(
                                   icon: Icons.change_history_rounded,
                                   isActive: t == Triangle,
-                                  onTap: () => _drawingController.setPaintContent(Triangle()),
+                                  onTap: () => _drawingController
+                                      .setPaintContent(Triangle()),
                                 ),
                               )
                               ..insert(
@@ -326,14 +344,22 @@ class _MyHomePageState extends State<MyHomePage> {
                                     showDialog(
                                       context: context,
                                       barrierDismissible: false,
-                                      builder: (BuildContext c) => const Center(child: CircularProgressIndicator()),
+                                      builder: (BuildContext c) => const Center(
+                                        child: CircularProgressIndicator(),
+                                      ),
                                     );
                                     try {
                                       _drawingController.setPaintContent(
-                                        ImageContent(await getImage(ImageContent.getImageURL()), imageUrl: ImageContent.getImageURL()),
+                                        ImageContent(
+                                          await getImage(
+                                            ImageContent.getImageURL(),
+                                          ),
+                                          imageUrl: ImageContent.getImageURL(),
+                                        ),
                                       );
                                     } finally {
-                                      if (context.mounted) Navigator.pop(context);
+                                      if (context.mounted)
+                                        Navigator.pop(context);
                                     }
                                   },
                                 ),
@@ -354,15 +380,23 @@ class _MyHomePageState extends State<MyHomePage> {
                         // Sticky notes overlay — only captures events where a note exists.
                         ...List.generate(_notes.length, (i) {
                           final note = _notes[i];
-                          
 
                           return StatefulBuilder(
                             key: ValueKey('note-host-${note.id}'),
                             builder: (context, localSetState) {
                               Rect toScreenRect(StickyNote n) {
-                                final boardRect = Rect.fromLTWH(n.position.dx,n.position.dy,n.size.width,n.size.height);
-                                return MatrixUtils.transformRect(_transformationController.value, boardRect);
+                                final boardRect = Rect.fromLTWH(
+                                  n.position.dx,
+                                  n.position.dy,
+                                  n.size.width,
+                                  n.size.height,
+                                );
+                                return MatrixUtils.transformRect(
+                                  _transformationController.value,
+                                  boardRect,
+                                );
                               }
+
                               final r = toScreenRect(note); // screen-space rect
 
                               double boardWidth = constraints.maxWidth;
@@ -381,7 +415,9 @@ class _MyHomePageState extends State<MyHomePage> {
                                     scale: _currentScale,
                                     onTap: () {
                                       setState(() {
-                                        for (final n in _notes) {n.selected = false;}
+                                        for (final n in _notes) {
+                                          n.selected = false;
+                                        }
                                         note.selected = true;
                                       });
                                       _bringNoteToFront(i);
@@ -390,20 +426,32 @@ class _MyHomePageState extends State<MyHomePage> {
                                     onDragBoardDelta: (delta) {
                                       //only this note re-renders
                                       setState(() {
-                                        final newX = (note.position.dx + delta.dx)
-                                            .clamp(0.0, boardWidth - note.size.width);
-                                        final newY = (note.position.dy + delta.dy)
-                                            .clamp(0.0, boardHeight - note.size.height);
+                                        final newX =
+                                            (note.position.dx + delta.dx).clamp(
+                                              0.0,
+                                              boardWidth - note.size.width,
+                                            );
+                                        final newY =
+                                            (note.position.dy + delta.dy).clamp(
+                                              0.0,
+                                              boardHeight - note.size.height,
+                                            );
                                         note.position = Offset(newX, newY);
                                       });
                                       _scheduleSave();
                                     },
                                     onResizeBoardDelta: (delta) {
                                       setState(() {
-                                        final newW = (note.size.width + delta.dx)
-                                            .clamp(_noteMinW, boardWidth - note.position.dx);
-                                        final newH = (note.size.height + delta.dy)
-                                            .clamp(_noteMinH, boardHeight - note.position.dy);
+                                        final newW =
+                                            (note.size.width + delta.dx).clamp(
+                                              _noteMinW,
+                                              boardWidth - note.position.dx,
+                                            );
+                                        final newH =
+                                            (note.size.height + delta.dy).clamp(
+                                              _noteMinH,
+                                              boardHeight - note.position.dy,
+                                            );
                                         note.size = Size(newW, newH);
                                       });
                                       _scheduleSave();
@@ -423,7 +471,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                   ),
                                 ),
                               );
-                            }
+                            },
                           );
                         }),
                       ],
@@ -444,27 +492,30 @@ class _MyHomePageState extends State<MyHomePage> {
       ),
     );
   }
+
   final List<StickyNote> _notes = [];
   static const double _noteMinW = 120;
   static const double _noteMinH = 90;
 
-  double get _currentScale{
+  double get _currentScale {
     //InteractiveViewer uses uniform scale, m[0] is enough
     final m = _transformationController.value.storage;
     final s = m[0];
-    return (s == 0)? 1.0 : s;
+    return (s == 0) ? 1.0 : s;
   }
 
   int _nextNoteId = 0;
 
   void _addStickyNote() {
     setState(() {
-      for (final n in _notes) {n.selected=false;}
+      for (final n in _notes) {
+        n.selected = false;
+      }
       _notes.add(
         StickyNote(
           id: _nextNoteId++,
-          position: const Offset(60,60), //board coords
-          size: const Size(220,160),
+          position: const Offset(60, 60), //board coords
+          size: const Size(220, 160),
           color: Colors.amber.shade200,
           text: 'New note',
           selected: true,
@@ -473,14 +524,16 @@ class _MyHomePageState extends State<MyHomePage> {
     });
     _scheduleSave();
   }
+
   void _bringNoteToFront(int index) {
-    setState((){
+    setState(() {
       final n = _notes.removeAt(index);
       _notes.add(n);
     });
     _scheduleSave();
   }
-    static String _xformKey(String boardId) => 'wb.$boardId.xform.v1';
+
+  static String _xformKey(String boardId) => 'wb.$boardId.xform.v1';
 
   Future<void> _persistTransform() async {
     try {

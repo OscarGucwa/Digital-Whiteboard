@@ -3,18 +3,69 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
-
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 abstract class WhiteboardStore {
   Future<void> saveBoard(String boardId, List<Map<String, dynamic>> json);
   Future<List<Map<String, dynamic>>?> loadBoard(String boardId);
 }
 
+class FirestoreStore implements WhiteboardStore {
+  final FirebaseFirestore _db = FirebaseFirestore.instance;
+
+  @override
+  Future<void> saveBoard(
+    String boardId,
+    List<Map<String, dynamic>> data,
+  ) async {
+    print("Firestore save: writing ${data.length} shapes to boardId=$boardId");
+
+    try {
+      await _db.collection('boards').doc(boardId).set({
+        'shapes': data,
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
+      print("Firestore save: success");
+    } catch (e) {
+      print("Firestore save: failed $e");
+    }
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>?> loadBoard(String boardId) async {
+    print("Firestore load: fetching boardId=$boardId");
+
+    try {
+      final doc = await _db.collection('boards').doc(boardId).get();
+      print("Firestore load: doc exists = ${doc.exists}");
+
+      if (!doc.exists) return null;
+
+      final data = doc.data();
+
+      if (data == null || data['shapes'] == null) {
+        print("Firestore load: no shapes found ");
+        return null;
+      }
+
+      final shapes = List<Map<String, dynamic>>.from(data['shapes']);
+      print("Firestore load: loaded ${shapes.length} shapes ");
+      return shapes;
+    } catch (e) {
+      print("Firestore load: failed  $e");
+      return null;
+    }
+  }
+}
+
 class LocalPrefsStore implements WhiteboardStore {
   static String _key(String boardId) => 'wb.$boardId.v1';
 
   @override
-  Future<void> saveBoard(String boardId, List<Map<String, dynamic>> json) async {
+  Future<void> saveBoard(
+    String boardId,
+    List<Map<String, dynamic>> json,
+  ) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_key(boardId), jsonEncode(json));
   }
@@ -36,12 +87,15 @@ class ApiStore implements WhiteboardStore {
   ApiStore({required this.baseUrl, this.authToken});
 
   Map<String, String> get _headers => {
-        'Content-Type': 'application/json',
-        if (authToken != null) 'Authorization': 'Bearer $authToken',
-      };
+    'Content-Type': 'application/json',
+    if (authToken != null) 'Authorization': 'Bearer $authToken',
+  };
 
   @override
-  Future<void> saveBoard(String boardId, List<Map<String, dynamic>> json) async {
+  Future<void> saveBoard(
+    String boardId,
+    List<Map<String, dynamic>> json,
+  ) async {
     final uri = Uri.parse('$baseUrl/boards/$boardId');
     final body = jsonEncode({
       'items': json,
