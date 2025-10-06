@@ -1,8 +1,13 @@
 //The example file we used is published here:
 //https://pub.dev/packages/flutter_drawing_board/example by fluttercandies.com
 
+<<<<<<< HEAD
 //Our project uses the example as a foundation/starting point
 
+=======
+import 'dart:async';
+import 'dart:convert';
+>>>>>>> origin/feature/KAN-16-ux-data-design-design
 import 'dart:io';
 
 // Flutter SDK imports
@@ -21,6 +26,8 @@ import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 
 import 'my_home_page.dart';
+=======
+import 'package:flutter/services.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -72,6 +79,8 @@ class MyApp extends StatelessWidget {
     );
   }
 }
+<<<<<<< HEAD
+=======
 
 // Main screen widget
 class MyHomePage extends StatefulWidget {
