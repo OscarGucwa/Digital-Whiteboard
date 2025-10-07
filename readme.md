@@ -133,6 +133,9 @@ Branch:https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/featur
 Commits:https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/0ddeba76bf1fa53b832eec35d72aacc175a4b62b
 Pull request:https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/13
 ## Mason Meinscher
+KAN-24 **Frontend Implementation** *(sticky notes)* | [Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/fe2eb9129dc655a35138cbbe5922da187a8f3497/?at=feature%2FKAN-24-frontend-implementation-canvas-fl)
+| [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-24-frontend-implementation-canvas-fl) |
+ [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/10)
 
 ## Megan Botha
 
