@@ -128,10 +128,11 @@ Commits: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/bra
 Pull request: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/?state=ALL&query=KAN-16
 
 ## Angelica Barrientos
-KAN-36 Implement Select
-Branch:https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-36-implement-select
-Commits:https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/0ddeba76bf1fa53b832eec35d72aacc175a4b62b
-Pull request:https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/13
+- KAN-36 Implement Select
+    - Branch: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-36-implement-select
+    - Commits:https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-36-implement-select
+    - Pull Request/Merge: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/13
+    - Jira: https://cs3398-callisto-fall.atlassian.net/jira/software/projects/KAN/boards/1?selectedIssue=KAN-36
 ## Mason Meinscher
 
 ## Megan Botha
