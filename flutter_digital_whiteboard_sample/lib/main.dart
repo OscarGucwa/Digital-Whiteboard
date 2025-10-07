@@ -14,6 +14,14 @@ import 'firebase_options.dart';
 
 import 'my_home_page.dart';
 
+/// Application entry point.
+/// 
+/// - Ensures Flutter bindings are initialized before doing async work.
+/// - Initializes Firebase with platform-specific options from `firebase_options.dart`.
+/// - Configures global error handling via [FlutterError.onError]:
+///   - Dumps error details to the console.
+///   - Exits the app if in release mode.
+/// - Finally, launches the root widget [MyApp] using [runApp].
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -27,6 +35,13 @@ Future<void> main() async {
     }
   };
 
+/// Root widget of the application.
+/// 
+/// - Extends [StatelessWidget] since it has no mutable state.
+/// - Wraps the app in a [MaterialApp] with:
+///   - Title: "Drawing Test".
+///   - Theme: A basic blue primary swatch.
+///   - Home: The [MyHomePage] widget, which contains the whiteboard logic.
   runApp(const MyApp());
 }
 
