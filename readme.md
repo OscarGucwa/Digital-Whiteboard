@@ -51,6 +51,7 @@ List the ready features here:
   revisit past work and track changes.
 
 
+
 ## Screenshots
 ![Example screenshot](./images/temppic.png)
 - testing
@@ -102,3 +103,59 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 <!-- This project is open source and available under the [... License](). -->
 
 <!-- You don't have to include all sections - just the one's relevant to your project -->
+
+SPRINT 1
+
+## Oscar Gucwa
+KAN-17 Create initial whiteboard code with flutter 
+Branch: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/5be15b486e8bd5065861e7822312865d7d1f1491/?at=feature%2FKAN-17-create-whiteboard
+Commits: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-17-create-whiteboard
+Pull request: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/5
+
+KAN-19 In-Session Persistence
+Branch: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/26c04cc9910186c5d8823212cb1e0f1f6aa7dea1/?at=feature%2FKAN-19-in-session-persistence
+Commits: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-19-in-session-persistence
+Pull request: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/?state=ALL&query=KAN-19
+
+KAN-23 UI/UX Design for Sticky Notes Tool
+Branch: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/bd08cbd3339bd35ef255976ccee7d55d5b25cdca/?at=feature%2FKAN-23-ui-ux-design-for-sticky-notes-too
+Commits: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-23-ui-ux-design-for-sticky-notes-too
+Pull request: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/11
+
+KAN-16 UX & Data Design (Design)
+Branch: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/11bde7d91318e3147f065134bcfb2b4fc639f34a/?at=feature%2FKAN-16-ux-data-design-design
+Commits: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-16-ux-data-design-design
+Pull request: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/?state=ALL&query=KAN-16
+
+## Angelica Barrientos
+
+## Mason Meinscher
+
+## Megan Botha
+
+## Julia Macron
+
+
+Reports
+
+	(add a screenshot of the burnup chart, I dont know how to do this in the readme -Oscar)
+
+Next Steps
+
+## Oscar:
+	
+	Split methods into different files and sort the project into sub folders util, ui, DB, etc.
+	Dynamically Genorate the whiteboard so it fills the entire screen and users can scroll out to get more space.
+	Add a login page.
+
+## Angelica Barrientos
+
+
+## Mason Meinscher
+
+
+## Megan Botha
+
+
+## Julia Macron
+
