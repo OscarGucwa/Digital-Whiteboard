@@ -140,7 +140,7 @@ Pull request:https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-re
 
 
 Reports
-
+![burnup](./images/Sprint1Burnup.png)
 	(add a screenshot of the burnup chart, I dont know how to do this in the readme -Oscar)
 
 Next Steps
