@@ -128,7 +128,10 @@ Commits: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/bra
 Pull request: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/?state=ALL&query=KAN-16
 
 ## Angelica Barrientos
-
+KAN-36 Implement Select
+Branch:https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-36-implement-select
+Commits:https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/0ddeba76bf1fa53b832eec35d72aacc175a4b62b
+Pull request:https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/13
 ## Mason Meinscher
 
 ## Megan Botha
@@ -149,7 +152,8 @@ Next Steps
 	Add a login page.
 
 ## Angelica Barrientos
-
+   Add more features, such as being able to choose colors off a gradient(when your mouse hovers over it, it changes color), 
+   add more shapes, able to add images/documents to your whiteboard and draw/edit them.
 
 ## Mason Meinscher
 
