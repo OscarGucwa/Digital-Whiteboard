@@ -358,8 +358,9 @@ class _MyHomePageState extends State<MyHomePage> {
                                         ),
                                       );
                                     } finally {
-                                      if (context.mounted)
+                                      if (context.mounted) {
                                         Navigator.pop(context);
+                                      }
                                     }
                                   },
                                 ),
