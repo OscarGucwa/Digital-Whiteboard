@@ -104,7 +104,9 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 
 <!-- You don't have to include all sections - just the one's relevant to your project -->
 
-SPRINT 1
+## SPRINT 1
+
+ - Retrospective 1: https://docs.google.com/presentation/d/1JPnKu0U-o8_Ll2qKRhDEjJW5XSj5o6Eu/edit?slide=id.p1#slide=id.p1
 
 ## Oscar Gucwa
 KAN-17 Create initial whiteboard code with flutter 
