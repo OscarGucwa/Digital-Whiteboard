@@ -134,6 +134,9 @@ Pull request: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-r
      - Pull request:https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/13
      - Jira: https://cs3398-callisto-fall.atlassian.net/jira/software/projects/KAN/boards/1?selectedIssue=KAN-36
 ## Mason Meinscher
+KAN-24 **Frontend Implementation** *(sticky notes)* | [Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-24-frontend-implementation-canvas-fl) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-24-frontend-implementation-canvas-fl) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/10)  
+KAN-38 **Implement Delete** | [Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-38-implement-delete) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-38-implement-delete) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/8)  
+KAN-49 **Separate Classes Into Individual Files** | [Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/KAN-49-separate-classes) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/KAN-49-separate-classes) | [Pull Request](https://bitbucket.org/%7B296e5f6e-ede3-4ce5-ab0f-68a0f798d112%7D/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/pull-requests/12)
 
 ## Megan Botha
 
