@@ -90,7 +90,7 @@ To do:
 ## Acknowledgements
 Give credit here.
 - This project was inspired by...
-- This project was based on [this tutorial](https://www.example.com).
+- This project was based on [this example](https://pub.dev/packages/flutter_drawing_board/example).
 - Many thanks to...
 
 
@@ -160,7 +160,8 @@ Next Steps
    add more shapes, able to add images/documents to your whiteboard and draw/edit them.
 
 ## Mason Meinscher
-
+- Add the ability to write & solve equations on the board
+- Add tools for flow charts or UML/ER diagrams
 
 ## Megan Botha
 
