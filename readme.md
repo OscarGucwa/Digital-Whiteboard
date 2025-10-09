@@ -141,6 +141,10 @@ KAN-38 **Implement Delete** | [Branch](https://bitbucket.org/cs3398-callisto-f25
 KAN-49 **Separate Classes Into Individual Files** | [Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/KAN-49-separate-classes) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/KAN-49-separate-classes) | [Pull Request](https://bitbucket.org/%7B296e5f6e-ede3-4ce5-ab0f-68a0f798d112%7D/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/pull-requests/12)
 
 ## Megan Botha
+KAN-44 Initial Setup Database Backend for Save Functionality
+    - Branch: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/95b12125cfc19cd623c9f4d1b2c7575a3b0d3fdc/?at=feature%2FKAN-44-firebase
+    - Commits: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-44-firebase
+    - Pull Request: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/14
 
 ## Julia Macron
 
@@ -167,6 +171,8 @@ Next Steps
 - Add tools for flow charts or UML/ER diagrams
 
 ## Megan Botha
+- Add the ability to save sticky notes into the database
+- Add ways to select different whiteboards and load them
 
 
 ## Julia Macron
