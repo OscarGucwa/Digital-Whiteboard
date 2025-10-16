@@ -1,1 +1,43 @@
-{"flutter":{"platforms":{"dart":{"lib/firebase_options.dart":{"projectId":"callisto-whiteboard","configurations":{"web":"1:978696519783:web:8359ef7ecf8fbcbcd7d4c2"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "callisto-whiteboard",
+          "configurations": {
+            "web": "1:978696519783:web:8359ef7ecf8fbcbcd7d4c2"
+          }
+        }
+      }
+    }
+  },
+  "emulators": {
+    "singleProjectMode": true,
+    "auth": {
+      "port": 9099
+    },
+    "firestore": {
+      "port": 8080
+    },
+    "hosting": {
+      "port": 5000
+    },
+    "ui": {
+      "enabled": true
+    }
+  },
+  "hosting": {
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}
