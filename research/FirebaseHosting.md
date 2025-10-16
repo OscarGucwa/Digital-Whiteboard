@@ -16,7 +16,7 @@ We are limited on our outgoing data, but we should only be hosting it on firebas
 we are testing collaboration or demoing.
 
 ## How to Host on Firebase
-download nodejs (LTS version). It should include npm https://nodejs.org
+download nodejs (LTS version). It should include npm https://nodejs.org  
 download firebase cli: https://firebase.google.com/docs/cli#windows-standalone-binary
 [Source](https://firebase.google.com/docs/hosting/quickstart#install-cli)
 
