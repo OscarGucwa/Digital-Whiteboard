@@ -20,26 +20,26 @@ download nodejs (LTS version). It should include npm https://nodejs.org
 download firebase cli: https://firebase.google.com/docs/cli#windows-standalone-binary
 [Source](https://firebase.google.com/docs/hosting/quickstart#install-cli)
 
-# In Your Terminal
+### In Your Terminal
 Please read everything before executing any commands
 
-path\to\flutter_digital_whiteboard_sample> flutter build web --release
+<pre> ```shell path\to\digital_whiteboard_sample> flutter build web --release ``` </pre>
 - In order to host the app on firebase (or locally), we need our flutter web build
 - Use the release version to see the end user's perspective
 
-path\to\flutter_digital_whiteboard_sample> firebase init emulators
+<pre> ```shell path\to\digital_whiteboard_sample> firebase init emulators ``` </pre>
 - You should not have to do this, since it will already be set up in firebase.json
 - Select Authentication, Firestore, and Hosting.
 - Use default ports unless there is a conflict
 
-path\to\flutter_digital_whiteboard_sample> firebase init hosting
+<pre> ```shell path\to\digital_whiteboard_sample> firebase init hosting ``` </pre>
 - This should also already be set up in firebase.json
 - set **build/web** as public directory
 - configure as single-page app
 - do not do the github thing
 - do not overwrite index.html
 
-path\to\flutter_digital_whiteboard_sample> firebase emulators:start
+<pre> ```shell path\to\digital_whiteboard_sample> firebase emulators:start ``` </pre>
 - This will locally host the web app, emulating what it what be like without deploying
 - You might get scary warnings, ignore them
 - To view the web app, use the IP address under Host:Port for Hosting.
@@ -47,11 +47,11 @@ path\to\flutter_digital_whiteboard_sample> firebase emulators:start
 - Type the ip address into your browser --> there it is
 - It's still locally hosted, but you don't have to build it every time
 
-path\to\flutter_digital_whiteboard_sample> firebase deploy --only hosting
+<pre> ```shell path\to\digital_whiteboard_sample> firebase deploy --only hosting ``` </pre>
 - This Uploads the build to live Firebase hosting
 - should be able to access it via https://callisto-whiteboard.web.app
 
-path\to\flutter_digital_whiteboard_sample> firebase hosting:disable
+<pre> ```shell path\to\digital_whiteboard_sample> firebase hosting:disable ``` </pre>
 - This stops serving the app. It will be cached in your browser, 
 so if you close and reopen the tab the site will probably still be there
 
