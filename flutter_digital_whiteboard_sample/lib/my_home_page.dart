@@ -15,8 +15,26 @@ import 'triangle.dart';                   // Custom triangle draw class
 import 'image_content.dart';              // Custom image paint content wrapper
 import 'utils/image_utils.dart';          // getImage url + ui.Image loader
 import 'sticky_note.dart';                // Sticky notes widget + model
+import 'login_screen.dart';               // for initial login screen
+import 'login_screen.dart';
 
 import 'test_data.dart'; //required to put predefined "test lines" on the white board
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Login UI',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: const LoginScreen(),
+    );
+  }
+}
 
 // Stateful widget that is the whiteboard screen
 class MyHomePage extends StatefulWidget {
