@@ -1,20 +1,20 @@
-import 'dart:async';                      // Timer
-import 'dart:convert';                    // JsonEncode/Decode
-import 'dart:ui' as ui;                   // low-level drawing types
+import 'dart:async'; // Timer
+import 'dart:convert'; // JsonEncode/Decode
+import 'dart:ui' as ui; // low-level drawing types
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';   // System UI overlays
+import 'package:flutter/services.dart'; // System UI overlays
 import 'package:flutter_drawing_board/flutter_drawing_board.dart';
 import 'package:flutter_drawing_board/paint_contents.dart';
 import 'package:flutter_drawing_board/paint_extension.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'store.dart';                      // Firestore backed WhiteboardStore file
-import 'triangle.dart';                   // Custom triangle draw class
-import 'image_content.dart';              // Custom image paint content wrapper
-import 'utils/image_utils.dart';          // getImage url + ui.Image loader
-import 'sticky_note.dart';                // Sticky notes widget + model
+import 'store.dart'; // Firestore backed WhiteboardStore file
+import 'triangle.dart'; // Custom triangle draw class
+import 'image_content.dart'; // Custom image paint content wrapper
+import 'utils/image_utils.dart'; // getImage url + ui.Image loader
+import 'sticky_note.dart'; // Sticky notes widget + model
 
 import 'test_data.dart'; //required to put predefined "test lines" on the white board
 
@@ -23,13 +23,12 @@ class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key});
 
   @override
-  State<MyHomePage> createState() => _MyHomePageState();  // MyHomePage is created
+  State<MyHomePage> createState() => _MyHomePageState(); // MyHomePage is created
 }
 
 /// This class manages the full lifecycle and state of the whiteboard screen,
 /// including drawing operations, sticky notes, persistence, and viewport transforms.
 class _MyHomePageState extends State<MyHomePage> {
-  
   // persistance backend for storing strokes
   late final WhiteboardStore _store;
 
@@ -37,12 +36,13 @@ class _MyHomePageState extends State<MyHomePage> {
 
   // Debounce timer for save bursts
   Timer? _saveDebounce;
-  
+
   // controller from flutter_drawing_board import
   final DrawingController _drawingController = DrawingController();
 
   // Handels 4x4 pan/zoom
-  final TransformationController _transformationController = TransformationController();
+  final TransformationController _transformationController =
+      TransformationController();
 
   // Current alpha value assigned to color
   double _colorOpacity = 1;
@@ -52,37 +52,38 @@ class _MyHomePageState extends State<MyHomePage> {
 
   // ---------- Sticky Notes: persist & restore (SharedPreferences) ----------
 
-/// Saves the current list of sticky notes to local persistent storage
-/// using SharedPreferences.
-/// 
-/// Each note is converted to a Map via `toMap()`, encoded as JSON,
-/// and written under a board-specific key. This allows notes to
-/// persist between sessions.
-/// 
-/// Logs a debug message if persistence fails
+  /// Saves the current list of sticky notes to local persistent storage
+  /// using SharedPreferences.
+  ///
+  /// Each note is converted to a Map via `toMap()`, encoded as JSON,
+  /// and written under a board-specific key. This allows notes to
+  /// persist between sessions.
+  ///
+  /// Logs a debug message if persistence fails
   Future<void> _persistNotes() async {
     try {
-      // SharedPreferences instance (local key value storage)
-      final prefs = await SharedPreferences.getInstance();
+      // // SharedPreferences instance (local key value storage)
+      // final prefs = await SharedPreferences.getInstance();
+      final shapes = _drawingController.getJsonList();
+      final notes = _notes.map((n) => n.toMap()).toList();
 
-      // Converts each stickynote object into a map and collects the list
-      final payload = _notes.map((n) => n.toMap()).toList();
+      await _store.saveBoard(_boardId, shapes, notes: notes);
 
-      // Encode the list of maps as JSON and save it under a board-specific key
-      await prefs.setString(_notesKey(_boardId), jsonEncode(payload));
+      await _persistTransform();
+      print("Persist board + notes success");
     } catch (e) {
       // Log any failure
       debugPrint('Persist notes failed: $e');
     }
   }
 
-/// Restores sticky notes from local persistent storage (SharedPreferences).
-/// 
-/// Decodes the saved JSON string into `StickyNote` objects and updates
-/// the `_notes` list while preserving z-order and selection state.
-/// Also ensures `_nextNoteId` continues from the highest restored ID + 1.
-/// 
-/// If no notes are saved, or if decoding fails, nothing is restored.
+  /// Restores sticky notes from local persistent storage (SharedPreferences).
+  ///
+  /// Decodes the saved JSON string into `StickyNote` objects and updates
+  /// the `_notes` list while preserving z-order and selection state.
+  /// Also ensures `_nextNoteId` continues from the highest restored ID + 1.
+  ///
+  /// If no notes are saved, or if decoding fails, nothing is restored.
   Future<void> _restoreNotes() async {
     try {
       // Get the SharedPreferences instance
@@ -96,7 +97,7 @@ class _MyHomePageState extends State<MyHomePage> {
       // Decode the JSON string into a raw List of dynamic objects
       final List data = jsonDecode(raw) as List;
 
-       // Convert each map back into a StickyNote using the fromMap factory/extension
+      // Convert each map back into a StickyNote using the fromMap factory/extension
       final restored = data
           .cast<Map<String, dynamic>>()
           .map(StickyNoteJson.fromMap)
@@ -105,9 +106,9 @@ class _MyHomePageState extends State<MyHomePage> {
       // Update the state with restored notes while preserving z-order & selection
       setState(() {
         _notes
-          ..clear()               // remove exsisting notes
-          ..addAll(restored);     // add all restored notes
-        
+          ..clear() // remove exsisting notes
+          ..addAll(restored); // add all restored notes
+
         // Update _nextNoteId so new notes continue from the highest saved ID + 1
         if (_notes.isNotEmpty) {
           _nextNoteId =
@@ -115,18 +116,18 @@ class _MyHomePageState extends State<MyHomePage> {
         }
       });
     } catch (e) {
-      // Log any failure 
+      // Log any failure
       debugPrint('Restore notes failed: $e');
     }
   }
 
-/// Schedules a debounced save of the current board state.
-/// 
-/// Cancels any existing debounce timer and starts a new one with a
-/// 400ms delay. When the timer fires, `_persistBoard()` is called to
-/// save strokes, sticky notes, and transform data.
-/// 
-/// Prevents excessive writes when frequent edits occur.
+  /// Schedules a debounced save of the current board state.
+  ///
+  /// Cancels any existing debounce timer and starts a new one with a
+  /// 400ms delay. When the timer fires, `_persistBoard()` is called to
+  /// save strokes, sticky notes, and transform data.
+  ///
+  /// Prevents excessive writes when frequent edits occur.
   void _scheduleSave() {
     _saveDebounce?.cancel();
     _saveDebounce = Timer(const Duration(milliseconds: 400), _persistBoard);
@@ -134,17 +135,16 @@ class _MyHomePageState extends State<MyHomePage> {
 
   // ---------- Board: persist & restore (strokes + notes + transform) --------
 
-/// Persists the entire whiteboard state (strokes, notes, and transform).
-/// 
-/// - Retrieves the current drawing contents from [_drawingController] as JSON.
-/// - Saves the JSON list to the backend store using [_store].
-/// - Persists sticky notes locally via [_persistNotes].
-/// - Persists the viewport transform via [_persistTransform].
-/// 
-/// Any errors during persistence are caught and logged.
+  /// Persists the entire whiteboard state (strokes, notes, and transform).
+  ///
+  /// - Retrieves the current drawing contents from [_drawingController] as JSON.
+  /// - Saves the JSON list to the backend store using [_store].
+  /// - Persists sticky notes locally via [_persistNotes].
+  /// - Persists the viewport transform via [_persistTransform].
+  ///
+  /// Any errors during persistence are caught and logged.
   Future<void> _persistBoard() async {
     try {
-
       // Extract current list of strokes/shapes as JSON objects
       final list = _drawingController.getJsonList();
 
@@ -162,60 +162,91 @@ class _MyHomePageState extends State<MyHomePage> {
     }
   }
 
-/// Restores the whiteboard’s drawing contents from persistent storage.
-/// 
-/// - Loads a list of saved JSON items from [_store].
-/// - Reconstructs each [PaintContent] using [_contentFromJson].
-/// - Clears the current board and repopulates it with restored contents.
-/// - Calls [setState] to trigger a rebuild if contents were restored.
-/// 
-/// If no items are found or an error occurs, the method exits.
+  /// Restores the whiteboard’s drawing contents from persistent storage.
+  ///
+  /// - Loads a list of saved JSON items from [_store].
+  /// - Reconstructs each [PaintContent] using [_contentFromJson].
+  /// - Clears the current board and repopulates it with restored contents.
+  /// - Calls [setState] to trigger a rebuild if contents were restored.
+
   Future<void> _restoreBoard() async {
     try {
+      final data = await (_store as FirestoreStore).loadBoard(_boardId);
+      if (data == null) return;
 
-      // Load saved board items (a list of JSON maps) from the backend store
-      final items = await _store.loadBoard(_boardId);
-
-      if (items == null) return;
-      
-      // Prepare a list to hold reconstructed PaintContent objects
-      final contents = <PaintContent>[];
-
-      // For each saved JSON map, rebuild the corresponding drawing content
-      for (final m in items) {
-        final c = await _contentFromJson(m);
-        if (c != null) contents.add(c);
+      final items = (data['shapes'] as List?)?.cast<Map<String, dynamic>>();
+      if (items != null && items.isNotEmpty) {
+        final contents = <PaintContent>[];
+        for (final m in items) {
+          final c = await _contentFromJson(m);
+          if (c != null) contents.add(c);
+        }
+        _drawingController
+          ..clear()
+          ..addContents(contents);
       }
-
-      // If we successfully rebuilt any contents and the widget is still active
-      if (contents.isNotEmpty && mounted) {
-
-        // Clear the current drawing board
-        _drawingController.clear();
-
-        // Add the restored contents to the controller
-        _drawingController.addContents(contents);
-
-        // Trigger a rebuild to update the UI
-        setState(() {});
+      final notesData = (data['notes'] as List?)?.cast<Map<String, dynamic>>();
+      if (notesData != null && notesData.isNotEmpty) {
+        setState(() {
+          _notes
+            ..clear()
+            ..addAll(notesData.map(StickyNoteJson.fromMap));
+          _nextNoteId = _notes.isEmpty
+              ? 0
+              : _notes.map((n) => n.id).reduce((a, b) => a > b ? a : b) + 1;
+        });
       }
+      setState(() {});
     } catch (e) {
-      // Log any error
       debugPrint('Restore failed: $e');
     }
   }
+  // /// If no items are found or an error occurs, the method exits.
+  //   Future<void> _restoreBoard() async {
+  //     try {
 
-/// Reconstructs a [PaintContent] object from a JSON map.
-/// 
-/// - Reads the `type` field to determine which content type to build.
-/// - Supports built-in shapes (line, rectangle, circle, eraser, etc.)
-///   and custom types like [Triangle] and [ImageContent].
-/// - For [ImageContent], loads the image asynchronously via [getImage].
-/// 
-/// Returns the reconstructed [PaintContent], or `null` if the type
-/// is unknown or invalid.
+  //       // Load saved board items (a list of JSON maps) from the backend store
+  //       final items = await _store.loadBoard(_boardId);
+
+  //       if (items == null) return;
+
+  //       // Prepare a list to hold reconstructed PaintContent objects
+  //       final contents = <PaintContent>[];
+
+  //       // For each saved JSON map, rebuild the corresponding drawing content
+  //       for (final m in items) {
+  //         final c = await _contentFromJson(m);
+  //         if (c != null) contents.add(c);
+  //       }
+
+  //       // If we successfully rebuilt any contents and the widget is still active
+  //       if (contents.isNotEmpty && mounted) {
+
+  //         // Clear the current drawing board
+  //         _drawingController.clear();
+
+  //         // Add the restored contents to the controller
+  //         _drawingController.addContents(contents);
+
+  //         // Trigger a rebuild to update the UI
+  //         setState(() {});
+  //       }
+  //     } catch (e) {
+  //       // Log any error
+  //       debugPrint('Restore failed: $e');
+  //     }
+  //   }
+
+  /// Reconstructs a [PaintContent] object from a JSON map.
+  ///
+  /// - Reads the `type` field to determine which content type to build.
+  /// - Supports built-in shapes (line, rectangle, circle, eraser, etc.)
+  ///   and custom types like [Triangle] and [ImageContent].
+  /// - For [ImageContent], loads the image asynchronously via [getImage].
+  ///
+  /// Returns the reconstructed [PaintContent], or `null` if the type
+  /// is unknown or invalid.
   Future<PaintContent?> _contentFromJson(Map<String, dynamic> data) async {
-
     // Get the "type" field to identify which PaintContent to rebuild
     final String? type = data['type'] as String?;
     if (type == null) return null;
@@ -264,13 +295,13 @@ class _MyHomePageState extends State<MyHomePage> {
     }
   }
 
-/// Initializes state when the widget is first created.
-/// 
-/// - Instantiates the backend store ([FirestoreStore]).
-/// - Registers a listener on [_drawingController] to trigger
-///   debounced saves on any change.
-/// - Restores previously saved board contents, sticky notes,
-///   and viewport transform to continue from the last session.
+  /// Initializes state when the widget is first created.
+  ///
+  /// - Instantiates the backend store ([FirestoreStore]).
+  /// - Registers a listener on [_drawingController] to trigger
+  ///   debounced saves on any change.
+  /// - Restores previously saved board contents, sticky notes,
+  ///   and viewport transform to continue from the last session.
   @override
   void initState() {
     super.initState();
@@ -287,46 +318,45 @@ class _MyHomePageState extends State<MyHomePage> {
     _restoreTransform();
   }
 
-/// Cleans up resources when the widget is removed from the tree.
-/// 
-/// - Cancels any pending debounce timers.
-/// - Removes listeners from [_drawingController].
-/// - Performs a final best-effort save of the board and notes.
-/// - Disposes the [_drawingController] to free resources.
-/// - Calls [super.dispose] to complete teardown.
+  /// Cleans up resources when the widget is removed from the tree.
+  ///
+  /// - Cancels any pending debounce timers.
+  /// - Removes listeners from [_drawingController].
+  /// - Performs a final best-effort save of the board and notes.
+  /// - Disposes the [_drawingController] to free resources.
+  /// - Calls [super.dispose] to complete teardown.
   @override
   void dispose() {
-
     // Cancel any pending debounce save timer
     _saveDebounce?.cancel();
 
     // Remove the stroke change listener
     _drawingController.removeListener(_scheduleSave);
 
-     // Perform a last best-effort save of the board and notes
+    // Perform a last best-effort save of the board and notes
     _persistBoard();
     _persistNotes();
 
     // Dispose of the drawing controller to free resources
     _drawingController.dispose();
 
-     // Teardown
+    // Teardown
     super.dispose();
   }
 
   // ----- Utilities: export image, view JSON, reset transform -----
-  
-/// Captures the current drawing board as an image and displays it in a dialog.
-/// 
-/// - Uses [_drawingController.getImageData] to render the canvas to raw
-///   image bytes ([Uint8List]).
-/// - If the capture fails, logs an error message and returns.
-/// - If successful and the widget is still mounted, shows the image
-///   in a full-screen dialog. The dialog can be dismissed by tapping.
-  Future<void> _getImageData() async {
 
+  /// Captures the current drawing board as an image and displays it in a dialog.
+  ///
+  /// - Uses [_drawingController.getImageData] to render the canvas to raw
+  ///   image bytes ([Uint8List]).
+  /// - If the capture fails, logs an error message and returns.
+  /// - If successful and the widget is still mounted, shows the image
+  ///   in a full-screen dialog. The dialog can be dismissed by tapping.
+  Future<void> _getImageData() async {
     // Render the current board contents to image data (Uint8List)
-    final Uint8List? data = (await _drawingController.getImageData())?.buffer.asUint8List();
+    final Uint8List? data = (await _drawingController.getImageData())?.buffer
+        .asUint8List();
 
     // If no image data was produced, log an error and return
     if (data == null) {
@@ -340,10 +370,11 @@ class _MyHomePageState extends State<MyHomePage> {
         context: context,
         builder: (BuildContext c) {
           return Material(
-            color: Colors.transparent,      // Background of the dialog is see-through
+            color:
+                Colors.transparent, // Background of the dialog is see-through
             child: InkWell(
-              onTap: () => Navigator.pop(c),  // Close dialog when tapped
-              child: Image.memory(data),      // Display the captured image
+              onTap: () => Navigator.pop(c), // Close dialog when tapped
+              child: Image.memory(data), // Display the captured image
             ),
           );
         },
@@ -351,34 +382,34 @@ class _MyHomePageState extends State<MyHomePage> {
     }
   }
 
-/// Displays the current drawing board’s contents as formatted JSON.
-/// 
-/// - Retrieves the board contents from [_drawingController.getJsonList].
-/// - Prints the JSON with indentation.
-/// - Shows the JSON inside a modal dialog with scrollable, selectable text.
-/// - Dialog closes when tapped.
+  /// Displays the current drawing board’s contents as formatted JSON.
+  ///
+  /// - Retrieves the board contents from [_drawingController.getJsonList].
+  /// - Prints the JSON with indentation.
+  /// - Shows the JSON inside a modal dialog with scrollable, selectable text.
+  /// - Dialog closes when tapped.
   Future<void> _getJson() async {
-
     // Open a dialog to display the JSON
     showDialog<void>(
       context: context,
       builder: (BuildContext c) {
         return Center(
           child: Material(
-            color: Colors.white,                    // White background for readability
+            color: Colors.white, // White background for readability
             child: InkWell(
-              onTap: () => Navigator.pop(c),          // Close when tapped anywhere
+              onTap: () => Navigator.pop(c), // Close when tapped anywhere
               child: Container(
                 constraints: const BoxConstraints(
-                  maxWidth: 500,                      // Limit dialog width
-                  maxHeight: 800,                     // Limit dialog height
+                  maxWidth: 500, // Limit dialog width
+                  maxHeight: 800, // Limit dialog height
                 ),
                 padding: const EdgeInsets.all(20.0),
 
                 // Print the JSON with two-space indentation
                 child: SelectableText(
-                  const JsonEncoder.withIndent('  ')
-                  .convert(_drawingController.getJsonList()),
+                  const JsonEncoder.withIndent(
+                    '  ',
+                  ).convert(_drawingController.getJsonList()),
                 ),
               ),
             ),
@@ -388,15 +419,15 @@ class _MyHomePageState extends State<MyHomePage> {
     );
   }
 
-/// Adds predefined test strokes to the drawing board for debugging purposes.
-/// 
-/// - Requires `test_data.dart` to provide sample JSON definitions (e.g., `testLine1`, `testLine2`).
-/// - Prints the current board JSON to the debug console.
-/// - Adds sample strokes (straight line, simple line, eraser) to the board
-///   using their JSON definitions.
-/// 
-/// *Note:* This method is commented out by default since it depends
-/// on external test data.
+  /// Adds predefined test strokes to the drawing board for debugging purposes.
+  ///
+  /// - Requires `test_data.dart` to provide sample JSON definitions (e.g., `testLine1`, `testLine2`).
+  /// - Prints the current board JSON to the debug console.
+  /// - Adds sample strokes (straight line, simple line, eraser) to the board
+  ///   using their JSON definitions.
+  ///
+  /// *Note:* This method is commented out by default since it depends
+  /// on external test data.
   // test line generation that requires 'test_data.dart' to be defined
   // void _addTestLine() {
 
@@ -410,13 +441,12 @@ class _MyHomePageState extends State<MyHomePage> {
   //   _drawingController.addContent(Eraser.fromJson(testLine2));
   // }
 
-/// Resets the whiteboard viewport transformation back to default.
-/// 
-/// - Sets the [_transformationController] matrix to [Matrix4.identity],
-///   effectively removing any zooming, panning, or rotation.
-/// - Useful for resetting the canvas view to its original state.
+  /// Resets the whiteboard viewport transformation back to default.
+  ///
+  /// - Sets the [_transformationController] matrix to [Matrix4.identity],
+  ///   effectively removing any zooming, panning, or rotation.
+  /// - Useful for resetting the canvas view to its original state.
   void _restBoard() {
-
     // Reset the transformation matrix to identity
     _transformationController.value = Matrix4.identity();
   }
@@ -677,22 +707,21 @@ class _MyHomePageState extends State<MyHomePage> {
 
   // ---------------- Sticky note state & helpers ----------------
 
-// List of all sticky notes currently placed on the whiteboard.
-// Each note contains position, size, color, text, and selection state.
+  // List of all sticky notes currently placed on the whiteboard.
+  // Each note contains position, size, color, text, and selection state.
   final List<StickyNote> _notes = [];
 
-// Minimum allowed width and height for any sticky note.
-// Prevents notes from being resized too small to interact with.
+  // Minimum allowed width and height for any sticky note.
+  // Prevents notes from being resized too small to interact with.
   static const double _noteMinW = 120;
   static const double _noteMinH = 90;
 
-/// Gets the current zoom scale of the whiteboard.
-/// 
-/// - Reads the [Matrix4] transformation from [_transformationController].
-/// - Since [InteractiveViewer] uses uniform scaling, the x-scale (m[0]) is enough.
-/// - Returns `1.0` if the scale matrix is invalid or zero.
+  /// Gets the current zoom scale of the whiteboard.
+  ///
+  /// - Reads the [Matrix4] transformation from [_transformationController].
+  /// - Since [InteractiveViewer] uses uniform scaling, the x-scale (m[0]) is enough.
+  /// - Returns `1.0` if the scale matrix is invalid or zero.
   double get _currentScale {
-
     // Access the 4x4 matrix representing the current transformation
     final m = _transformationController.value.storage;
 
@@ -703,25 +732,24 @@ class _MyHomePageState extends State<MyHomePage> {
     return (s == 0) ? 1.0 : s;
   }
 
-// Counter for generating unique IDs for new sticky notes.
+  // Counter for generating unique IDs for new sticky notes.
   int _nextNoteId = 0;
 
-/// Creates and adds a new sticky note to the whiteboard.
-/// 
-/// - Deselects all existing notes.
-/// - Creates a new [StickyNote] with:
-///   - Unique ID (from [_nextNoteId]).
-///   - Default position at (60, 60) board coordinates.
-///   - Default size of 220×160 pixels.
-///   - Default color (amber).
-///   - Default text label "New note".
-///   - Marked as selected.
-/// - Adds the note to [_notes] and triggers a UI rebuild.
-/// - Calls [_scheduleSave] to persist the new state.
+  /// Creates and adds a new sticky note to the whiteboard.
+  ///
+  /// - Deselects all existing notes.
+  /// - Creates a new [StickyNote] with:
+  ///   - Unique ID (from [_nextNoteId]).
+  ///   - Default position at (60, 60) board coordinates.
+  ///   - Default size of 220×160 pixels.
+  ///   - Default color (amber).
+  ///   - Default text label "New note".
+  ///   - Marked as selected.
+  /// - Adds the note to [_notes] and triggers a UI rebuild.
+  /// - Calls [_scheduleSave] to persist the new state.
   void _addStickyNote() {
     setState(() {
-
-       // Deselect all existing notes
+      // Deselect all existing notes
       for (final n in _notes) {
         n.selected = false;
       }
@@ -729,12 +757,12 @@ class _MyHomePageState extends State<MyHomePage> {
       // Create a new note and add it to the list
       _notes.add(
         StickyNote(
-          id: _nextNoteId++,                // Assign unique ID
-          position: const Offset(60, 60),   // Default starting position
-          size: const Size(220, 160),       // Default size
-          color: Colors.amber.shade200,   // Default note color
-          text: 'New note',                 // Default note text
-          selected: true,                   // New note is auto-selected
+          id: _nextNoteId++, // Assign unique ID
+          position: const Offset(60, 60), // Default starting position
+          size: const Size(220, 160), // Default size
+          color: Colors.amber.shade200, // Default note color
+          text: 'New note', // Default note text
+          selected: true, // New note is auto-selected
         ),
       );
     });
@@ -743,19 +771,18 @@ class _MyHomePageState extends State<MyHomePage> {
     _scheduleSave();
   }
 
-/// Brings a sticky note to the front of the z-order (topmost layer).
-/// 
-/// - Removes the note at the given [index] from [_notes].
-/// - Re-inserts it at the end of the list, which is rendered last.
-/// - Triggers a UI rebuild to reflect the new order.
-/// - Calls [_scheduleSave] to persist the updated state.
+  /// Brings a sticky note to the front of the z-order (topmost layer).
+  ///
+  /// - Removes the note at the given [index] from [_notes].
+  /// - Re-inserts it at the end of the list, which is rendered last.
+  /// - Triggers a UI rebuild to reflect the new order.
+  /// - Calls [_scheduleSave] to persist the updated state.
   void _bringNoteToFront(int index) {
     setState(() {
-
       // Remove the note at the given index
       final n = _notes.removeAt(index);
 
-       // Add it back to the end of the list (topmost in rendering order)
+      // Add it back to the end of the list (topmost in rendering order)
       _notes.add(n);
     });
 
@@ -765,21 +792,20 @@ class _MyHomePageState extends State<MyHomePage> {
 
   // ---------------- Transform (pan/zoom) persistence ----------------
 
-// Builds a unique key for saving/restoring the board's transform
-// (pan/zoom matrix) in [SharedPreferences].
+  // Builds a unique key for saving/restoring the board's transform
+  // (pan/zoom matrix) in [SharedPreferences].
   static String _xformKey(String boardId) => 'wb.$boardId.xform.v1';
 
-/// Persists the current whiteboard transform (pan/zoom state).
-/// 
-/// - Retrieves the [Matrix4] transformation matrix from
-///   [_transformationController].
-/// - Extracts its 16 storage values (list of doubles).
-/// - Encodes the list as JSON and stores it in [SharedPreferences]
-///   under a board-specific key.
-/// - Errors are caught and ignored to avoid breaking the app flow.
+  /// Persists the current whiteboard transform (pan/zoom state).
+  ///
+  /// - Retrieves the [Matrix4] transformation matrix from
+  ///   [_transformationController].
+  /// - Extracts its 16 storage values (list of doubles).
+  /// - Encodes the list as JSON and stores it in [SharedPreferences]
+  ///   under a board-specific key.
+  /// - Errors are caught and ignored to avoid breaking the app flow.
   Future<void> _persistTransform() async {
     try {
-
       // Get the SharedPreferences instance for local key-value storage
       final prefs = await SharedPreferences.getInstance();
 
@@ -789,21 +815,20 @@ class _MyHomePageState extends State<MyHomePage> {
       // Save the serialized matrix (JSON string) under the board-specific key
       await prefs.setString(_xformKey(_boardId), jsonEncode(m));
     } catch (_) {}
-      // Ignore errors silently — failure to persist is non-critical
+    // Ignore errors silently — failure to persist is non-critical
   }
 
-/// Persists the current whiteboard transform (pan/zoom state).
-/// 
-/// - Retrieves the [Matrix4] transformation matrix from
-///   [_transformationController].
-/// - Extracts its 16 storage values (list of doubles).
-/// - Encodes the list as JSON and stores it in [SharedPreferences]
-///   under a board-specific key.
-/// - Errors are caught and ignored to avoid breaking the app flow.
+  /// Persists the current whiteboard transform (pan/zoom state).
+  ///
+  /// - Retrieves the [Matrix4] transformation matrix from
+  ///   [_transformationController].
+  /// - Extracts its 16 storage values (list of doubles).
+  /// - Encodes the list as JSON and stores it in [SharedPreferences]
+  ///   under a board-specific key.
+  /// - Errors are caught and ignored to avoid breaking the app flow.
   Future<void> _restoreTransform() async {
     try {
-
-       // Get the SharedPreferences instance for local storage
+      // Get the SharedPreferences instance for local storage
       final prefs = await SharedPreferences.getInstance();
 
       // Load the saved transform JSON string (if any)
@@ -817,9 +842,9 @@ class _MyHomePageState extends State<MyHomePage> {
       // Convert dynamic list to doubles and rebuild the Matrix4
       final Matrix4 mat = Matrix4.fromList(vals.cast<double>());
 
-       // Update the transformation controller and refresh UI
+      // Update the transformation controller and refresh UI
       setState(() => _transformationController.value = mat);
     } catch (_) {}
-      // Ignore errors silently — failure to restore is non-critical
+    // Ignore errors silently — failure to restore is non-critical
   }
 }
