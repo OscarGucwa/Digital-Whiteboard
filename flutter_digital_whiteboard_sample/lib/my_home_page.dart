@@ -18,6 +18,22 @@ import 'sticky_note.dart'; // Sticky notes widget + model
 
 import 'test_data.dart'; //required to put predefined "test lines" on the white board
 
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Login UI',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: const LoginScreen(),
+    );
+  }
+}
+
 // Stateful widget that is the whiteboard screen
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key});
