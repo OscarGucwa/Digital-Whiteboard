@@ -71,12 +71,6 @@ class _MyHomePageState extends State<MyHomePage> {
 
       await _persistTransform();
       print("Persist board + notes success");
-
-      // // Converts each stickynote object into a map and collects the list
-      // final payload = _notes.map((n) => n.toMap()).toList();
-
-      // // Encode the list of maps as JSON and save it under a board-specific key
-      // await prefs.setString(_notesKey(_boardId), jsonEncode(payload));
     } catch (e) {
       // Log any failure
       debugPrint('Persist notes failed: $e');
