@@ -10,14 +10,16 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
 
   void _handleLogin() {
     // Optionally read the entered text
-    final enteredText = _nameController.text.trim();
+    final enteredEmail = _emailController.text.trim();
+    final enteredPassword = _passwordController.text.trim();
 
     // You can print it to console (optional)
-    debugPrint("User entered: $enteredText");
+    debugPrint("Email: $enteredEmail | Password: $enteredPassword");
 
     // No matter what, navigate to the whiteboard
     Navigator.pushReplacement(
@@ -44,9 +46,18 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: 40),
 
               TextField(
-                controller: _nameController,
+                controller: _emailController,
                 decoration: const InputDecoration(
                   labelText: 'Enter your email',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 30),
+
+              TextField(
+                controller: _passwordController,
+                decoration: const InputDecoration(
+                  labelText: 'Enter your password',
                   border: OutlineInputBorder(),
                 ),
               ),
