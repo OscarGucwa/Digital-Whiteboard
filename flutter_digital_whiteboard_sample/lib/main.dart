@@ -13,6 +13,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 
 import 'my_home_page.dart';
+import  'login_screen.dart';
 
 /// Application entry point.
 /// 
@@ -75,7 +76,12 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Drawing Test',
       theme: ThemeData(primarySwatch: Colors.blue),
-      home: const MyHomePage(),
+
+      home: const LoginScreen(),
+      
+      routes: {
+        '/home': (context) => const MyHomePage(),
+      },
     );
   }
 }
