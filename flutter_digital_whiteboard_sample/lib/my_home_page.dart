@@ -15,7 +15,8 @@ import 'triangle.dart';                   // Custom triangle draw class
 import 'image_content.dart';              // Custom image paint content wrapper
 import 'utils/image_utils.dart';          // getImage url + ui.Image loader
 import 'sticky_note.dart';                // Sticky notes widget + model
-import 'login_screen.dart';               // for initial login screen
+import 'login_screen.dart';   
+import 'selection_content.dart';            // for initial login screen
 
 import 'test_data.dart'; //required to put predefined "test lines" on the white board
 
@@ -602,9 +603,18 @@ class _MyHomePageState extends State<MyHomePage> {
                                     _addStickyNote();
                                   },
                                 ),
+                              )
+                              ..insert(
+                                4,
+                                DefToolItem(
+                                  icon: Icons.select_all,
+                                  isActive: t == SelectionContent,
+                                  onTap: () =>
+                                 _drawingController.setPaintContent(SelectionContent()),
+                                ),
                               );
-                          },
-                        ),
+                        },
+                      ),
 
                         // Sticky notes overlay — only captures events where a note exists.
                         ...List.generate(_notes.length, (i) {
