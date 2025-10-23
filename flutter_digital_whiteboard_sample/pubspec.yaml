@@ -39,6 +39,7 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   flutter_drawing_board: ^0.9.8
+  firebase_auth: ^5.7.0 
 
 dev_dependencies:
   flutter_test:

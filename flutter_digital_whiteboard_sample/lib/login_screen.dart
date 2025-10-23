@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'widgets/login_button.dart';
 import 'my_home_page.dart';
@@ -12,20 +13,28 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
+  String? error;
 
-  void _handleLogin() {
-    // Optionally read the entered text
+  Future<void> _handleLogin() async{
+    setState(() => error = null);
     final enteredEmail = _emailController.text.trim();
     final enteredPassword = _passwordController.text.trim();
 
     // You can print it to console (optional)
     debugPrint("Email: $enteredEmail | Password: $enteredPassword");
 
-    // No matter what, navigate to the whiteboard
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => const MyHomePage()),
-    );
+    try {
+      final cred = await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: enteredEmail, 
+        password: enteredPassword,
+      );
+      debugPrint('YES - Signed in: uid=${cred.user?.uid}, verified=${cred.user?.emailVerified}');
+    } on FirebaseAuthException catch (e) {
+      debugPrint('NO - FirebaseAuthException: code=${e.code}, message=${e.message}');
+      setState(() => error = e.message);
+    } catch (e){
+      debugPrint('NO - Unknown error: $e');
+    }
   }
 
   @override

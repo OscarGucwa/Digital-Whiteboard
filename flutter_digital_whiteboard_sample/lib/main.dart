@@ -10,10 +10,13 @@ import 'package:flutter/material.dart';
 
 //Firebase setup
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_digital_whiteboard/connect_to_emulators.dart';
 import 'firebase_options.dart';
 
 import 'my_home_page.dart';
 import  'login_screen.dart';
+import 'auth_gate.dart';
 
 /// Application entry point.
 /// 
@@ -28,6 +31,8 @@ Future<void> main() async {
 
   // Initialize Firebase before running app
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  await connectToEmulators();
 
   FlutterError.onError = (FlutterErrorDetails details) {
     FlutterError.dumpErrorToConsole(details);
@@ -77,11 +82,12 @@ class MyApp extends StatelessWidget {
       title: 'Drawing Test',
       theme: ThemeData(primarySwatch: Colors.blue),
 
-      home: const LoginScreen(),
-      
-      routes: {
-        '/home': (context) => const MyHomePage(),
-      },
+      //home: const LoginScreen(),
+      home: const AuthGate(),
+
+      // routes: {
+      //   '/home': (context) => const MyHomePage(),
+      // },
     );
   }
 }
