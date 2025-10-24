@@ -42,8 +42,10 @@ class _AuthGateState extends State<AuthGate>{
       //runs builder any time a change occurs
       stream: FirebaseAuth.instance.authStateChanges(),
       builder: (context, snapshot) {
-        // When waiting for data:
-        if (loading) {return const Center(child: CircularProgressIndicator(),);}
+        // still loading auth state
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Scaffold(body: Center(child: CircularProgressIndicator()));
+        }
         
         //snapshot data is User object (or null)
         final user = snapshot.data;
