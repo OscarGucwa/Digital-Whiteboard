@@ -1,9 +1,6 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_digital_whiteboard/create_account.dart';
 import 'package:flutter_digital_whiteboard/login_screen.dart';
-import 'widgets/login_button.dart';
-import 'my_home_page.dart';
 import 'auth_gate.dart';
 
 class CreateAccountPage extends StatefulWidget{
