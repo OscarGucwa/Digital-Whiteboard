@@ -1,9 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_digital_whiteboard/create_account_page.dart';
 import 'widgets/login_button.dart';
 import 'widgets/sign_up_button.dart';
-import 'my_home_page.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});

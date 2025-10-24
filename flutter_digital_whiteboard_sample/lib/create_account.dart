@@ -1,5 +1,4 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
 
 final _auth = FirebaseAuth.instance;
 
@@ -19,7 +18,7 @@ Future<void> signUpAndVerify({
   //    hyphen (\-) 
   //  ]
   //  @
-  //  one or more of a group of (
+  //  one or more groups of (
   //    [one or more letters/digits/underscores/hyphens]
   //    followed by a period
   //  )
@@ -35,12 +34,13 @@ Future<void> signUpAndVerify({
     password: password,
   );
 
-  // final actionCodeSettings = ActionCodeSettings(
-  //   url: 'https://callisto-whiteboard.web.app/auth/action?mode=verifyEmail',
-  //   handleCodeInApp: true, //won't redirect
-  // );
+  final actionCodeSettings = ActionCodeSettings(
+    url: 'https://callisto-whiteboard.web.app/auth/action?mode=verifyEmail',
+    handleCodeInApp: true, //app will process link with oobcode and mode
+  );
 
-  // await cred.user!.sendEmailVerification(actionCodeSettings);
+  //send non-null user a verification link
+  await cred.user!.sendEmailVerification(actionCodeSettings);
 
   await _auth.signOut(); //sign out until verified
 }
