@@ -1,6 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_digital_whiteboard/email_verification.dart';
+//import 'package:flutter_digital_whiteboard/email_verification.dart';
 import 'package:flutter_digital_whiteboard/login_screen.dart';
 import 'my_home_page.dart';
 
@@ -33,11 +33,11 @@ class AuthGate extends StatelessWidget {
         if (user == null) return const LoginScreen(); 
         
         //need to complete email verification
-        if (!user.emailVerified) { 
-          return const LoginScreen();
-        }
+        // if (!user.emailVerified) { 
+        //   return const LoginScreen();
+        // }
 
-        // User signed in and verified
+        // User signed in
         return const MyHomePage();
       },
     );
