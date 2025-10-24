@@ -1,7 +1,11 @@
+//import 'dart:nativewrappers/_internal/vm/lib/internal_patch.dart';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_digital_whiteboard/widgets/resend_email_button.dart';
 import 'widgets/login_button.dart';
 import 'widgets/sign_up_button.dart';
+import 'create_account_page.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -13,7 +17,13 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
+  final user = FirebaseAuth.instance.currentUser;
+  final actionCodeSettings = ActionCodeSettings(
+    url: 'https://callisto-whiteboard.web.app/auth/action?mode=verifyEmail',
+    handleCodeInApp: true, //app will process link with oobcode and mode
+  );
   String? error;
+  bool isLoggedIn = false;
 
   Future<void> _handleLogin() async{
     setState(() => error = null);
@@ -23,20 +33,26 @@ class _LoginScreenState extends State<LoginScreen> {
     // You can print it to console (optional)
     debugPrint("Email: $enteredEmail | Password: $enteredPassword");
 
+    if(user != null && !user!.emailVerified){
+      //send non-null user a verification link
+      await user!.sendEmailVerification(actionCodeSettings);
+      await FirebaseAuth.instance.signOut(); //sign out until verified
+      return;
+    }
+
     try {
       final cred = await FirebaseAuth.instance.signInWithEmailAndPassword(
         email: enteredEmail, 
         password: enteredPassword,
       );
       debugPrint('YES - Signed in: uid=${cred.user?.uid}, verified=${cred.user?.emailVerified}');
+      setState(() => isLoggedIn = true);
     } on FirebaseAuthException catch (e) {
       debugPrint('NO - FirebaseAuthException: code=${e.code}, message=${e.message}');
       setState(() => error = e.message);
     } catch (e){
       debugPrint('NO - Unknown error: $e');
     }
-
-    
   }
 
   @override
@@ -79,7 +95,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 children: <Widget>[
                   LoginButton(onPressed: _handleLogin),
                   const SizedBox(width: 10),
-                  SignUpButton(),
+                  if (!isLoggedIn) 
+                    SignUpButton(),
+                  if(isLoggedIn)
+                    ResendEmailButton(),
                 ]
               )
             ],
