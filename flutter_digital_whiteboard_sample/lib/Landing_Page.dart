@@ -43,7 +43,7 @@ class _LandingPageState extends State<LandingPage>
   }
 
   void _createWhiteboard() {
-    Navigator.of(context).pushNamed('/whiteboard');
+    Navigator.of(context).pushNamed('/Whiteboard');
   }
 
   @override
