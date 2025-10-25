@@ -10,12 +10,12 @@ import 'package:flutter_drawing_board/paint_contents.dart';
 import 'package:flutter_drawing_board/paint_extension.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'store.dart';                      // Firestore backed WhiteboardStore file
-import 'triangle.dart';                   // Custom triangle draw class
-import 'image_content.dart';              // Custom image paint content wrapper
-import 'utils/image_utils.dart';          // getImage url + ui.Image loader
-import 'sticky_note.dart';                // Sticky notes widget + model
-import 'login_screen.dart';               // for initial login screen
+import 'store.dart'; // Firestore backed WhiteboardStore file
+import 'triangle.dart'; // Custom triangle draw class
+import 'image_content.dart'; // Custom image paint content wrapper
+import 'utils/image_utils.dart'; // getImage url + ui.Image loader
+import 'sticky_note.dart'; // Sticky notes widget + model
+import 'login_screen.dart'; // for initial login screen
 
 import 'test_data.dart'; //required to put predefined "test lines" on the white board
 
@@ -27,9 +27,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Login UI',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
+      theme: ThemeData(primarySwatch: Colors.blue),
       home: const LoginScreen(),
     );
   }
@@ -164,9 +162,18 @@ class _MyHomePageState extends State<MyHomePage> {
     try {
       // Extract current list of strokes/shapes as JSON objects
       final list = _drawingController.getJsonList();
+      final notes = _notes.map((n) => n.toMap()).toList();
+      final transform = _transformationController.value.storage
+          .toList()
+          .cast<double>();
 
       // Save the list to the backend
-      await _store.saveBoard(_boardId, list);
+      await _store.saveBoard(
+        _boardId,
+        list,
+        notes: notes,
+        transform: transform,
+      );
 
       // Stickynotes persisted seperately through sharedpreferences
       await _persistNotes();
@@ -212,6 +219,17 @@ class _MyHomePageState extends State<MyHomePage> {
               ? 0
               : _notes.map((n) => n.id).reduce((a, b) => a > b ? a : b) + 1;
         });
+      }
+
+      final transformData = (data['transform'] as List?)?.cast<num>();
+      if (transformData != null && transformData.length == 16) {
+        final mat = Matrix4.fromList(
+          transformData.map((e) => e.toDouble()).toList(),
+        );
+        setState(() => _transformationController.value = mat);
+      } else {
+        // if backend doesn't have transform, try local SharedPreferences fallback
+        await _restoreTransform();
       }
       setState(() {});
     } catch (e) {
