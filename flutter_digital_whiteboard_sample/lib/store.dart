@@ -10,7 +10,7 @@ abstract class WhiteboardStore {
     String boardId,
     List<Map<String, dynamic>> shapes, {
     List<Map<String, dynamic>>? notes,
-    List<double>? transform,
+    Map<String, double>? transform,
   });
   Future<Map<String, dynamic>?> loadBoard(String boardId);
 }
@@ -24,7 +24,7 @@ class FirestoreStore implements WhiteboardStore {
     String boardId,
     List<Map<String, dynamic>> shapes, {
     List<Map<String, dynamic>>? notes,
-    List<double>? transform,
+    Map<String, double>? transform,
   }) async {
     final boardData = {
       'shapes': shapes,
@@ -45,7 +45,22 @@ class FirestoreStore implements WhiteboardStore {
     final doc = await _db.collection('boards').doc(boardId).get();
 
     if (!doc.exists) return null;
-    return doc.data();
+    final data = doc.data();
+    if (data == null) return null;
+
+    final shapes =
+        (data['shapes'] as List?)?.cast<Map<String, dynamic>>() ?? [];
+    final notes = (data['notes'] as List?)?.cast<Map<String, dynamic>>() ?? [];
+    final transform = (data['transform'] as Map<String, dynamic>?)?.map(
+      (k, v) => MapEntry(k, (v as num).toDouble()),
+    );
+
+    return {
+      'shapes': shapes,
+      'notes': notes,
+      'transform': transform,
+      'updatedAt': data['updatedAt'],
+    };
   }
 }
 
@@ -94,7 +109,7 @@ class ApiStore implements WhiteboardStore {
     String boardId,
     List<Map<String, dynamic>> shapes, {
     List<Map<String, dynamic>>? notes,
-    List<double>? transform,
+    Map<String, double>? transform,
   }) async {
     final uri = Uri.parse('$baseUrl/boards/$boardId');
     final body = jsonEncode({
