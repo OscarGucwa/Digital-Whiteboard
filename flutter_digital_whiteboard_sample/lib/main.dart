@@ -11,10 +11,12 @@ import 'package:flutter/material.dart';
 //Firebase setup
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_digital_whiteboard/connect_to_emulators.dart';
+import 'package:flutter_digital_whiteboard/my_home_page.dart';
 import 'firebase_options.dart';
 
 import 'auth_gate.dart';
 import 'auth_action_page.dart';
+import 'Landing_Page.dart';
 
 /// Application entry point.
 /// 
@@ -56,14 +58,43 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Drawing Test',
-      theme: ThemeData(primarySwatch: Colors.blue),
-
-      home: const AuthGate(),
+      title: 'Collaborative Whiteboard',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blueAccent),
+        useMaterial3: true,
+        pageTransitionsTheme: const PageTransitionsTheme(
+          builders: {
+            TargetPlatform.android: FadePageTransitionsBuilder(),
+            TargetPlatform.iOS: FadePageTransitionsBuilder(),
+            TargetPlatform.macOS: FadePageTransitionsBuilder(),
+            TargetPlatform.windows: FadePageTransitionsBuilder(),
+            TargetPlatform.linux: FadePageTransitionsBuilder(),
+            TargetPlatform.fuchsia: FadePageTransitionsBuilder(),
+          },
+        ),
+      ),
+      home: const LandingPage(),
 
       routes: {
-         '/auth/action': (context) => const AuthActionPage(),
+         '/login': (_) => const AuthGate(),
+         '/Whiteboard': (_) => const MyHomePage(),
       },
     );
+  }
+}
+
+class FadePageTransitionsBuilder extends PageTransitionsBuilder {
+  const FadePageTransitionsBuilder();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    return FadeTransition(opacity: animation, child: child);
   }
 }
