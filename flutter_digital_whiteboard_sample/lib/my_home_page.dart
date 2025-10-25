@@ -17,6 +17,11 @@ import 'utils/image_utils.dart';          // getImage url + ui.Image loader
 import 'sticky_note.dart';                // Sticky notes widget + model
 import 'login_screen.dart';               // for initial login screen
 
+import 'services/file_storage.dart';
+import 'services/local_file_storage.dart';
+import 'models/uploaded_file.dart';
+//import 'package:file_picker/file_picker.dart';
+
 import 'test_data.dart'; //required to put predefined "test lines" on the white board
 
 class MyApp extends StatelessWidget {
