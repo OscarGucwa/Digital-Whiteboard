@@ -10,12 +10,12 @@ import 'package:flutter_drawing_board/paint_contents.dart';
 import 'package:flutter_drawing_board/paint_extension.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'store.dart';                      // Firestore backed WhiteboardStore file
-import 'triangle.dart';                   // Custom triangle draw class
-import 'image_content.dart';              // Custom image paint content wrapper
-import 'utils/image_utils.dart';          // getImage url + ui.Image loader
-import 'sticky_note.dart';                // Sticky notes widget + model
-import 'login_screen.dart';               // for initial login screen
+import 'store.dart'; // Firestore backed WhiteboardStore file
+import 'triangle.dart'; // Custom triangle draw class
+import 'image_content.dart'; // Custom image paint content wrapper
+import 'utils/image_utils.dart'; // getImage url + ui.Image loader
+import 'sticky_note.dart'; // Sticky notes widget + model
+import 'login_screen.dart'; // for initial login screen
 
 import 'test_data.dart'; //required to put predefined "test lines" on the white board
 
@@ -27,9 +27,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Login UI',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
+      theme: ThemeData(primarySwatch: Colors.blue),
       home: const LoginScreen(),
     );
   }
@@ -79,17 +77,14 @@ class _MyHomePageState extends State<MyHomePage> {
   /// Logs a debug message if persistence fails
   Future<void> _persistNotes() async {
     try {
-      // // SharedPreferences instance (local key value storage)
-      // final prefs = await SharedPreferences.getInstance();
-      final shapes = _drawingController.getJsonList();
+      final prefs = await SharedPreferences.getInstance();
       final notes = _notes.map((n) => n.toMap()).toList();
 
-      await _store.saveBoard(_boardId, shapes, notes: notes);
+      // Always store as a List in JSON
+      await prefs.setString(_notesKey(_boardId), jsonEncode(notes));
 
-      await _persistTransform();
-      print("Persist board + notes success");
+      print("Persist notes success");
     } catch (e) {
-      // Log any failure
       debugPrint('Persist notes failed: $e');
     }
   }
@@ -103,37 +98,26 @@ class _MyHomePageState extends State<MyHomePage> {
   /// If no notes are saved, or if decoding fails, nothing is restored.
   Future<void> _restoreNotes() async {
     try {
-      // Get the SharedPreferences instance
       final prefs = await SharedPreferences.getInstance();
-
-      // Retrieve the saved notes JSON string for this board
       final raw = prefs.getString(_notesKey(_boardId));
-
       if (raw == null || raw.isEmpty) return;
 
-      // Decode the JSON string into a raw List of dynamic objects
-      final List data = jsonDecode(raw) as List;
+      final decoded = jsonDecode(raw);
+      if (decoded is! List) return; // safety check
 
-      // Convert each map back into a StickyNote using the fromMap factory/extension
-      final restored = data
-          .cast<Map<String, dynamic>>()
-          .map(StickyNoteJson.fromMap)
-          .toList();
+      final data = decoded.cast<Map<String, dynamic>>();
+      final restored = data.map(StickyNoteJson.fromMap).toList();
 
-      // Update the state with restored notes while preserving z-order & selection
       setState(() {
         _notes
-          ..clear() // remove exsisting notes
-          ..addAll(restored); // add all restored notes
-
-        // Update _nextNoteId so new notes continue from the highest saved ID + 1
+          ..clear()
+          ..addAll(restored);
         if (_notes.isNotEmpty) {
           _nextNoteId =
               (_notes.map((n) => n.id).reduce((a, b) => a > b ? a : b)) + 1;
         }
       });
     } catch (e) {
-      // Log any failure
       debugPrint('Restore notes failed: $e');
     }
   }
@@ -144,10 +128,14 @@ class _MyHomePageState extends State<MyHomePage> {
   /// 400ms delay. When the timer fires, `_persistBoard()` is called to
   /// save strokes, sticky notes, and transform data.
   ///
+  Future<void>? _savePending;
+
   /// Prevents excessive writes when frequent edits occur.
   void _scheduleSave() {
     _saveDebounce?.cancel();
-    _saveDebounce = Timer(const Duration(milliseconds: 400), _persistBoard);
+    _saveDebounce = Timer(const Duration(milliseconds: 400), () {
+      _savePending = _persistBoard();
+    });
   }
 
   // ---------- Board: persist & restore (strokes + notes + transform) --------
@@ -164,15 +152,21 @@ class _MyHomePageState extends State<MyHomePage> {
     try {
       // Extract current list of strokes/shapes as JSON objects
       final list = _drawingController.getJsonList();
+      final notes = _notes.map((n) => n.toMap()).toList();
+      final zoom = _currentScale;
+      final pan = _currentPan;
+      final transform = {'zoom': zoom, 'panX': pan.dx, 'panY': pan.dy};
 
       // Save the list to the backend
-      await _store.saveBoard(_boardId, list);
+      await (_store as FirestoreStore).saveBoard(
+        _boardId,
+        list,
+        notes: notes,
+        transform: transform,
+      );
 
-      // Stickynotes persisted seperately through sharedpreferences
-      await _persistNotes();
-
-      // Persist viewpoint
-      await _persistTransform();
+      // // Persist viewpoint
+      // await _persistTransform();
     } catch (e) {
       // Log any error
       debugPrint('Persist failed: $e');
@@ -213,46 +207,24 @@ class _MyHomePageState extends State<MyHomePage> {
               : _notes.map((n) => n.id).reduce((a, b) => a > b ? a : b) + 1;
         });
       }
+
+      final transformData = data['transform'];
+      if (transformData is Map) {
+        final zoom = (transformData['zoom'] ?? 1.0).toDouble();
+        final panX = (transformData['panX'] ?? 0.0).toDouble();
+        final panY = (transformData['panY'] ?? 0.0).toDouble();
+        final mat = Matrix4.identity()
+          ..translate(panX, panY)
+          ..scale(zoom);
+        setState(() => _transformationController.value = mat);
+      } else {
+        await _restoreTransform();
+      }
       setState(() {});
     } catch (e) {
       debugPrint('Restore failed: $e');
     }
   }
-  // /// If no items are found or an error occurs, the method exits.
-  //   Future<void> _restoreBoard() async {
-  //     try {
-
-  //       // Load saved board items (a list of JSON maps) from the backend store
-  //       final items = await _store.loadBoard(_boardId);
-
-  //       if (items == null) return;
-
-  //       // Prepare a list to hold reconstructed PaintContent objects
-  //       final contents = <PaintContent>[];
-
-  //       // For each saved JSON map, rebuild the corresponding drawing content
-  //       for (final m in items) {
-  //         final c = await _contentFromJson(m);
-  //         if (c != null) contents.add(c);
-  //       }
-
-  //       // If we successfully rebuilt any contents and the widget is still active
-  //       if (contents.isNotEmpty && mounted) {
-
-  //         // Clear the current drawing board
-  //         _drawingController.clear();
-
-  //         // Add the restored contents to the controller
-  //         _drawingController.addContents(contents);
-
-  //         // Trigger a rebuild to update the UI
-  //         setState(() {});
-  //       }
-  //     } catch (e) {
-  //       // Log any error
-  //       debugPrint('Restore failed: $e');
-  //     }
-  //   }
 
   /// Reconstructs a [PaintContent] object from a JSON map.
   ///
@@ -343,16 +315,23 @@ class _MyHomePageState extends State<MyHomePage> {
   /// - Disposes the [_drawingController] to free resources.
   /// - Calls [super.dispose] to complete teardown.
   @override
-  void dispose() {
+  void dispose() async {
     // Cancel any pending debounce save timer
     _saveDebounce?.cancel();
 
     // Remove the stroke change listener
     _drawingController.removeListener(_scheduleSave);
 
-    // Perform a last best-effort save of the board and notes
-    _persistBoard();
-    _persistNotes();
+    if (_savePending != null) {
+      try {
+        await _savePending;
+      } catch (e) {
+        debugPrint('Final save failed: $e');
+      }
+    } else {
+      // No pending save? Perform a last save
+      await _persistBoard();
+    }
 
     // Dispose of the drawing controller to free resources
     _drawingController.dispose();
@@ -747,6 +726,12 @@ class _MyHomePageState extends State<MyHomePage> {
 
     // If invalid (0), fall back to 1.0 (no scaling)
     return (s == 0) ? 1.0 : s;
+  }
+
+  Offset get _currentPan {
+    final m = _transformationController.value.storage;
+    // Translation terms are m[12] (x) and m[13] (y)
+    return Offset(m[12], m[13]);
   }
 
   // Counter for generating unique IDs for new sticky notes.

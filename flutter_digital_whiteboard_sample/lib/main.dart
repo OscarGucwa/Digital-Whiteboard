@@ -19,7 +19,7 @@ import 'auth_action_page.dart';
 import 'Landing_Page.dart';
 
 /// Application entry point.
-/// 
+///
 /// - Ensures Flutter bindings are initialized before doing async work.
 /// - Initializes Firebase with platform-specific options from `firebase_options.dart`.
 /// - Configures global error handling via [FlutterError.onError]:
@@ -42,13 +42,13 @@ Future<void> main() async {
     }
   };
 
-/// Root widget of the application.
-/// 
-/// - Extends [StatelessWidget] since it has no mutable state.
-/// - Wraps the app in a [MaterialApp] with:
-///   - Title: "Drawing Test".
-///   - Theme: A basic blue primary swatch.
-///   - Home: The [MyHomePage] widget, which contains the whiteboard logic.
+  /// Root widget of the application.
+  ///
+  /// - Extends [StatelessWidget] since it has no mutable state.
+  /// - Wraps the app in a [MaterialApp] with:
+  ///   - Title: "Drawing Test".
+  ///   - Theme: A basic blue primary swatch.
+  ///   - Home: The [MyHomePage] widget, which contains the whiteboard logic.
   runApp(const MyApp());
 }
 
@@ -77,8 +77,8 @@ class MyApp extends StatelessWidget {
       home: const LandingPage(),
 
       routes: {
-         '/login': (_) => const AuthGate(),
-         '/Whiteboard': (_) => const MyHomePage(),
+        '/login': (_) => const AuthGate(),
+        '/Whiteboard': (_) => const MyHomePage(),
       },
     );
   }
