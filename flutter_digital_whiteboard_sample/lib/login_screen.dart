@@ -1,8 +1,6 @@
 import 'dart:ui'; // For ImageFilter.blur
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-
-// Keep your existing widgets:
 import 'package:flutter_digital_whiteboard/widgets/resend_email_button.dart';
 import 'widgets/login_button.dart';
 import 'widgets/sign_up_button.dart';
@@ -103,13 +101,13 @@ class _LoginScreenState extends State<LoginScreen> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // 🖼️ Same background image as LandingPage
+          // Same background image as LandingPage
           Image.asset(
             'assets/temppic.png',
             fit: BoxFit.cover,
           ),
 
-          // 🎨 Soft top gradient for contrast
+          // Soft top gradient for contrast
           Container(
             decoration: const BoxDecoration(
               gradient: LinearGradient(
@@ -120,7 +118,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           ),
 
-          // 🌫️ Frosted/blurred card with form
+          // blurred card with form
           Center(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
@@ -129,7 +127,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: BackdropFilter(
                   filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
                   child: Container(
-                    width: 520, // looks good on web; shrinks on mobile
+                    width: 520,
                     padding: const EdgeInsets.all(28),
                     decoration: BoxDecoration(
                       color: Colors.white.withOpacity(0.25),
@@ -215,7 +213,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         const SizedBox(height: 22),
 
-                        // Buttons row (uses your existing custom buttons)
+                        // Buttons row (existing custom buttons)
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
