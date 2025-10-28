@@ -195,7 +195,7 @@ KAN-59 **Research Firebase Hosting** | [Branch](https://bitbucket.org/cs3398-cal
 ### Julia Macron
 
 ## Reports
-(put burnup here)
+![burnup2](./images/Sprint2Burnup.png)
 
 ## Next Steps
 
