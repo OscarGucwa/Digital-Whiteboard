@@ -204,6 +204,8 @@ KAN-59 **Research Firebase Hosting** | [Branch](https://bitbucket.org/cs3398-cal
 ### Angelica Barrientos
 
 ### Mason Meinscher
+- Organize firestore to support user-specific whiteboards
+- Store a collection of whiteboards instead of just 1
 
 ### Megan Botha
 
