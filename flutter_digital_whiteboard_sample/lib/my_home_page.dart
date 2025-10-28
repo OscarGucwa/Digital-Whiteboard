@@ -25,7 +25,6 @@ import 'utils/image_utils.dart';          // getImage url + ui.Image loader
 import 'sticky_note.dart';                // Sticky notes widget + model
 import 'login_screen.dart';   
 import 'selection_content.dart';            // for initial login screen
->>>>>>> 1b8fc9f (KAN-40 adds selection button)
 
 import 'test_data.dart'; //required to put predefined "test lines" on the white board
 
