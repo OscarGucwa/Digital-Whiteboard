@@ -61,9 +61,9 @@ class _MyHomePageState extends State<MyHomePage> {
 
   // Current alpha value assigned to color
   double _colorOpacity = 1;
-  double _colorRed = 0;
-  double _colorGreen = 0;
-  double _colorBlue = 0;
+  double _colorRed = 1;
+  double _colorGreen = 0.3215686;
+  double _colorBlue = 0.3215686;
 
   // generate SharedPreference key for stickynotes
   static String _notesKey(String boardId) => 'wb.$boardId.notes.v1';
