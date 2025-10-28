@@ -35,20 +35,21 @@ Future<void> main() async {
   //connect to emulators if locally hosting
   await connectToEmulators();
 
+  // Global error handler for Flutter
   FlutterError.onError = (FlutterErrorDetails details) {
     FlutterError.dumpErrorToConsole(details);
     if (kReleaseMode) {
+      // exit the app on unhandled error
       exit(1);
     }
   };
 
-  /// Root widget of the application.
-  ///
-  /// - Extends [StatelessWidget] since it has no mutable state.
-  /// - Wraps the app in a [MaterialApp] with:
-  ///   - Title: "Drawing Test".
-  ///   - Theme: A basic blue primary swatch.
-  ///   - Home: The [MyHomePage] widget, which contains the whiteboard logic.
+/// Root widget for the app.
+/// 
+/// Sets up:
+/// - Material 3 theme and global fade transitions.
+/// - Default home ([LandingPage]).
+/// - Named routes for login and whiteboard screens.
   runApp(const MyApp());
 }
 
@@ -60,9 +61,12 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Collaborative Whiteboard',
       debugShowCheckedModeBanner: false,
+      // App-wide Theme Configuration
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.blueAccent),
+         // Enables Material 3 styling
         useMaterial3: true,
+         // Custom page transition animations for all routes
         pageTransitionsTheme: const PageTransitionsTheme(
           builders: {
             TargetPlatform.android: FadePageTransitionsBuilder(),
@@ -74,8 +78,10 @@ class MyApp extends StatelessWidget {
           },
         ),
       ),
+      // Home screen
       home: const LandingPage(),
 
+      // Named Route Configuration
       routes: {
         '/login': (_) => const AuthGate(),
         '/Whiteboard': (_) => const MyHomePage(),
@@ -84,6 +90,8 @@ class MyApp extends StatelessWidget {
   }
 }
 
+/// Custom transition builder applying a fade animation between pages.
+/// Replaces the default slide transition for smoother navigation.
 class FadePageTransitionsBuilder extends PageTransitionsBuilder {
   const FadePageTransitionsBuilder();
 
@@ -95,6 +103,7 @@ class FadePageTransitionsBuilder extends PageTransitionsBuilder {
     Animation<double> secondaryAnimation,
     Widget child,
   ) {
+    // Wraps the new page in a FadeTransition animation
     return FadeTransition(opacity: animation, child: child);
   }
 }
