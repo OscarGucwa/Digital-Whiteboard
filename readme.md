@@ -143,7 +143,7 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 
 
 ## Reports
-	![burnup2](./images/Sprint1BurnupChart.png)
+![Burnup1](images/Sprint1BurnupChart.png)
 
 
 ## Next Steps
