@@ -186,6 +186,9 @@ Next Steps
 ### Angelica Barrientos
 
 ### Mason Meinscher
+KAN-54 **Create New Account** | [Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-54-develop-create-a-new-account) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-54-develop-create-a-new-account) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/21)  
+KAN-55 **Verify Email** | [Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-55-verify-email-is-valid) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-55-verify-email-is-valid) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/22)  
+KAN-59 **Research Firebase Hosting** | [Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/KAN-59-research-how-to-host-a-webapp) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/KAN-59-research-how-to-host-a-webapp) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/18)  
 
 ### Megan Botha
 
