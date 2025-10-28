@@ -1,8 +1,8 @@
-# DIGITAL WHITEBOARD
+﻿# DIGITAL WHITEBOARD
 ![Icon!](icon.ico)
 > We are creating a digital whiteboard that allows a user to collaborate with others 
   and use various fonts, colors and tools on the whiteboard.
-> Live demo [_here_](https://www.example.com). <!-- If you have the project hosted somewhere, include the link here. -->
+> Live demo [_here_](https://callisto-whiteboard.web.app/). <!-- If you have the project hosted somewhere, include the link here. -->
 
 ## Table of Contents
 * [General Info](#general-information)
@@ -30,7 +30,7 @@
 
 ## Technologies Used
 - Frontend: HTML5 Canvas with Flutter
-- Backend: MongoDB with OAuth2
+- Backend: Firebase with OAuth2
 - Collaboration: WebSockets with Node.js and Operational Transforms
 
 
@@ -104,91 +104,88 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 
 <!-- You don't have to include all sections - just the one's relevant to your project -->
 
-## SPRINT 1
+# SPRINT 1
 
- - Retrospective 1: https://docs.google.com/presentation/d/1JPnKu0U-o8_Ll2qKRhDEjJW5XSj5o6Eu/edit?slide=id.p1#slide=id.p1
+ - [Retrospective 1](https://docs.google.com/presentation/d/1JPnKu0U-o8_Ll2qKRhDEjJW5XSj5o6Eu/edit?slide=id.p1#slide=id.p1)
+## Contributions
 
-## Oscar Gucwa
-KAN-17 Create initial whiteboard code with flutter 
-| [Branch] https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/5be15b486e8bd5065861e7822312865d7d1f1491/?at=feature%2FKAN-17-create-whiteboard
-| [Commits] https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-17-create-whiteboard
-| [Pull Request] https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/5
+###  Oscar Gucwa
 
-KAN-19 In-Session Persistence
-| [Branch] https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/26c04cc9910186c5d8823212cb1e0f1f6aa7dea1/?at=feature%2FKAN-19-in-session-persistence
-| [Commits] https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-19-in-session-persistence
-| [Pull Request] https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/?state=ALL&query=KAN-19
+**KAN-17 Create initial whiteboard code with Flutter**  
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/5be15b486e8bd5065861e7822312865d7d1f1491/?at=feature%2FKAN-17-create-whiteboard) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-17-create-whiteboard) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/5)
 
-KAN-23 UI/UX Design for Sticky Notes Tool
-| [Branch] https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/bd08cbd3339bd35ef255976ccee7d55d5b25cdca/?at=feature%2FKAN-23-ui-ux-design-for-sticky-notes-too
-| [Commits] https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-23-ui-ux-design-for-sticky-notes-too
-| [Pull Request] https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/11
+**KAN-19 In-Session Persistence**  
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/26c04cc9910186c5d8823212cb1e0f1f6aa7dea1/?at=feature%2FKAN-19-in-session-persistence) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-19-in-session-persistence) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/?state=ALL&query=KAN-19)
 
-KAN-16 UX & Data Design (Design)
-| [Branch] https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/11bde7d91318e3147f065134bcfb2b4fc639f34a/?at=feature%2FKAN-16-ux-data-design-design
-| [Commits] https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-16-ux-data-design-design
-| [Pull Request] https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/?state=ALL&query=KAN-16
+**KAN-23 UI/UX Design for Sticky Notes Tool**  
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/bd08cbd3339bd35ef255976ccee7d55d5b25cdca/?at=feature%2FKAN-23-ui-ux-design-for-sticky-notes-too) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-23-ui-ux-design-for-sticky-notes-too) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/11)
 
-## Angelica Barrientos
- - KAN-36 Implement Select
-     - Branch: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-36-implement-select
-     - Commits:https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/0ddeba76bf1fa53b832eec35d72aacc175a4b62b
-     - Pull request:https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/13
-     - Jira: https://cs3398-callisto-fall.atlassian.net/jira/software/projects/KAN/boards/1?selectedIssue=KAN-36
-## Mason Meinscher
-KAN-24 **Frontend Implementation** *(sticky notes)* | [Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-24-frontend-implementation-canvas-fl) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-24-frontend-implementation-canvas-fl) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/10)  
-KAN-38 **Implement Delete** | [Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-38-implement-delete) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-38-implement-delete) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/8)  
-KAN-49 **Separate Classes Into Individual Files** | [Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/KAN-49-separate-classes) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/KAN-49-separate-classes) | [Pull Request](https://bitbucket.org/%7B296e5f6e-ede3-4ce5-ab0f-68a0f798d112%7D/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/pull-requests/12)
+**KAN-16 UX & Data Design (Design)**  
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/11bde7d91318e3147f065134bcfb2b4fc639f34a/?at=feature%2FKAN-16-ux-data-design-design) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-16-ux-data-design-design) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/?state=ALL&query=KAN-16)
 
-## Megan Botha
-KAN-44 Initial Setup Database Backend for Save Functionality
-    - Branch: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/95b12125cfc19cd623c9f4d1b2c7575a3b0d3fdc/?at=feature%2FKAN-44-firebase
-    - Commits: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-44-firebase
-    - Pull Request: https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/14
+### Angelica Barrientos
+**KAN-36 Implement Select**  
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-36-implement-select) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/0ddeba76bf1fa53b832eec35d72aacc175a4b62b) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/13)
+### Mason Meinscher
+**KAN-24 Frontend Implementation _(Sticky Notes)_**  
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-24-frontend-implementation-canvas-fl) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-24-frontend-implementation-canvas-fl) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/10)
 
-## Julia Macron
+**KAN-38 Implement Delete**  
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-38-implement-delete) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-38-implement-delete) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/8)
+
+**KAN-49 Separate Classes Into Individual Files**  
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/KAN-49-separate-classes) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/KAN-49-separate-classes) | [Pull Request](https://bitbucket.org/%7B296e5f6e-ede3-4ce5-ab0f-68a0f798d112%7D/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/pull-requests/12)
+### Megan Botha
+**KAN-44 Initial Setup Database Backend for Save Functionality**  
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/95b12125cfc19cd623c9f4d1b2c7575a3b0d3fdc/?at=feature%2FKAN-44-firebase) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-44-firebase) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/14)
+
+### Julia Macron
 
 
-Reports
-	Date: September 22nd, 2025 - October 3rd, 2025
-![burnup](./images/Sprint1Burnup.png)
+## Reports
+	![burnup2](./images/Sprint1BurnupChart.png)
 
 
-Next Steps
+## Next Steps
 
-## Oscar:
-
-	Split methods into different files and sort the project into sub folders util, ui, DB, etc.
-	Dynamically Genorate the whiteboard so it fills the entire screen and users can scroll out to get more space.
-	Add a login page.
-
-## Angelica Barrientos
-   Add more features, such as being able to choose colors off a gradient(when your mouse hovers over it, it changes color), 
-   add more shapes, able to add images/documents to your whiteboard and draw/edit them.
-
-## Mason Meinscher
+### Oscar
+ - Split methods into different files and sort the project into sub folders util, ui, DB, etc.
+ - Dynamically Genorate the whiteboard so it fills the entire screen and users can scroll out to get more space.
+ - Add a login page.
+### Angelica Barrientos
+ - Add more features, such as being able to choose colors off a gradient(when your mouse hovers over it, it changes color).
+ - Add more shapes, able to add images/documents to your whiteboard and draw/edit them.
+### Mason Meinscher
 - Add the ability to write & solve equations on the board
 - Add tools for flow charts or UML/ER diagrams
-
-## Megan Botha
+### Megan Botha
 - Add the ability to save sticky notes into the database
 - Add ways to select different whiteboards and load them
-
-
-## Julia Macron
-
+### Julia Macron
 
 # Sprint 2
 ## Contributions
 
 ### Oscar Gucwa
+**KAN-52 Create a Home Page with a Login Button and a New Whiteboard Button**  
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/6944c2a0d02f91e9a3585b04524891423e6c8d94/?at=feature%2FKAN-52-create-a-home-page-with-a-login-i) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-52-create-a-home-page-with-a-login-i) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/23)
 
+**KAN-56 Add Functionality to the Login Button**  
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/0fcefaf2cb8208d6c3a15f5472ea6ec64f01ac3c/?at=feature%2FKAN-56-add-functionality-to-the-login-bu) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-56-add-functionality-to-the-login-bu) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/27)
+
+**KAN-62 Create a Permanent URL**  
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/5c2c5e87eb294b32a77ac17cc2063e5635b6102d/?at=feature%2FKAN-62-create-a-permanent-url) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-62-create-a-permanent-url) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/28)
 ### Angelica Barrientos
 
 ### Mason Meinscher
-KAN-54 **Create New Account** | [Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-54-develop-create-a-new-account) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-54-develop-create-a-new-account) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/21)  
-KAN-55 **Verify Email** | [Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-55-verify-email-is-valid) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-55-verify-email-is-valid) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/22)  
-KAN-59 **Research Firebase Hosting** | [Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/KAN-59-research-how-to-host-a-webapp) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/KAN-59-research-how-to-host-a-webapp) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/18)  
+**KAN-54 Create New Account**  
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-54-develop-create-a-new-account) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-54-develop-create-a-new-account) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/21)
+
+**KAN-55 Verify Email**  
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-55-verify-email-is-valid) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-55-verify-email-is-valid) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/22)
+
+**KAN-59 Research Firebase Hosting**  
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/KAN-59-research-how-to-host-a-webapp) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/KAN-59-research-how-to-host-a-webapp) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/18)
 
 ### Megan Botha
 
@@ -200,6 +197,12 @@ KAN-59 **Research Firebase Hosting** | [Branch](https://bitbucket.org/cs3398-cal
 ## Next Steps
 
 ### Oscar Gucwa
+
+ - Format the create account screen to match the rest of the app
+ - Allow users to logout
+ - Add LaTeX support
+ - Rework classes and methods to follow SOLID principles
+ - Continue to seperate classes into different files and then into different sub folders
 
 ### Angelica Barrientos
 
