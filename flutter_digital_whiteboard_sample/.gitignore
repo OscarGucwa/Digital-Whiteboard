@@ -36,7 +36,9 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
-
+/android/
+/ios/
+flutter_export_environment.sh
 # Symbolication related
 app.*.symbols
 
