@@ -1,5 +1,5 @@
 ﻿# DIGITAL WHITEBOARD
-![Icon!](icon.ico)
+![Icon](images/icon.png)
 > We are creating a digital whiteboard that allows a user to collaborate with others 
   and use various fonts, colors and tools on the whiteboard.
 > Live demo [_here_](https://callisto-whiteboard.web.app/). <!-- If you have the project hosted somewhere, include the link here. -->
@@ -142,7 +142,7 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 
 
 ## Reports
-	![burnup2](./images/Sprint1BurnupChart.png)
+![Burnup1](images/Sprint1BurnupChart.png)
 
 
 ## Next Steps
