@@ -177,3 +177,32 @@ Next Steps
 
 ## Julia Macron
 
+
+# Sprint 2
+## Contributions
+
+### Oscar Gucwa
+
+### Angelica Barrientos
+
+### Mason Meinscher
+
+### Megan Botha
+
+### Julia Macron
+
+## Reports
+(put burnup here)
+
+## Next Steps
+
+### Oscar Gucwa
+
+### Angelica Barrientos
+
+### Mason Meinscher
+
+### Megan Botha
+
+### Julia Macron
+
