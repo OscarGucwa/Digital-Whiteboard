@@ -105,8 +105,7 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 <!-- You don't have to include all sections - just the one's relevant to your project -->
 
 # SPRINT 1
-
- - [Retrospective 1](https://docs.google.com/presentation/d/1JPnKu0U-o8_Ll2qKRhDEjJW5XSj5o6Eu/edit?slide=id.p1#slide=id.p1)
+## [Retrospective](https://docs.google.com/presentation/d/1JPnKu0U-o8_Ll2qKRhDEjJW5XSj5o6Eu/edit?slide=id.p1#slide=id.p1)
 ## Contributions
 
 ###  Oscar Gucwa
@@ -164,6 +163,40 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 ### Julia Macron
 
 # Sprint 2
+## Retrospective
+###  What Went Well or maybe not?
+#### Oscar Gucwa
+
+#### Angelica Barrientos
+
+#### Mason Meinscher
+
+#### Megan Botha
+
+#### Julia Macron
+### What Might Be Impeding Us from Performing Better?
+#### Oscar Gucwa
+
+#### Angelica Barrientos
+
+#### Mason Meinscher
+
+#### Megan Botha
+
+#### Julia Macron
+### What Can I do to Improve?
+#### Oscar Gucwa
+
+#### Angelica Barrientos
+
+#### Mason Meinscher
+
+#### Megan Botha
+
+#### Julia Macron
+### Description of how AI assisted the team during Sprint 2
+### What AI was especially good at
+### What needed to be done to get good results with AI, or if it was decided to avoid AI assistance entirely
 ## Contributions
 
 ### Oscar Gucwa
