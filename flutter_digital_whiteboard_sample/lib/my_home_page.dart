@@ -539,12 +539,12 @@ class _MyHomePageState extends State<MyHomePage> {
                   },
                 ),
               ),
-              ...Colors.accents.map((ui.Color color) {
+              /* ...Colors.accents.map((ui.Color color) {
                 return PopupMenuItem<ui.Color>(
                   value: color,
                   child: Container(width: 100, height: 50, color: color),
-                );
-              }),
+                ); 
+              }),*/
             ];
           },
         ),
