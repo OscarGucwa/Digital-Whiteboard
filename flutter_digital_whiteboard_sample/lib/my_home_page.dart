@@ -61,6 +61,9 @@ class _MyHomePageState extends State<MyHomePage> {
 
   // Current alpha value assigned to color
   double _colorOpacity = 1;
+  double _colorRed = 1;
+  double _colorGreen = 0.3215686;
+  double _colorBlue = 0.3215686;
 
   // generate SharedPreference key for stickynotes
   static String _notesKey(String boardId) => 'wb.$boardId.notes.v1';
@@ -457,37 +460,91 @@ class _MyHomePageState extends State<MyHomePage> {
       appBar: AppBar(
         leading: PopupMenuButton<Color>(
           icon: const Icon(Icons.color_lens),
-          onSelected: (ui.Color value) => _drawingController.setStyle(
-            color: value.withValues(alpha: _colorOpacity),
-          ),
+          onSelected: (ui.Color value)
+          {
+            _drawingController.setStyle(
+              color: value.withValues(alpha: _colorOpacity),
+            );
+          },
           itemBuilder: (_) {
             return <PopupMenuEntry<ui.Color>>[
               PopupMenuItem<Color>(
                 child: StatefulBuilder(
-                  builder:
-                      (
-                        BuildContext context,
-                        Function(void Function()) setState,
-                      ) {
-                        return Slider(
-                          value: _colorOpacity,
-                          onChanged: (double v) {
-                            setState(() => _colorOpacity = v);
-                            _drawingController.setStyle(
-                              color: _drawingController.drawConfig.value.color
-                                  .withValues(alpha: _colorOpacity),
-                            );
-                          },
+                  builder: (BuildContext context,
+                      Function(void Function()) setState) {
+                    return Slider(
+                      value: _colorOpacity,
+                      onChanged: (double v) {
+                        setState(() => _colorOpacity = v);
+                        _drawingController.setStyle(
+                          color: _drawingController.drawConfig.value.color
+                              .withValues(alpha: _colorOpacity),
                         );
                       },
+                    );
+                  },
                 ),
               ),
-              ...Colors.accents.map((ui.Color color) {
+              PopupMenuItem<Color>(
+                child: StatefulBuilder(
+                  builder: (BuildContext context,
+                      Function(void Function()) setState) {
+                    return Slider(
+                      value: _colorRed,
+                      activeColor: Colors.redAccent,
+                      onChanged: (double v) {
+                        setState(() => _colorRed = v);
+                        _drawingController.setStyle(
+                          color: _drawingController.drawConfig.value.color
+                              .withValues(red: _colorRed),
+                        );
+                      },
+                    );
+                  },
+                ),
+              ),
+              PopupMenuItem<Color>(
+                child: StatefulBuilder(
+                  builder: (BuildContext context,
+                      Function(void Function()) setState) {
+                    return Slider(
+                      value: _colorGreen,
+                      activeColor: Colors.greenAccent,
+                      onChanged: (double v) {
+                        setState(() => _colorGreen = v);
+                        _drawingController.setStyle(
+                          color: _drawingController.drawConfig.value.color
+                              .withValues(green: _colorGreen),
+                        );
+                      },
+                    );
+                  },
+                ),
+              ),
+              PopupMenuItem<Color>(
+                child: StatefulBuilder(
+                  builder: (BuildContext context,
+                      Function(void Function()) setState) {
+                    return Slider(
+                      value: _colorBlue,
+                      activeColor: Colors.blueAccent,
+                      onChanged: (double v) {
+                        setState(() => _colorBlue = v);
+                        _drawingController.setStyle(
+                          color: _drawingController.drawConfig.value.color
+                              .withValues(blue: _colorBlue),
+                        );
+                      },
+                    );
+                  },
+                ),
+              ),
+              /* ...Colors.accents.map((ui.Color color) {
                 return PopupMenuItem<ui.Color>(
                   value: color,
                   child: Container(width: 100, height: 50, color: color),
-                );
-              }),
+                ); 
+              }),*/
             ];
           },
         ),
