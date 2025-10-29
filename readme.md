@@ -191,7 +191,7 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 #### Oscar Gucwa
 - Do a little work each day instead of a large amount of work every couple of days to keep my contribution linear and give me team members a predictable level of contribution.
 #### Angelica Barrientos
-
+ - I can be better about managing my time and getting more familiar with flutter packages. I can also work on attempting my tasks sooner.
 #### Mason Meinscher
 - I can be more aware of the tasks everyone else is doing, that way we can build something more harmonious and share the load
 #### Megan Botha
@@ -220,6 +220,8 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 **KAN-62 Create a Permanent URL**  
 [Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/5c2c5e87eb294b32a77ac17cc2063e5635b6102d/?at=feature%2FKAN-62-create-a-permanent-url) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-62-create-a-permanent-url) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/28)
 ### Angelica Barrientos
+**KAN-53 Create UI layout for login screen**
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-53-create-ui-layout-for-login-screen) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-53-create-ui-layout-for-login-screen) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/20)
 
 ### Mason Meinscher
 **KAN-54 Create New Account**  
@@ -264,6 +266,9 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
  - Continue to seperate classes into different files and then into different sub folders
 
 ### Angelica Barrientos
+ - Change create account UI to better match login UI
+ - Add UI and functionality to allow users to reset their passwords
+ - Ability to add photos and small documents to whiteboard
 
 ### Mason Meinscher
 - Organize firestore to support user-specific whiteboards
