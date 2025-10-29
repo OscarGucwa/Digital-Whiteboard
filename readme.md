@@ -173,11 +173,12 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
  - There could have been better communication from some parties in order to have a more cohesive and completed sprint before the due date
  - We have a better understanding of the tools we're using (flutter & firebase)
  - We got some important user stories completed but we still did not reach the goal of 50 hours by a large amount.
+ - We could have defined "completion" of tasks better, as in how we know we are "done" with the task and ready to do a pull request.
 
 #### Oscar Gucwa
 - I understand how to rebase to fix merge conflicts now. Frontend development took alot of time as I kept wanting to improve it instead of setting a baseline across the entire app.
 #### Angelica Barrientos
-
+- I have a better understanding of how to use gitkracken, so I didn't break development!
 #### Mason Meinscher
 - I spent a lot less time double and triple checking my commits and pull requests, but I still have a hard time task switching when a feature only meets the base criteria.
 #### Megan Botha
@@ -192,7 +193,7 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 #### Oscar Gucwa
 - Do a little work each day instead of a large amount of work every couple of days to keep my contribution linear and give me team members a predictable level of contribution.
 #### Angelica Barrientos
-
+ - I can start right away on my tasks and work on my time management better. I can also communicate better with my team.
 #### Mason Meinscher
 - I can be more aware of the tasks everyone else is doing, that way we can build something more harmonious and share the load
 #### Megan Botha
@@ -209,7 +210,7 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 - We had to be careful using AI trying to implement the emulators and account creation features mixing with the Firebase, as it kind of assumed everything was connected and it was easier to just ditch it's assistance altogether. 
 - When using it you had to provide the entire codebase, so if you wanted help with a certain section in one file it was important that you still included all the files with your prompt so the AI would be able to better understand how the entire program functions.
 - Inform it about future use cases when creating a prompt so the solution it provides now would not evolve into a bug later
-
+- We had to be very specific about the changes we wanted to make or why something wasn't working in our code in order for AI to help us solve a bug
 ## Contributions
 
 ### Oscar Gucwa
