@@ -1,4 +1,4 @@
-﻿# DIGITAL WHITEBOARD
+# DIGITAL WHITEBOARD
 ![Icon](images/icon.png)
 > We are creating a digital whiteboard that allows a user to collaborate with others 
   and use various fonts, colors and tools on the whiteboard.
@@ -171,15 +171,15 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 
  - We had a better idea on how to go about the Sprint based on what we learned (through trial and error) from the last one
  - There could have been better communication from some parties in order to have a more cohesive and completed sprint before the due date
+ - We have a better understanding of the tools we're using (flutter & firebase)
  - We got some important user stories completed but we still did not reach the goal of 50 hours by a large amount.
- - Team Bullet 4
 
 #### Oscar Gucwa
 - I understand how to rebase to fix merge conflicts now. Frontend development took alot of time as I kept wanting to improve it instead of setting a baseline across the entire app.
 #### Angelica Barrientos
 
 #### Mason Meinscher
-
+- I spent a lot less time double and triple checking my commits and pull requests, but I still have a hard time task switching when a feature only meets the base criteria.
 #### Megan Botha
 - I felt more confident using the Jira + Bitbucket features and wasn't as scared to crash the dev. branch down this time! 
 
@@ -194,7 +194,7 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 #### Angelica Barrientos
 
 #### Mason Meinscher
-
+- I can be more aware of the tasks everyone else is doing, that way we can build something more harmonious and share the load
 #### Megan Botha
 - I can plan my time better to get tasks attempted sooner so there is more time to expand on them and/or fix them.
 
