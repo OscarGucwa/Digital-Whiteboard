@@ -171,11 +171,11 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 
  - We had a better idea on how to go about the Sprint based on what we learned (through trial and error) from the last one
  - There could have been better communication from some parties in order to have a more cohesive and completed sprint before the due date
- - Team Bullet 3
+ - We got some important user stories completed but we still did not reach the goal of 50 hours by a large amount.
  - Team Bullet 4
 
 #### Oscar Gucwa
-
+- I understand how to rebase to fix merge conflicts now. Frontend development took alot of time as I kept wanting to improve it instead of setting a baseline across the entire app.
 #### Angelica Barrientos
 
 #### Mason Meinscher
@@ -185,19 +185,12 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 
 #### Julia Macron
 ### What Might Be Impeding Us from Performing Better?
-#### Oscar Gucwa
-
-#### Angelica Barrientos
-
-#### Mason Meinscher
-
-#### Megan Botha
-- I need to work on my time management and procrastination, but overall I did better with it this sprint than the first one. 
+- More communication about how tasks are coming along and future plans with tasks so other members can plan accordingly with their own progress and account for needing to do a bit more work. And over managing our time better with accordance with the time remaining in the sprint.
 
 #### Julia Macron
 ### What Can I do to Improve?
 #### Oscar Gucwa
-
+- Do a little work each day instead of a large amount of work every couple of days to keep my contribution linear and give me team members a predictable level of contribution.
 #### Angelica Barrientos
 
 #### Mason Meinscher
@@ -208,13 +201,14 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 #### Julia Macron
 
 ### Description of how AI assisted the team during Sprint 2
-- Example 1
+- AI helped explain how account creation and verification in a quick overview to allow us to get to work fast without needing to do extensive research before we felt like the process was understood. It also gave good suggestion for how to create a sleek and professional feeling UI to improve user expereience.
 ### What AI was especially good at
-- Example 1
-- Example 2
+- AI was good at providing examples of different UI themes and transitions which made the decision of how to format the login and home screen much easier.
+- AI was also useful to use it to answer questions about hosting our web app online with firebase and finding obscure bugs with our connection between firebase DB and our code when objects weren't being stored properly.
 ### What needed to be done to get good results with AI, or if it was decided to avoid AI assistance entirely
 - We had to be careful using AI trying to implement the emulators and account creation features mixing with the Firebase, as it kind of assumed everything was connected and it was easier to just ditch it's assistance altogether. 
-- Example 2
+- When using it you had to provide the entire codebase, so if you wanted help with a certain section in one file it was important that you still included all the files with your prompt so the AI would be able to better understand how the entire program functions.
+- Inform it about future use cases when creating a prompt so the solution it provides now would not evolve into a bug later
 ## Contributions
 
 ### Oscar Gucwa
