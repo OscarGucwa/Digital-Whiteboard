@@ -182,8 +182,9 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 - I spent a lot less time double and triple checking my commits and pull requests, but I still have a hard time task switching when a feature only meets the base criteria.
 #### Megan Botha
 - I felt more confident using the Jira + Bitbucket features and wasn't as scared to crash the dev. branch down this time! 
-
 #### Julia Macron
+- I got myself together and finally understand a good chunk of the code!
+
 ### What Might Be Impeding Us from Performing Better?
 - More communication about how tasks are coming along and future plans with tasks so other members can plan accordingly with their own progress and account for needing to do a bit more work. And over managing our time better with accordance with the time remaining in the sprint.
 
@@ -196,8 +197,8 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 - I can be more aware of the tasks everyone else is doing, that way we can build something more harmonious and share the load
 #### Megan Botha
 - I can plan my time better to get tasks attempted sooner so there is more time to expand on them and/or fix them.
-
 #### Julia Macron
+- I can balance the rest of my workload better, allowing me to do more without getting as overwhelmed as I usually do.
 
 ### Description of how AI assisted the team during Sprint 2
 - AI helped explain how account creation and verification in a quick overview to allow us to get to work fast without needing to do extensive research before we felt like the process was understood. It also gave good suggestion for how to create a sleek and professional feeling UI to improve user expereience.
@@ -208,6 +209,7 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 - We had to be careful using AI trying to implement the emulators and account creation features mixing with the Firebase, as it kind of assumed everything was connected and it was easier to just ditch it's assistance altogether. 
 - When using it you had to provide the entire codebase, so if you wanted help with a certain section in one file it was important that you still included all the files with your prompt so the AI would be able to better understand how the entire program functions.
 - Inform it about future use cases when creating a prompt so the solution it provides now would not evolve into a bug later
+
 ## Contributions
 
 ### Oscar Gucwa
@@ -249,6 +251,14 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 [Branch](https://bitbucket.org/cs3398-callisto-f25/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/branch/KAN-61-get-the-webapp-to-build-and-run-o) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/KAN-61-get-the-webapp-to-build-and-run-o) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/25)
 
 ### Julia Macron
+**KAN-48 Update Toolbar (Colors)**
+
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-48-update-toolbar) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-48-update-toolbar) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/30)
+
+**KAN-66 Bitbucket Maintenance Log (Sprint 2)**
+
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-66-bitbucket-maintain-sprint2) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-66-bitbucket-maintain-sprint2) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/29)
+
 
 ## Reports
 ![burnup2](./images/Sprint2Burnup.png)
@@ -256,7 +266,6 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 ## Next Steps
 
 ### Oscar Gucwa
-
  - Format the create account screen to match the rest of the app
  - Allow users to logout
  - Add LaTeX support
@@ -275,3 +284,6 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 - Add saving functionality for multiple users on one whiteboard
 
 ### Julia Macron
+- Assist with select tool if necessary
+- Copy/Paste functionality
+- Unit testing
