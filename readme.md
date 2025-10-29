@@ -222,6 +222,8 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 **KAN-62 Create a Permanent URL**  
 [Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/5c2c5e87eb294b32a77ac17cc2063e5635b6102d/?at=feature%2FKAN-62-create-a-permanent-url) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-62-create-a-permanent-url) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/28)
 ### Angelica Barrientos
+**KAN-53 Create UI layout for login screen**
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-53-create-ui-layout-for-login-screen) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-53-create-ui-layout-for-login-screen) | [Pull request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/20)
 
 ### Mason Meinscher
 **KAN-54 Create New Account**  
@@ -273,6 +275,9 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
  - Continue to seperate classes into different files and then into different sub folders
 
 ### Angelica Barrientos
+ - Change create account UI to match login screen UI
+ - Create a button and functionality for a user to reset account password
+ - Allow upload of pictures and documents
 
 ### Mason Meinscher
 - Organize firestore to support user-specific whiteboards
