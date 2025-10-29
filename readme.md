@@ -240,15 +240,19 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 
 ### Megan Botha
 **KAN-25 Sticky Note Save Functionality**
+
 [Branch](https://bitbucket.org/cs3398-callisto-f25/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/branch/feature/KAN-25-stickynote-save-management) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-25-stickynote-save-management) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/19)
 
 **KAN-30 Zoom/Pan Save Functionality**
+
 [Branch](https://bitbucket.org/cs3398-callisto-f25/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/branch/KAN-30-backend-state-management-database) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/KAN-30-backend-state-management-database) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/24)
 
 **KAN-60 Upload Source Code to Firebase**
+
 [Branch](https://bitbucket.org/cs3398-callisto-f25/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/branch/KAN-60-upload-source-code-to-firebase) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/KAN-60-upload-source-code-to-firebase) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/26)
 
 **KAN-61 Build and Run App on Firebase**
+
 [Branch](https://bitbucket.org/cs3398-callisto-f25/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/branch/KAN-61-get-the-webapp-to-build-and-run-o) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/KAN-61-get-the-webapp-to-build-and-run-o) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/25)
 
 ### Julia Macron
