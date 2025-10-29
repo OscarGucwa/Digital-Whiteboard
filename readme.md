@@ -16,6 +16,8 @@
 * [Room for Improvement](#room-for-improvement)
 * [Acknowledgements](#acknowledgements)
 * [Contact](#contact)
+* [Sprint 1](#sprint-1)
+* [Sprint 2](#sprint-2)
 <!-- * [License](#license) -->
 
 
@@ -276,5 +278,3 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 - Add saving functionality for multiple users on one whiteboard
 
 ### Julia Macron
-
-
