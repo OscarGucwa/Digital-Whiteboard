@@ -187,7 +187,6 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 ### What Might Be Impeding Us from Performing Better?
 - More communication about how tasks are coming along and future plans with tasks so other members can plan accordingly with their own progress and account for needing to do a bit more work. And over managing our time better with accordance with the time remaining in the sprint.
 
-#### Julia Macron
 ### What Can I do to Improve?
 #### Oscar Gucwa
 - Do a little work each day instead of a large amount of work every couple of days to keep my contribution linear and give me team members a predictable level of contribution.
