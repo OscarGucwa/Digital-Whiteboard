@@ -3,6 +3,7 @@
 > We are creating a digital whiteboard that allows a user to collaborate with others 
   and use various fonts, colors and tools on the whiteboard.
 > Live demo [_here_](https://callisto-whiteboard.web.app/). <!-- If you have the project hosted somewhere, include the link here. -->
+> Demo sourced from the development branch.
 
 ## Table of Contents
 * [General Info](#general-information)
@@ -165,6 +166,12 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 # Sprint 2
 ## Retrospective
 ###  What Went Well or maybe not?
+
+ - We had a better idea on how to go about the Sprint based on what we learned (through trial and error) from the last one
+ - There could have been better communication from some parties in order to have a more cohesive and completed sprint before the due date
+ - Team Bullet 3
+ - Team Bullet 4
+
 #### Oscar Gucwa
 
 #### Angelica Barrientos
@@ -172,6 +179,7 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 #### Mason Meinscher
 
 #### Megan Botha
+- I felt more confident using the Jira + Bitbucket features and wasn't as scared to crash the dev. branch down this time! 
 
 #### Julia Macron
 ### What Might Be Impeding Us from Performing Better?
@@ -182,6 +190,7 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 #### Mason Meinscher
 
 #### Megan Botha
+- I need to work on my time management and procrastination, but overall I did better with it this sprint than the first one. 
 
 #### Julia Macron
 ### What Can I do to Improve?
@@ -192,11 +201,18 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 #### Mason Meinscher
 
 #### Megan Botha
+- I can plan my time better to get tasks attempted sooner so there is more time to expand on them and/or fix them.
 
 #### Julia Macron
+
 ### Description of how AI assisted the team during Sprint 2
+- Example 1
 ### What AI was especially good at
+- Example 1
+- Example 2
 ### What needed to be done to get good results with AI, or if it was decided to avoid AI assistance entirely
+- We had to be careful using AI trying to implement the emulators and account creation features mixing with the Firebase, as it kind of assumed everything was connected and it was easier to just ditch it's assistance altogether. 
+- Example 2
 ## Contributions
 
 ### Oscar Gucwa
@@ -221,6 +237,17 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 [Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/KAN-59-research-how-to-host-a-webapp) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/KAN-59-research-how-to-host-a-webapp) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/18)
 
 ### Megan Botha
+**KAN-25 Sticky Note Save Functionality**
+[Branch](https://bitbucket.org/cs3398-callisto-f25/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/branch/feature/KAN-25-stickynote-save-management) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-25-stickynote-save-management) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/19)
+
+**KAN-30 Zoom/Pan Save Functionality**
+[Branch](https://bitbucket.org/cs3398-callisto-f25/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/branch/KAN-30-backend-state-management-database) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/KAN-30-backend-state-management-database) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/24)
+
+**KAN-60 Upload Source Code to Firebase**
+[Branch](https://bitbucket.org/cs3398-callisto-f25/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/branch/KAN-60-upload-source-code-to-firebase) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/KAN-60-upload-source-code-to-firebase) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/26)
+
+**KAN-61 Build and Run App on Firebase**
+[Branch](https://bitbucket.org/cs3398-callisto-f25/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/branch/KAN-61-get-the-webapp-to-build-and-run-o) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/KAN-61-get-the-webapp-to-build-and-run-o) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/25)
 
 ### Julia Macron
 
@@ -244,6 +271,10 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 - Store a collection of whiteboards instead of just 1
 
 ### Megan Botha
+- Allow for users to save and load multiple whiteboards from account
+- Add UI for selecting whiteboards
+- Add saving functionality for multiple users on one whiteboard
 
 ### Julia Macron
+
 
