@@ -56,11 +56,6 @@ class EllipseNode extends PaintContent implements Connectable {
   }
 
   @override
-  void endDraw() {
-    // no-op
-  }
-
-  @override
   void draw(Canvas canvas, Size size, bool isErasing) {
     final r = rect;
     final p = (paint..style = PaintingStyle.stroke);
