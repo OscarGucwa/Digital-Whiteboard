@@ -25,19 +25,18 @@ class EllipseNode extends PaintContent implements Connectable {
   late Offset startPoint;
   late Offset endPoint;
   final String id;
-  
+
   Rect get rect => Rect.fromPoints(startPoint, endPoint);
 
-  // ---- Connectable anchors (cardinal points) ----
   @override
   List<Offset> getAnchorPoints() {
     final r = rect;
     final c = r.center;
     return [
-      Offset(r.left,  c.dy), // W
-      Offset(r.right, c.dy), // E
-      Offset(c.dx,    r.top), // N
-      Offset(c.dx,    r.bottom), // S
+      Offset(r.left,  c.dy), // left
+      Offset(r.right, c.dy), // right
+      Offset(c.dx,    r.top), // top
+      Offset(c.dx,    r.bottom), // bottom
     ];
   }
 
@@ -47,7 +46,7 @@ class EllipseNode extends PaintContent implements Connectable {
   @override
   void startDraw(Offset p) {
     startPoint = endPoint = p;
-    // Register so arrows can snap
+    // register
     Connectables.I.register(id, this);
   }
 

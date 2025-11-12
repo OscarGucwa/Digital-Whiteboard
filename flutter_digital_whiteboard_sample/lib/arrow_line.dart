@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_drawing_board/flutter_drawing_board.dart';
 import 'package:flutter_drawing_board/paint_contents.dart';
 import 'package:flutter_digital_whiteboard/connectable.dart';
 import 'package:flutter/painting.dart';
 import 'package:uuid/uuid.dart';
-//import 'package:flutter_drawing_board/src/paint_extension/ex_paint.dart';
-//import 'package:flutter_drawing_board/src/paint_extension/ex_offset.dart';
 import 'package:flutter_drawing_board/paint_extension.dart';
 import 'dart:math' as math;
 
@@ -17,14 +14,14 @@ class ArrowLine extends PaintContent {
   late Offset startPoint;
   late Offset endPoint;
 
-  // You can tweak this; set to null to always snap to the nearest anchor
+  //set to null to always snap to the nearest anchor
   final double snapMaxDistance;
 
   ArrowLine({
     required this.id,
     this.fromId,
     this.toId,
-    this.snapMaxDistance = 24.0, // pixels
+    this.snapMaxDistance = 48.0, // pixels
   });
 
   ArrowLine.data({
@@ -74,12 +71,6 @@ class ArrowLine extends PaintContent {
       toId = null;
       endPoint = now; // free end while moving
     }
-  }
-
-  @override
-  void endDraw() {
-    // Optional: If the endpoint didn’t snap, you can keep it free or cancel.
-    // If you want to force connections, you could discard arrows with null ends here.
   }
 
   @override
