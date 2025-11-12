@@ -646,7 +646,7 @@ class _MyHomePageState extends State<MyHomePage> {
                               ..insert(
                                 4,
                                 DefToolItem(
-                                  icon: Icons.stop_rounded, // box tool
+                                  icon: Icons.stop_rounded,
                                   isActive: t == BoxNode,
                                   onTap: () => _drawingController
                                       .setPaintContent(BoxNode(id: Uuid().v4())),
@@ -655,7 +655,7 @@ class _MyHomePageState extends State<MyHomePage> {
                               ..insert(
                                 5,
                                 DefToolItem(
-                                  icon: Icons.arrow_forward, // arrow tool
+                                  icon: Icons.arrow_forward,
                                   isActive: t == ArrowLine,
                                   onTap: () => _drawingController
                                       .setPaintContent(ArrowLine(id: Uuid().v4())),
