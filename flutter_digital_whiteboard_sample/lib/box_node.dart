@@ -28,9 +28,8 @@ class BoxNode extends PaintContent implements Connectable {
   late Offset endPoint;
   final String id;
 
-  Rect get rect => Rect.fromPoints(startPoint, endPoint); // no normalize()
+  Rect get rect => Rect.fromPoints(startPoint, endPoint);
 
-  // ---- Connectable ----
   @override
   List<Offset> getAnchorPoints() {
     final r = rect;
@@ -43,15 +42,14 @@ class BoxNode extends PaintContent implements Connectable {
     ];
   }
 
-  // ---- PaintContent overrides ----
   @override
-  String get contentType => 'BoxNode'; // required by flutter_drawing_board
+  String get contentType => 'BoxNode';
 
   @override
   void startDraw(Offset p) {
     startPoint = p;
     endPoint = p;
-    // (Optional) register with your Connectables registry here.
+    // register with Connectables registry
     Connectables.I.register(id, this);
   }
 
@@ -59,11 +57,6 @@ class BoxNode extends PaintContent implements Connectable {
   void drawing(Offset now) {
     endPoint = now;
   }
-
-  //@override
-  // void endDraw() {
-  //   // noop, or finalize
-  // }
 
   @override
   void draw(Canvas canvas, Size size, bool isErasing) {

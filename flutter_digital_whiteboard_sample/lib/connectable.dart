@@ -20,7 +20,8 @@ class Connectables {
   void unregister(String id) => _byId.remove(id);
   Connectable? get(String id) => _byId[id];
 
-  // Find the nearest anchor to `probe`. Optionally exclude a shape (e.g., the one you're dragging from).
+  // find the nearest anchor
+  // optionally exclude a shape
   AnchorHit? nearestAnchor(Offset probe, {String? excludeId}) {
     AnchorHit? best;
     _byId.forEach((id, c) {
