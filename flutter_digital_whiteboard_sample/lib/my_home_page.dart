@@ -45,11 +45,13 @@ class MyApp extends StatelessWidget {
     required this.id,
     required this.position,
     required this.text,
+    this.size = const Size(200, 60)
   });
 
   final int id;
   Offset position;
   String text;
+  Size size;
 }
 
 // Stateful widget that is the whiteboard screen
@@ -74,9 +76,11 @@ class _MyHomePageState extends State<MyHomePage> {
   // controller from flutter_drawing_board import
   final DrawingController _drawingController = DrawingController();
 
+  int? _selectedTextBoxId;
+
   // Handels 4x4 pan/zoom
   final TransformationController _transformationController =
-      TransformationController();
+      TransformationController();    
 
   // Current alpha value assigned to color
   double _colorOpacity = 1;
@@ -305,6 +309,23 @@ class _MyHomePageState extends State<MyHomePage> {
         return null;
     }
   }
+//for the textboxes
+  final List<_TextBox> _textBoxes = [];
+
+  int _nextTextBoxId = 0;
+
+  void _addTextBox() {
+    setState(() {
+      _textBoxes.add(_TextBox(
+        id: _nextTextBoxId++,
+        position: const Offset(100, 100),
+        text: 'New text',
+      ));
+    });
+  }
+
+
+
 
   /// Initializes state when the widget is first created.
   ///
@@ -684,7 +705,17 @@ class _MyHomePageState extends State<MyHomePage> {
                                   onTap: () => _drawingController
                                       .setPaintContent(EllipseNode(id: Uuid().v4())),
                                 ),
-                              );
+                              
+
+                              )..insert(
+                                  7,
+                                  DefToolItem(
+                                    icon: Icons.text_fields,
+                                    isActive: false,
+                                    onTap: _addTextBox,
+                                  ),
+                                );
+
                           },
                         ),
 
@@ -785,6 +816,51 @@ class _MyHomePageState extends State<MyHomePage> {
                             },
                           );
                         }),
+                        // Text boxes overlay
+                        ...List.generate(_textBoxes.length, (i) {
+                          final box = _textBoxes[i];
+
+                          return MovableTextBox(
+                            key: ValueKey('textbox-${box.id}'),
+                            text: box.text,
+                            position: box.position,
+                            size: box.size,
+                            scale: _currentScale,
+                            isSelected: box.id == _selectedTextBoxId,
+
+                            onTap:(){
+                              setState((){
+                                _selectedTextBoxId = box.id;
+                              });
+                            },
+                            onChanged: (val) {
+                              setState(() => box.text = val);
+                              _scheduleSave();
+                            },
+                            onPositionChanged: (delta) {
+                              setState(() => box.position += delta);
+                              _scheduleSave();
+                            },
+
+                            onDelete: () {
+                              setState((){
+                                _textBoxes.removeAt(i);
+                               // _textBoxes.removeWhere((t) => t.id == box.id);
+                                 if (_selectedTextBoxId == box.id) _selectedTextBoxId = null;
+                                });
+                                _scheduleSave();
+                            },  
+
+                            onResize: (newSize){
+                              setState(() {
+                                _textBoxes[i].size = newSize;
+                                
+                              });
+                              _scheduleSave();
+                            }
+                          );
+                        }),
+
                       ],
                     );
                   },
