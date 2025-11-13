@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_math_fork/flutter_math.dart';
 
 import 'color_dot.dart';
 
-class StickyNote{
+class StickyNote {
   final int id;
   Offset position;
   Size size;
@@ -27,7 +28,7 @@ Map<String, dynamic> sizeToMap(Size s) => {'w': s.width, 'h': s.height};
 Size sizeFromMap(Map<String, dynamic> m) =>
     Size((m['w'] as num).toDouble(), (m['h'] as num).toDouble());
 
-int colorToInt(Color c) => c.toARGB32();        // ARGB int
+int colorToInt(Color c) => c.toARGB32(); // ARGB int
 Color colorFromInt(int v) => Color(v);
 
 extension StickyNoteJson on StickyNote {
@@ -50,7 +51,7 @@ extension StickyNoteJson on StickyNote {
   );
 }
 
-class StickyNoteWidget extends StatefulWidget{
+class StickyNoteWidget extends StatefulWidget {
   final StickyNote note;
   final Size minSize;
   final double scale;
@@ -100,13 +101,13 @@ class _StickyNoteWidgetState extends State<StickyNoteWidget> {
   void didUpdateWidget(covariant StickyNoteWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.note.text != widget.note.text &&
-      _controller.text != widget.note.text) {
-        _controller.text = widget.note.text;
+        _controller.text != widget.note.text) {
+      _controller.text = widget.note.text;
     }
   }
 
   @override
-  void dispose(){
+  void dispose() {
     _controller.dispose();
     _focusNode.dispose();
     super.dispose();
@@ -124,10 +125,36 @@ class _StickyNoteWidgetState extends State<StickyNoteWidget> {
         BoxShadow(
           blurRadius: selected ? 10 : 6,
           spreadRadius: selected ? 1 : 0.5,
-          offset: const Offset(1,2),
-          color: Colors.black.withValues(alpha:0.15)
-        )
+          offset: const Offset(1, 2),
+          color: Colors.black.withValues(alpha: 0.15),
+        ),
       ],
+    );
+  }
+
+  Widget _renderLaTeXOrPlain(String text) {
+    // If wrapped in $...$, treat as LaTeX
+    final inline = RegExp(r'^\$(.*)\$$', dotAll: true);
+
+    if (inline.hasMatch(text.trim())) {
+      final latex = inline.firstMatch(text.trim())!.group(1)!;
+      return SingleChildScrollView(
+        child: SelectableRegion(
+          focusNode: FocusNode(),
+          selectionControls: materialTextSelectionControls,
+          child: Math.tex(latex, textStyle: const TextStyle(fontSize: 18)),
+        ),
+      );
+    }
+
+    // No LaTeX — return normal text
+    return SelectableText(
+      text,
+      style: const TextStyle(
+        fontSize: 16,
+        height: 1.25,
+        fontWeight: FontWeight.w500,
+      ),
     );
   }
 
@@ -154,7 +181,12 @@ class _StickyNoteWidgetState extends State<StickyNoteWidget> {
                   onTapDown: (_) => widget.onTap(),
                   onPanUpdate: (d) {
                     //screen delta -> board delta
-                    widget.onDragBoardDelta(Offset(d.delta.dx / widget.scale, d.delta.dy/ widget.scale));
+                    widget.onDragBoardDelta(
+                      Offset(
+                        d.delta.dx / widget.scale,
+                        d.delta.dy / widget.scale,
+                      ),
+                    );
                   },
                   child: Container(
                     height: 32,
@@ -168,12 +200,15 @@ class _StickyNoteWidgetState extends State<StickyNoteWidget> {
                             scrollDirection: Axis.horizontal,
                             child: Row(
                               children: _palette
-                                .map((c) => ColorDot(
-                                  color: c,
-                                  selected: c.toARGB32() == note.color.toARGB32(),
-                                  onTap: () => widget.onColorChanged(c),
-                                ))
-                                .toList(),
+                                  .map(
+                                    (c) => ColorDot(
+                                      color: c,
+                                      selected:
+                                          c.toARGB32() == note.color.toARGB32(),
+                                      onTap: () => widget.onColorChanged(c),
+                                    ),
+                                  )
+                                  .toList(),
                             ),
                           ),
                         ),
@@ -190,21 +225,33 @@ class _StickyNoteWidgetState extends State<StickyNoteWidget> {
                 // Text area
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                    child: TextField(
-                      focusNode: _focusNode,
-                      controller: _controller,
-                      maxLines: null,
-                      decoration: const InputDecoration(
-                        isCollapsed: true,
-                        border: InputBorder.none,
-                      ),
-                      style: const TextStyle(fontSize: 16, height: 1.25, fontWeight: FontWeight.w500),
-                      onChanged: widget.onTextChanged,
-                      onTap: () {
-                        widget.onTap();
-                        _focusNode.requestFocus();
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
+                    ),
+                    child: Focus(
+                      onFocusChange: (hasFocus) {
+                        setState(() {}); // Rebuild to switch mode
                       },
+                      child: _focusNode.hasFocus
+                          // EDIT MODE
+                          ? TextField(
+                              focusNode: _focusNode,
+                              controller: _controller,
+                              maxLines: null,
+                              decoration: const InputDecoration(
+                                isCollapsed: true,
+                                border: InputBorder.none,
+                              ),
+                              style: const TextStyle(
+                                fontSize: 16,
+                                height: 1.25,
+                                fontWeight: FontWeight.w500,
+                              ),
+                              onChanged: widget.onTextChanged,
+                            )
+                          // VIEW MODE (RENDER LATEX IF POSSIBLE)
+                          : _renderLaTeXOrPlain(widget.note.text),
                     ),
                   ),
                 ),
@@ -214,7 +261,12 @@ class _StickyNoteWidgetState extends State<StickyNoteWidget> {
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onPanUpdate: (d) {
-                      widget.onResizeBoardDelta(Offset(d.delta.dx/widget.scale, d.delta.dy/widget.scale));
+                      widget.onResizeBoardDelta(
+                        Offset(
+                          d.delta.dx / widget.scale,
+                          d.delta.dy / widget.scale,
+                        ),
+                      );
                     },
                     child: const Padding(
                       padding: EdgeInsets.all(6.0),
@@ -225,7 +277,7 @@ class _StickyNoteWidgetState extends State<StickyNoteWidget> {
               ],
             ),
           ),
-        )
+        ),
       ),
     );
   }
