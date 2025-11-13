@@ -38,6 +38,7 @@ class _MovableTextBoxState extends State<MovableTextBox> {
   void initState() {
     super.initState();
     _controller = TextEditingController(text: widget.text);
+    _size = widget.size;
   }
 
   @override
@@ -46,8 +47,27 @@ class _MovableTextBoxState extends State<MovableTextBox> {
     super.dispose();
   }
 
+  void _startResize(DragStartDetails d) {
+    _resizing = true;
+  }
+
   Offset _screenToBoardDelta(Offset delta) {
     return delta / widget.scale;
+  }
+
+  void _updateResize(DragUpdateDetails d) {
+    setState(() {
+      _size = Size(
+        (_size.width + d.delta.dx / widget.scale).clamp(100, 600),
+        (_size.height + d.delta.dy / widget.scale).clamp(40, 400),
+      );
+    });
+    widget.onResize(_size);
+  }
+
+  void _endResize(DragEndDetails d){
+    _resizing = false;
+
   }
 
   @override
