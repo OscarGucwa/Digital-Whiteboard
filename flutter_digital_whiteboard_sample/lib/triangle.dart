@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_drawing_board/paint_contents.dart';
 import 'package:flutter_drawing_board/paint_extension.dart';
 
-class Triangle extends PaintContent {
+class Triangle extends PaintContent{
   Triangle();
 
   Triangle.data({

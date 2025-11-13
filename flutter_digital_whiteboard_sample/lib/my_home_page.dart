@@ -9,9 +9,13 @@ import 'package:flutter_drawing_board/flutter_drawing_board.dart';
 import 'package:flutter_drawing_board/paint_contents.dart';
 import 'package:flutter_drawing_board/paint_extension.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:uuid/uuid.dart';
 
 import 'store.dart'; // Firestore backed WhiteboardStore file
 import 'triangle.dart'; // Custom triangle draw class
+import 'box_node.dart';
+import 'arrow_line.dart';
+import 'ellipse_node.dart';
 import 'image_content.dart'; // Custom image paint content wrapper
 import 'utils/image_utils.dart'; // getImage url + ui.Image loader
 import 'sticky_note.dart'; // Sticky notes widget + model
@@ -637,6 +641,33 @@ class _MyHomePageState extends State<MyHomePage> {
                                   onTap: () {
                                     _addStickyNote();
                                   },
+                                ),
+                              )
+                              ..insert(
+                                4,
+                                DefToolItem(
+                                  icon: Icons.stop_rounded,
+                                  isActive: t == BoxNode,
+                                  onTap: () => _drawingController
+                                      .setPaintContent(BoxNode(id: Uuid().v4())),
+                                ),
+                              )
+                              ..insert(
+                                5,
+                                DefToolItem(
+                                  icon: Icons.arrow_forward,
+                                  isActive: t == ArrowLine,
+                                  onTap: () => _drawingController
+                                      .setPaintContent(ArrowLine(id: Uuid().v4())),
+                                ),
+                              )
+                              ..insert(
+                                6,
+                                DefToolItem(
+                                  icon: Icons.vignette,
+                                  isActive: t == EllipseNode,
+                                  onTap: () => _drawingController
+                                      .setPaintContent(EllipseNode(id: Uuid().v4())),
                                 ),
                               );
                           },
