@@ -8,6 +8,8 @@ class MovableTextBox extends StatefulWidget {
     required this.position,
     required this.onChanged,
     required this.onPositionChanged,
+    required this.onDelete,
+    required this.onResize,
     this.scale = 1.0,
     this.isSelected = false,
   });
@@ -16,6 +18,8 @@ class MovableTextBox extends StatefulWidget {
   final Offset position;
   final void Function(String) onChanged;
   final void Function(Offset) onPositionChanged;
+  final void Function() onDelete;
+  final void Function(Size) onResize;
   final double scale;
   final bool isSelected;
 
@@ -27,6 +31,8 @@ class _MovableTextBoxState extends State<MovableTextBox> {
   late TextEditingController _controller;
   bool _editing = false;
   Offset? _dragStart;
+  late Size _size;
+  bool _resizing = false;
 
   @override
   void initState() {
