@@ -305,6 +305,23 @@ class _MyHomePageState extends State<MyHomePage> {
         return null;
     }
   }
+//for the textboxes
+  final List<_TextBox> _textBoxes = [];
+
+  int _nextTextBoxId = 0;
+
+  void _addTextBox() {
+    setState(() {
+      _textBoxes.add(_TextBox(
+        id: _nextTextBoxId++,
+        position: const Offset(100, 100),
+        text: 'New text',
+      ));
+    });
+  }
+
+
+
 
   /// Initializes state when the widget is first created.
   ///
@@ -657,6 +674,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                     _addStickyNote();
                                   },
                                 ),
+<<<<<<< HEAD
                               )
                               ..insert(
                                 4,
@@ -685,6 +703,17 @@ class _MyHomePageState extends State<MyHomePage> {
                                       .setPaintContent(EllipseNode(id: Uuid().v4())),
                                 ),
                               );
+=======
+                              )..insert(
+                                  4,
+                                  DefToolItem(
+                                    icon: Icons.text_fields,
+                                    isActive: false,
+                                    onTap: _addTextBox,
+                                  ),
+                                );
+
+>>>>>>> bbe82c4 (KAN-8 added list.generate)
                           },
                         ),
 
@@ -785,6 +814,26 @@ class _MyHomePageState extends State<MyHomePage> {
                             },
                           );
                         }),
+                        // Text boxes overlay
+                        ...List.generate(_textBoxes.length, (i) {
+                          final box = _textBoxes[i];
+                          return MovableTextBox(
+                            key: ValueKey('textbox-${box.id}'),
+                            text: box.text,
+                            position: box.position,
+                            scale: _currentScale,
+                            isSelected: false,
+                            onChanged: (val) {
+                              setState(() => box.text = val);
+                              _scheduleSave();
+                            },
+                            onPositionChanged: (delta) {
+                              setState(() => box.position += delta);
+                              _scheduleSave();
+                            },
+                          );
+                        }),
+
                       ],
                     );
                   },
