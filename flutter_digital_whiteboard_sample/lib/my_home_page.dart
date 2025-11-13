@@ -20,6 +20,8 @@ import 'image_content.dart'; // Custom image paint content wrapper
 import 'utils/image_utils.dart'; // getImage url + ui.Image loader
 import 'sticky_note.dart'; // Sticky notes widget + model
 import 'login_screen.dart'; // for initial login screen
+import 'movable_textbox.dart';
+
 
 import 'test_data.dart'; //required to put predefined "test lines" on the white board
 
@@ -35,6 +37,19 @@ class MyApp extends StatelessWidget {
       home: const LoginScreen(),
     );
   }
+}
+
+  //helper class for the textboxes
+  class _TextBox {
+  _TextBox({
+    required this.id,
+    required this.position,
+    required this.text,
+  });
+
+  final int id;
+  Offset position;
+  String text;
 }
 
 // Stateful widget that is the whiteboard screen
