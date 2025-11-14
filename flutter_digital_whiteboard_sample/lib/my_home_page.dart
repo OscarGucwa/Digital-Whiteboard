@@ -5,6 +5,7 @@ import 'dart:ui' as ui; // low-level drawing types
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart'; // System UI overlays
+import 'package:flutter_digital_whiteboard/board_id_resolver.dart';
 import 'package:flutter_drawing_board/flutter_drawing_board.dart';
 import 'package:flutter_drawing_board/paint_contents.dart';
 import 'package:flutter_drawing_board/paint_extension.dart';
@@ -68,7 +69,9 @@ class _MyHomePageState extends State<MyHomePage> {
   // persistance backend for storing strokes
   late final WhiteboardStore _store;
 
-  final String _boardId = 'default';
+  final BoardIdResolver _boardIdResolver = BoardIdResolver();
+
+  late final String _boardId;
 
   // Debounce timer for save bursts
   Timer? _saveDebounce;
@@ -348,6 +351,9 @@ class _MyHomePageState extends State<MyHomePage> {
     _restoreBoard();
     _restoreNotes();
     _restoreTransform();
+
+    // resolve the board id
+    _boardId = _boardIdResolver.resolveBoardId();
   }
 
   /// Cleans up resources when the widget is removed from the tree.
