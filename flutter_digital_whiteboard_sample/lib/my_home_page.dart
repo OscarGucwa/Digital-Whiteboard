@@ -67,7 +67,7 @@ class MyHomePage extends StatefulWidget {
 /// including drawing operations, sticky notes, persistence, and viewport transforms.
 class _MyHomePageState extends State<MyHomePage> {
   // persistance backend for storing strokes
-  late final WhiteboardStore _store;
+  late final FirestoreStore _store;
 
   final BoardIdResolver _boardIdResolver = BoardIdResolver();
 
@@ -93,30 +93,6 @@ class _MyHomePageState extends State<MyHomePage> {
 
   // generate SharedPreference key for stickynotes
   static String _notesKey(String boardId) => 'wb.$boardId.notes.v1';
-
-  // ---------- Sticky Notes: persist & restore (SharedPreferences) ----------
-
-  /// Saves the current list of sticky notes to local persistent storage
-  /// using SharedPreferences.
-  ///
-  /// Each note is converted to a Map via `toMap()`, encoded as JSON,
-  /// and written under a board-specific key. This allows notes to
-  /// persist between sessions.
-  ///
-  /// Logs a debug message if persistence fails
-  Future<void> _persistNotes() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final notes = _notes.map((n) => n.toMap()).toList();
-
-      // Always store as a List in JSON
-      await prefs.setString(_notesKey(_boardId), jsonEncode(notes));
-
-      print("Persist notes success");
-    } catch (e) {
-      debugPrint('Persist notes failed: $e');
-    }
-  }
 
   /// Restores sticky notes from local persistent storage (SharedPreferences).
   ///
@@ -187,7 +163,7 @@ class _MyHomePageState extends State<MyHomePage> {
       final transform = {'zoom': zoom, 'panX': pan.dx, 'panY': pan.dy};
 
       // Save the list to the backend
-      await (_store as FirestoreStore).saveBoard(
+      await _store.saveBoard(
         _boardId,
         list,
         notes: notes,
@@ -211,7 +187,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
   Future<void> _restoreBoard() async {
     try {
-      final data = await (_store as FirestoreStore).loadBoard(_boardId);
+      final data = await _store.loadBoard(_boardId);
       if (data == null) return;
 
       final items = (data['shapes'] as List?)?.cast<Map<String, dynamic>>();
