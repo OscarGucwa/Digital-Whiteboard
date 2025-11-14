@@ -44,7 +44,7 @@ class _MovableTextBoxState extends State<MovableTextBox> {
     _controller = TextEditingController(text: widget.text);
     _size = widget.size;                // <-- required to make resize work
   }
-  
+
   @override
   void didUpdateWidget(covariant MovableTextBox oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -93,6 +93,7 @@ Widget build(BuildContext context) {
     child: GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () {
+        widget.onTap?.call();
         if (!_editing) setState(() => _editing = true);
       },
       onPanStart: (details) {
