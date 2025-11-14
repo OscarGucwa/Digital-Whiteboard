@@ -845,18 +845,20 @@ class _MyHomePageState extends State<MyHomePage> {
                             },
 
                             onDelete: () {
-                              setState(() {
+                              setState((){
                                 _textBoxes.removeAt(i);
-                                if (_selectedTextBoxId == box.id) _selectedTextBoxId = null;
-                              });
-                              _scheduleSave();
-                            },
+                               // _textBoxes.removeWhere((t) => t.id == box.id);
+                                 if (_selectedTextBoxId == box.id) _selectedTextBoxId = null;
+                                });
+                                _scheduleSave();
+                            },  
 
                             onResize: (newSize){
                               setState(() {
-                                box.size = newSize;
-                                _scheduleSave();
+                                _textBoxes[i].size = newSize;
+                                
                               });
+                              _scheduleSave();
                             }
                           );
                         }),
