@@ -45,11 +45,13 @@ class MyApp extends StatelessWidget {
     required this.id,
     required this.position,
     required this.text,
+    this.size = const Size(200, 60)
   });
 
   final int id;
   Offset position;
   String text;
+  Size size;
 }
 
 // Stateful widget that is the whiteboard screen
@@ -74,9 +76,11 @@ class _MyHomePageState extends State<MyHomePage> {
   // controller from flutter_drawing_board import
   final DrawingController _drawingController = DrawingController();
 
+  int? _selectedTextBoxId;
+
   // Handels 4x4 pan/zoom
   final TransformationController _transformationController =
-      TransformationController();
+      TransformationController();    
 
   // Current alpha value assigned to color
   double _colorOpacity = 1;
@@ -817,12 +821,20 @@ class _MyHomePageState extends State<MyHomePage> {
                         // Text boxes overlay
                         ...List.generate(_textBoxes.length, (i) {
                           final box = _textBoxes[i];
+
                           return MovableTextBox(
                             key: ValueKey('textbox-${box.id}'),
                             text: box.text,
                             position: box.position,
+                            size: box.size,
                             scale: _currentScale,
-                            isSelected: false,
+                            isSelected: box.id == _selectedTextBoxId,
+
+                            onTap:(){
+                              setState((){
+                                _selectedTextBoxId = box.id;
+                              });
+                            },
                             onChanged: (val) {
                               setState(() => box.text = val);
                               _scheduleSave();
@@ -831,6 +843,21 @@ class _MyHomePageState extends State<MyHomePage> {
                               setState(() => box.position += delta);
                               _scheduleSave();
                             },
+
+                            onDelete: () {
+                              setState(() {
+                                _textBoxes.removeAt(i);
+                                if (_selectedTextBoxId == box.id) _selectedTextBoxId = null;
+                              });
+                              _scheduleSave();
+                            },
+
+                            onResize: (newSize){
+                              setState(() {
+                                box.size = newSize;
+                                _scheduleSave();
+                              });
+                            }
                           );
                         }),
 
