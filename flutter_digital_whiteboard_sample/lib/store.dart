@@ -15,8 +15,11 @@ class FirestoreStore{
   Stream<Map<String, dynamic>?> boardStream(String boardId) {
     return _boardDoc(boardId).snapshots().map((snap) {
       if (!snap.exists) {return null;}
+
       final data = snap.data();
-      final shapes = (data!['shapes'] as List?)?.cast<Map<String, dynamic>>() ?? [];
+      if (data == null) {return null;}
+
+      final shapes = (data['shapes'] as List?)?.cast<Map<String, dynamic>>() ?? [];
       final notes = (data['notes'] as List?)?.cast<Map<String, dynamic>>() ?? [];
       final transform = (data['transform'] as Map<String, dynamic>?)?.map((k, v) => MapEntry(k, (v as num).toDouble()),);
       return {

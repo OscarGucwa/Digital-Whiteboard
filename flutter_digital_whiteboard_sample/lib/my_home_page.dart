@@ -330,13 +330,15 @@ class _MyHomePageState extends State<MyHomePage> {
     // Attach a listener so that any stroke changes trigger a debounced save
     _drawingController.addListener(_scheduleSave);
 
-    // Restore previously saved state: board contents, notes, and viewport
-    _restoreBoard();
-    _restoreNotes();
-    _restoreTransform();
-
     // resolve the board id
     _boardId = _boardIdResolver.resolveBoardId();
+
+    _startBoardStream();
+
+    // Restore previously saved state: board contents, notes, and viewport
+    //_restoreBoard();
+    //_restoreNotes();
+    //_restoreTransform();
   }
 
   /// Cleans up resources when the widget is removed from the tree.
@@ -374,6 +376,68 @@ class _MyHomePageState extends State<MyHomePage> {
     // Teardown
     super.dispose();
   }
+
+  _startBoardStream() {
+    _streamSub = _store.boardStream(_boardId).listen((json) async {
+      if (!mounted) return;
+
+      if (json == null) {
+        debugPrint('boardStream: no content for board $_boardId yet');
+        return;
+      }
+
+      try {
+        await _restoreBoardFromJson(json);
+      } catch (e, st) {
+        debugPrint('Restore failed: $e\n$st');
+      }
+
+    });
+  }
+
+  Future<void> _restoreBoardFromJson(Map<String, dynamic> json) async {
+    _boardJson = json;
+
+    // ----- shapes -----
+    final items = (json['shapes'] as List?)?.cast<Map<String, dynamic>>() ?? [];
+    if (items.isNotEmpty) {
+      final contents = <PaintContent>[];
+      for (final m in items) {
+        final c = await _contentFromJson(m);
+        if (c != null) contents.add(c);
+      }
+      _drawingController
+        ..clear()
+        ..addContents(contents);
+    } else {
+      _drawingController.clear();
+    }
+
+    // ----- notes -----
+    final notesData = (json['notes'] as List?)?.cast<Map<String, dynamic>>() ?? [];
+    setState(() {
+      _notes
+        ..clear()
+        ..addAll(notesData.map(StickyNoteJson.fromMap));
+      _nextNoteId = _notes.isEmpty
+          ? 0
+          : _notes.map((n) => n.id).reduce((a, b) => a > b ? a : b) + 1;
+    });
+
+    // ----- transform -----
+    final transformData = json['transform'];
+    if (transformData is Map) {
+      final zoom = (transformData['zoom'] ?? 1.0).toDouble();
+      final panX = (transformData['panX'] ?? 0.0).toDouble();
+      final panY = (transformData['panY'] ?? 0.0).toDouble();
+      final mat = Matrix4.identity()
+        ..translate(panX, panY)
+        ..scale(zoom);
+      setState(() => _transformationController.value = mat);
+    } else {
+      await _restoreTransform();
+    }
+}
 
   // ----- Utilities: export image, view JSON, reset transform -----
 
