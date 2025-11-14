@@ -71,6 +71,9 @@ class _MyHomePageState extends State<MyHomePage> {
 
   final BoardIdResolver _boardIdResolver = BoardIdResolver();
 
+  StreamSubscription<Map<String, dynamic>?>? _streamSub;
+  Map<String, dynamic>? _boardJson;
+
   late final String _boardId;
 
   // Debounce timer for save bursts
@@ -187,10 +190,14 @@ class _MyHomePageState extends State<MyHomePage> {
 
   Future<void> _restoreBoard() async {
     try {
-      final data = await _store.loadBoard(_boardId);
-      if (data == null) return;
+      _streamSub = _store.boardStream(_boardId).listen((json) {
+        setState(() {
+          _boardJson = json;
+        });
+      });
+      if (_boardJson == null) return;
 
-      final items = (data['shapes'] as List?)?.cast<Map<String, dynamic>>();
+      final items = (_boardJson!['shapes'] as List?)?.cast<Map<String, dynamic>>();
       if (items != null && items.isNotEmpty) {
         final contents = <PaintContent>[];
         for (final m in items) {
@@ -201,7 +208,7 @@ class _MyHomePageState extends State<MyHomePage> {
           ..clear()
           ..addContents(contents);
       }
-      final notesData = (data['notes'] as List?)?.cast<Map<String, dynamic>>();
+      final notesData = (_boardJson!['notes'] as List?)?.cast<Map<String, dynamic>>();
       if (notesData != null && notesData.isNotEmpty) {
         setState(() {
           _notes
@@ -213,7 +220,7 @@ class _MyHomePageState extends State<MyHomePage> {
         });
       }
 
-      final transformData = data['transform'];
+      final transformData = _boardJson!['transform'];
       if (transformData is Map) {
         final zoom = (transformData['zoom'] ?? 1.0).toDouble();
         final panX = (transformData['panX'] ?? 0.0).toDouble();
@@ -360,6 +367,9 @@ class _MyHomePageState extends State<MyHomePage> {
 
     // Dispose of the drawing controller to free resources
     _drawingController.dispose();
+
+    // Unsubscribe from board updates
+    _streamSub?.cancel();
 
     // Teardown
     super.dispose();
