@@ -678,7 +678,6 @@ class _MyHomePageState extends State<MyHomePage> {
                                     _addStickyNote();
                                   },
                                 ),
-<<<<<<< HEAD
                               )
                               ..insert(
                                 4,
@@ -706,10 +705,10 @@ class _MyHomePageState extends State<MyHomePage> {
                                   onTap: () => _drawingController
                                       .setPaintContent(EllipseNode(id: Uuid().v4())),
                                 ),
-                              );
-=======
+                              
+
                               )..insert(
-                                  4,
+                                  7,
                                   DefToolItem(
                                     icon: Icons.text_fields,
                                     isActive: false,
@@ -717,7 +716,6 @@ class _MyHomePageState extends State<MyHomePage> {
                                   ),
                                 );
 
->>>>>>> bbe82c4 (KAN-8 added list.generate)
                           },
                         ),
 
