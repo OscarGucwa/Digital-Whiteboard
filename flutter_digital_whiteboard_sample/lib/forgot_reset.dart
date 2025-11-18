@@ -148,8 +148,8 @@ class _ResetPasswordCardState extends State<ResetPasswordCard> {
                     'Reset your password',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
                       color: Colors.white,
                       shadows: [
                         Shadow(
@@ -213,7 +213,10 @@ class _ResetPasswordCardState extends State<ResetPasswordCard> {
                       height: 18,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Text('Send reset link'),
+                  : const Text(
+                    'Send reset link',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    ),
             ),
           ],
         ),
