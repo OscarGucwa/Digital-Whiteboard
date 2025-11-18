@@ -88,7 +88,6 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        title: const Text('Sign In', style: TextStyle(color: Colors.white)),
         elevation: 0,
         backgroundColor: Colors.transparent,
         iconTheme: const IconThemeData(color: Colors.white),
@@ -302,12 +301,15 @@ class _LoginForm extends StatelessWidget {
                 backgroundColor: Colors.white,
                 foregroundColor: Colors.blueAccent,
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
+                    const EdgeInsets.symmetric(horizontal: 48, vertical: 16),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text('Forgot my password'),
+              child: const Text(
+                'Forgot my password',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)
+              ),
             ),
           ],
         ),
