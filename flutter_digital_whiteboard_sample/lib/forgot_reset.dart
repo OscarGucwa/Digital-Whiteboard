@@ -164,7 +164,7 @@ class _ResetPasswordCardState extends State<ResetPasswordCard> {
                 IconButton(
                   tooltip: 'Back to Sign In',
                   onPressed: widget.onClose,
-                  icon: const Icon(Icons.close, color: Colors.white),
+                  icon: const Icon(Icons.close, color: Colors.blueAccent),
                 ),
               ],
             ),
@@ -202,9 +202,9 @@ class _ResetPasswordCardState extends State<ResetPasswordCard> {
                 backgroundColor: Colors.white,
                 foregroundColor: Colors.blueAccent,
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
+                    const EdgeInsets.symmetric(horizontal: 48, vertical: 16),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(12),
                 ),
               ),
               child: _busy
@@ -213,7 +213,10 @@ class _ResetPasswordCardState extends State<ResetPasswordCard> {
                       height: 18,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Text('Send reset link'),
+                  : const Text(
+                    'Send reset link',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    ),
             ),
           ],
         ),
