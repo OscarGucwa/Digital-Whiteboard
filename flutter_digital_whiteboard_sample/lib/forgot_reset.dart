@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'dart:async';
 
 /// ---------------------------------------------------------------------------
 /// ResetPasswordCard
@@ -18,7 +19,7 @@ class ResetPasswordCard extends StatefulWidget {
 
   final FirebaseAuth? firebaseAuth;
   final VoidCallback onClose;
-
+  
   @override
   State<ResetPasswordCard> createState() => _ResetPasswordCardState();
 }
@@ -26,6 +27,12 @@ class ResetPasswordCard extends StatefulWidget {
 class _ResetPasswordCardState extends State<ResetPasswordCard> {
   late final FirebaseAuth _auth;
   final _emailCtrl = TextEditingController();
+
+  DateTime? _lastResetRequest;
+  static const Duration _resetCooldown = Duration(seconds: 60);
+
+  int _cooldownRemaining = 0;
+  Timer? _cooldownTimer;
 
   String? _error;
   String? _info;
@@ -39,44 +46,84 @@ class _ResetPasswordCardState extends State<ResetPasswordCard> {
 
   @override
   void dispose() {
+    _cooldownTimer?.cancel();
     _emailCtrl.dispose();
     super.dispose();
   }
 
-  Future<void> _sendPasswordReset() async {
-    setState(() {
-      _error = null;
-      _info = null;
-      _busy = true;
-    });
+  void _startCooldown() {
+  _cooldownRemaining = _resetCooldown.inSeconds;
 
-    final email = _emailCtrl.text.trim();
-    if (email.isEmpty) {
-      setState(() {
-        _error = 'Please enter your email address.';
-        _busy = false;
-      });
+  _cooldownTimer?.cancel();
+  _cooldownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+    if (!mounted) {
+      timer.cancel();
       return;
     }
 
-    try {
-      await _auth.sendPasswordResetEmail(email: email);
-      setState(() {
-        _info =
-            'If an account exists for "$email", a password reset email has been sent.';
+    setState(() {
+      _cooldownRemaining--;
+      if (_cooldownRemaining <= 0) {
+        timer.cancel();
+      }
       });
-    } on FirebaseAuthException catch (e) {
-      setState(() {
-        _error = e.message ?? 'Could not send reset email. Please try again.';
-      });
-    } catch (_) {
-      setState(() {
-        _error = 'Unexpected error. Please try again.';
-      });
-    } finally {
+    });
+  }
+
+  Future<void> _sendPasswordReset() async {
+    if (_busy) return;
+
+
+  if (_cooldownRemaining > 0) {
+    setState(() {
+      _error =
+          'Please wait $_cooldownRemaining seconds before requesting another reset email.';
+      _info = null;
+    });
+    return;
+  }
+
+  setState(() {
+    _error = null;
+    _info = null;
+    _busy = true;
+  });
+
+  final email = _emailCtrl.text.trim();
+
+  
+  if (email.isEmpty) {
+    setState(() {
+      _error = 'Please enter your email address.';
+      _busy = false;
+    });
+    return;
+  }
+
+  _lastResetRequest = DateTime.now();
+  _startCooldown();
+
+  try {
+    await _auth.sendPasswordResetEmail(email: email);
+
+    setState(() {
+      _info =
+          'If an account exists for "$email", a password reset email has been sent.';
+    });
+  } on FirebaseAuthException catch (e) {
+    setState(() {
+      _error = e.message ?? 'Could not send reset email. Please try again.';
+    });
+  } catch (_) {
+    setState(() {
+      _error = 'Unexpected error. Please try again.';
+    });
+  } finally {
+    if (mounted) {
       setState(() => _busy = false);
     }
   }
+}
 
   @override
   Widget build(BuildContext context) {
