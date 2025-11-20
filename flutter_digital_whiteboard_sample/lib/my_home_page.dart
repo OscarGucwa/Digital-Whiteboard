@@ -10,6 +10,7 @@ import 'package:flutter_drawing_board/paint_contents.dart';
 import 'package:flutter_drawing_board/paint_extension.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
+import 'package:pdf_render/pdf_render.dart';
 
 import 'store.dart'; // Firestore backed WhiteboardStore file
 import 'triangle.dart'; // Custom triangle draw class
@@ -26,7 +27,9 @@ import 'movable_textbox.dart';
 import 'services/file_storage.dart';
 import 'services/local_file_storage.dart';
 import 'models/uploaded_file.dart';
-//import 'package:file_picker/file_picker.dart';
+import 'services/file_upload_service.dart';
+
+import 'package:file_picker/file_picker.dart';
 
 import 'test_data.dart'; //required to put predefined "test lines" on the white board
 
@@ -95,6 +98,40 @@ class _MyHomePageState extends State<MyHomePage> {
 
   // generate SharedPreference key for stickynotes
   static String _notesKey(String boardId) => 'wb.$boardId.notes.v1';
+
+  //to help upload pdfs and pngs
+  Future<void> onUploadPressed() async {
+  final fileData = await FileService.pickFile();
+  if (fileData == null) return;
+
+  final ext = fileData.name.split('.').last.toLowerCase();
+
+  if (['png', 'jpg', 'jpeg'].contains(ext)) {
+    // MUST await the async constructor
+    final content = await ImageContent.fromBytes(fileData.bytes);
+    _drawingController.addContent(content);
+    return;
+  }
+
+  if (ext == 'pdf') {
+    final doc = await PdfDocument.openData(fileData.bytes);
+    final page = await doc.getPage(1);
+    final pageImage = await page.render(
+      width: page.width,
+      height: page.height,
+    );
+    await page.close();
+    await doc.dispose();
+
+    final content = await ImageContent.fromBytes(pageImage.bytes);
+    _drawingController.addContent(content);
+  }
+}
+
+
+
+
+
 
   // ---------- Sticky Notes: persist & restore (SharedPreferences) ----------
 
@@ -647,31 +684,9 @@ class _MyHomePageState extends State<MyHomePage> {
                               ..insert(
                                 2,
                                 DefToolItem(
-                                  icon: Icons.image_rounded,
-                                  isActive: t == ImageContent,
-                                  onTap: () async {
-                                    showDialog(
-                                      context: context,
-                                      barrierDismissible: false,
-                                      builder: (BuildContext c) => const Center(
-                                        child: CircularProgressIndicator(),
-                                      ),
-                                    );
-                                    try {
-                                      _drawingController.setPaintContent(
-                                        ImageContent(
-                                          await getImage(
-                                            ImageContent.getImageURL(),
-                                          ),
-                                          imageUrl: ImageContent.getImageURL(),
-                                        ),
-                                      );
-                                    } finally {
-                                      if (context.mounted) {
-                                        Navigator.pop(context);
-                                      }
-                                    }
-                                  },
+                                  icon: (Icons.upload_file),
+                                  isActive: false,
+                                  onTap: onUploadPressed,
                                 ),
                               )
                               ..insert(
@@ -719,7 +734,9 @@ class _MyHomePageState extends State<MyHomePage> {
                                     isActive: false,
                                     onTap: _addTextBox,
                                   ),
+
                                 );
+
 
                           },
                         ),

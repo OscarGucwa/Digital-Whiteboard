@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -67,4 +68,16 @@ class ImageContent extends PaintContent {
   static String getImageURL(){
     return _imageUrl;
   }
+
+  //new helpers
+
+  static Future<ui.Image> decode(Uint8List bytes) async {
+  final codec = await ui.instantiateImageCodec(bytes);
+  final frame = await codec.getNextFrame();
+  return frame.image;
+}
+  static Future<ImageContent> fromBytes(Uint8List bytes) async {
+  final img = await decode(bytes);
+  return ImageContent(img);
+}
 }
