@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 
 import 'color_dot.dart';
+import 'latex_text.dart';
 
 class StickyNote {
   final int id;
@@ -81,7 +82,8 @@ class StickyNoteWidget extends StatefulWidget {
 
 class _StickyNoteWidgetState extends State<StickyNoteWidget> {
   late final TextEditingController _controller;
-  final FocusNode _focusNode = FocusNode();
+
+  bool _editing = false;
 
   final List<Color> _palette = [
     Colors.amberAccent,
@@ -109,7 +111,6 @@ class _StickyNoteWidgetState extends State<StickyNoteWidget> {
   @override
   void dispose() {
     _controller.dispose();
-    _focusNode.dispose();
     super.dispose();
   }
 
@@ -133,22 +134,7 @@ class _StickyNoteWidgetState extends State<StickyNoteWidget> {
   }
 
   Widget _renderLaTeXOrPlain(String text) {
-    // If wrapped in $...$, treat as LaTeX
-    final inline = RegExp(r'^\$(.*)\$$', dotAll: true);
-
-    if (inline.hasMatch(text.trim())) {
-      final latex = inline.firstMatch(text.trim())!.group(1)!;
-      return SingleChildScrollView(
-        child: SelectableRegion(
-          focusNode: FocusNode(),
-          selectionControls: materialTextSelectionControls,
-          child: Math.tex(latex, textStyle: const TextStyle(fontSize: 18)),
-        ),
-      );
-    }
-
-    // No LaTeX — return normal text
-    return SelectableText(
+    return LatexText(
       text,
       style: const TextStyle(
         fontSize: 16,
@@ -162,8 +148,9 @@ class _StickyNoteWidgetState extends State<StickyNoteWidget> {
   Widget build(BuildContext context) {
     final note = widget.note;
 
-    return Listener(
-      onPointerDown: (_) => widget.onTap(),
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onTap: widget.onTap, // selects the note
       child: Material(
         color: Colors.transparent,
         child: ConstrainedBox(
@@ -189,6 +176,7 @@ class _StickyNoteWidgetState extends State<StickyNoteWidget> {
                     );
                   },
                   child: Container(
+                    color: Colors.red.withOpacity(0.2),
                     height: 32,
                     padding: const EdgeInsets.symmetric(horizontal: 8),
                     child: Row(
@@ -229,15 +217,20 @@ class _StickyNoteWidgetState extends State<StickyNoteWidget> {
                       horizontal: 10,
                       vertical: 6,
                     ),
-                    child: Focus(
-                      onFocusChange: (hasFocus) {
-                        setState(() {}); // Rebuild to switch mode
+
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.translucent,
+
+                      // Tap inside → enter edit mode
+                      onTap: () {
+                        setState(() => _editing = true);
                       },
-                      child: _focusNode.hasFocus
-                          // EDIT MODE
+
+                      child: _editing
+                          // ----------------- EDIT MODE -----------------
                           ? TextField(
-                              focusNode: _focusNode,
                               controller: _controller,
+                              autofocus: true,
                               maxLines: null,
                               decoration: const InputDecoration(
                                 isCollapsed: true,
@@ -249,8 +242,14 @@ class _StickyNoteWidgetState extends State<StickyNoteWidget> {
                                 fontWeight: FontWeight.w500,
                               ),
                               onChanged: widget.onTextChanged,
+                              onEditingComplete: () {
+                                setState(() => _editing = false);
+                              },
+                              onSubmitted: (_) {
+                                setState(() => _editing = false);
+                              },
                             )
-                          // VIEW MODE (RENDER LATEX IF POSSIBLE)
+                          // ----------------- VIEW MODE -----------------
                           : _renderLaTeXOrPlain(widget.note.text),
                     ),
                   ),

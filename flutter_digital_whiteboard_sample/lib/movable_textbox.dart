@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'latex_text.dart';
 
 /// Simple text box that can be dragged and edited inline.
 class MovableTextBox extends StatefulWidget {
@@ -42,7 +43,7 @@ class _MovableTextBoxState extends State<MovableTextBox> {
   void initState() {
     super.initState();
     _controller = TextEditingController(text: widget.text);
-    _size = widget.size;                // <-- required to make resize work
+    _size = widget.size; // <-- required to make resize work
   }
 
   @override
@@ -50,7 +51,8 @@ class _MovableTextBoxState extends State<MovableTextBox> {
     super.didUpdateWidget(oldWidget);
     // keep internal size in sync if parent updates it
     if (oldWidget.size != widget.size) _size = widget.size;
-    if (oldWidget.text != widget.text && !_editing) _controller.text = widget.text;
+    if (oldWidget.text != widget.text && !_editing)
+      _controller.text = widget.text;
   }
 
   @override
@@ -67,7 +69,6 @@ class _MovableTextBoxState extends State<MovableTextBox> {
     _resizing = true;
   }
 
-
   void _updateResize(DragUpdateDetails d) {
     setState(() {
       _size = Size(
@@ -78,103 +79,110 @@ class _MovableTextBoxState extends State<MovableTextBox> {
     widget.onResize(_size);
   }
 
-  void _endResize(DragEndDetails d){
+  void _endResize(DragEndDetails d) {
     _resizing = false;
-
   }
 
- @override
-Widget build(BuildContext context) {
-  final fontSize = 16.0 * (1 / widget.scale).clamp(0.5, 2.5);
+  @override
+  Widget build(BuildContext context) {
+    final fontSize = 16.0 * (1 / widget.scale).clamp(0.5, 2.5);
 
-  return Positioned(
-    left: widget.position.dx,
-    top: widget.position.dy,
-    child: GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () {
-        widget.onTap?.call();
-        if (!_editing) setState(() => _editing = true);
-      },
-      onPanStart: (details) {
-        if (_editing || _resizing) return;
-        _dragStart = details.globalPosition;
-      },
-      onPanUpdate: (details) {
-        if (_editing || _dragStart == null || _resizing) return;
-        final delta = details.globalPosition - _dragStart!;
-        _dragStart = details.globalPosition;
-        widget.onPositionChanged(_screenToBoardDelta(delta));
-      },
-      onPanEnd: (_) => _dragStart = null,
+    return Positioned(
+      left: widget.position.dx,
+      top: widget.position.dy,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          widget.onTap?.call();
+          if (!_editing) setState(() => _editing = true);
+        },
+        onPanStart: (details) {
+          if (_editing || _resizing) return;
+          _dragStart = details.globalPosition;
+        },
+        onPanUpdate: (details) {
+          if (_editing || _dragStart == null || _resizing) return;
+          final delta = details.globalPosition - _dragStart!;
+          _dragStart = details.globalPosition;
+          widget.onPositionChanged(_screenToBoardDelta(delta));
+        },
+        onPanEnd: (_) => _dragStart = null,
 
-      // 🔥 FIX: Stack goes inside child of GestureDetector
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          // ---------------- TEXT CONTAINER ----------------
-          Container(
-            width: _size.width,
-            height: _size.height,
-            padding: const EdgeInsets.all(4),
-            decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.8),
-              border: Border.all(
-                color: widget.isSelected ? Colors.blueAccent : Colors.grey,
+        // 🔥 FIX: Stack goes inside child of GestureDetector
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            // ---------------- TEXT CONTAINER ----------------
+            Container(
+              width: _size.width,
+              height: _size.height,
+              padding: const EdgeInsets.all(4),
+              decoration: BoxDecoration(
+                color: Colors.white.withOpacity(0.8),
+                border: Border.all(
+                  color: widget.isSelected ? Colors.blueAccent : Colors.grey,
+                ),
               ),
-            ),
-            child: _editing
-                ? TextField(
-                    controller: _controller,
-                    autofocus: true,
-                    maxLines: null,
-                    style: TextStyle(fontSize: fontSize),
-                    decoration: const InputDecoration(
-                      border: InputBorder.none,
-                      isCollapsed: true,
-                      contentPadding: EdgeInsets.zero,
+              child: _editing
+                  ? TextField(
+                      controller: _controller,
+                      autofocus: true,
+                      maxLines: null,
+                      style: TextStyle(fontSize: fontSize),
+                      decoration: const InputDecoration(
+                        border: InputBorder.none,
+                        isCollapsed: true,
+                      ),
+                      onSubmitted: (val) {
+                        setState(() => _editing = false);
+                        widget.onChanged(val);
+                      },
+                    )
+                  : LatexText(
+                      widget.text,
+                      style: TextStyle(fontSize: fontSize),
                     ),
-                    onSubmitted: (val) {
-                      setState(() => _editing = false);
-                      widget.onChanged(val);
-                    },
-                  )
-                : Text(
-                    widget.text,
-                    style: TextStyle(fontSize: fontSize),
+            ),
+            if (widget.isSelected)
+              Positioned(
+                right: -10,
+                top: -10,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.translucent,
+                  onTap: widget.onDelete,
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.red,
+                    ),
+                    padding: const EdgeInsets.all(3),
+                    child: const Icon(
+                      Icons.close,
+                      color: Colors.white,
+                      size: 14,
+                    ),
                   ),
-          ),
-          if (widget.isSelected)
+                ),
+              ),
+
+            // ---------------- RESIZE HANDLE ----------------
             Positioned(
-              right: -10,
-              top: -10,
+              right: 0,
+              bottom: 0,
               child: GestureDetector(
-                onTap: widget.onDelete,
-                child: Container(
-                  decoration: const BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Colors.red,
-                  ),
-                  padding: const EdgeInsets.all(3),
-                  child: const Icon(Icons.close, color: Colors.white, size: 14),
+                onPanStart: _startResize,
+                onPanUpdate: _updateResize,
+                onPanEnd: _endResize,
+                child: const Icon(
+                  Icons.open_in_full,
+                  size: 16,
+                  color: Colors.grey,
                 ),
               ),
             ),
-
-          // ---------------- RESIZE HANDLE ----------------
-          Positioned(
-            right: 0,
-            bottom: 0,
-            child: GestureDetector(
-              onPanStart: _startResize,
-              onPanUpdate: _updateResize,
-              onPanEnd: _endResize,
-              child: const Icon(Icons.open_in_full, size: 16, color: Colors.grey),
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
-    ),
-  );
-}
+    );
+  }
 }
