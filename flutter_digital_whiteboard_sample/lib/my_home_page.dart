@@ -10,7 +10,7 @@ import 'package:flutter_drawing_board/paint_contents.dart';
 import 'package:flutter_drawing_board/paint_extension.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
-import 'package:pdf_render/pdf_render.dart';
+//import 'package:pdf_render/pdf_render.dart';
 
 import 'store.dart'; // Firestore backed WhiteboardStore file
 import 'triangle.dart'; // Custom triangle draw class
