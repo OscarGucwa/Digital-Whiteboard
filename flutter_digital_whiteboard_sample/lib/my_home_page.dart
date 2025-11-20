@@ -5,11 +5,13 @@ import 'dart:ui' as ui; // low-level drawing types
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart'; // System UI overlays
+import 'package:flutter_digital_whiteboard/board_id_resolver.dart';
 import 'package:flutter_drawing_board/flutter_drawing_board.dart';
 import 'package:flutter_drawing_board/paint_contents.dart';
 import 'package:flutter_drawing_board/paint_extension.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 import 'store.dart'; // Firestore backed WhiteboardStore file
 import 'triangle.dart'; // Custom triangle draw class
@@ -21,7 +23,7 @@ import 'utils/image_utils.dart'; // getImage url + ui.Image loader
 import 'sticky_note.dart'; // Sticky notes widget + model
 import 'login_screen.dart'; // for initial login screen
 import 'movable_textbox.dart';
-
+import 'firestore_connection_status.dart';
 
 import 'test_data.dart'; //required to put predefined "test lines" on the white board
 
@@ -66,9 +68,16 @@ class MyHomePage extends StatefulWidget {
 /// including drawing operations, sticky notes, persistence, and viewport transforms.
 class _MyHomePageState extends State<MyHomePage> {
   // persistance backend for storing strokes
-  late final WhiteboardStore _store;
+  late final FirestoreStore _store;
 
-  final String _boardId = 'default';
+  final BoardIdResolver _boardIdResolver = BoardIdResolver();
+
+  late final FirestoreConnectionStatus connectionStatus;
+
+  StreamSubscription<Map<String, dynamic>?>? _streamSub;
+  Map<String, dynamic>? _boardJson;
+
+  late final String _boardId;
 
   // Debounce timer for save bursts
   Timer? _saveDebounce;
@@ -90,30 +99,6 @@ class _MyHomePageState extends State<MyHomePage> {
 
   // generate SharedPreference key for stickynotes
   static String _notesKey(String boardId) => 'wb.$boardId.notes.v1';
-
-  // ---------- Sticky Notes: persist & restore (SharedPreferences) ----------
-
-  /// Saves the current list of sticky notes to local persistent storage
-  /// using SharedPreferences.
-  ///
-  /// Each note is converted to a Map via `toMap()`, encoded as JSON,
-  /// and written under a board-specific key. This allows notes to
-  /// persist between sessions.
-  ///
-  /// Logs a debug message if persistence fails
-  Future<void> _persistNotes() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final notes = _notes.map((n) => n.toMap()).toList();
-
-      // Always store as a List in JSON
-      await prefs.setString(_notesKey(_boardId), jsonEncode(notes));
-
-      print("Persist notes success");
-    } catch (e) {
-      debugPrint('Persist notes failed: $e');
-    }
-  }
 
   /// Restores sticky notes from local persistent storage (SharedPreferences).
   ///
@@ -184,7 +169,7 @@ class _MyHomePageState extends State<MyHomePage> {
       final transform = {'zoom': zoom, 'panX': pan.dx, 'panY': pan.dy};
 
       // Save the list to the backend
-      await (_store as FirestoreStore).saveBoard(
+      await _store.saveBoard(
         _boardId,
         list,
         notes: notes,
@@ -208,10 +193,14 @@ class _MyHomePageState extends State<MyHomePage> {
 
   Future<void> _restoreBoard() async {
     try {
-      final data = await (_store as FirestoreStore).loadBoard(_boardId);
-      if (data == null) return;
+      _streamSub = _store.boardStream(_boardId).listen((json) {
+        setState(() {
+          _boardJson = json;
+        });
+      });
+      if (_boardJson == null) return;
 
-      final items = (data['shapes'] as List?)?.cast<Map<String, dynamic>>();
+      final items = (_boardJson!['shapes'] as List?)?.cast<Map<String, dynamic>>();
       if (items != null && items.isNotEmpty) {
         final contents = <PaintContent>[];
         for (final m in items) {
@@ -222,7 +211,7 @@ class _MyHomePageState extends State<MyHomePage> {
           ..clear()
           ..addContents(contents);
       }
-      final notesData = (data['notes'] as List?)?.cast<Map<String, dynamic>>();
+      final notesData = (_boardJson!['notes'] as List?)?.cast<Map<String, dynamic>>();
       if (notesData != null && notesData.isNotEmpty) {
         setState(() {
           _notes
@@ -234,7 +223,7 @@ class _MyHomePageState extends State<MyHomePage> {
         });
       }
 
-      final transformData = data['transform'];
+      final transformData = _boardJson!['transform'];
       if (transformData is Map) {
         final zoom = (transformData['zoom'] ?? 1.0).toDouble();
         final panX = (transformData['panX'] ?? 0.0).toDouble();
@@ -344,10 +333,21 @@ class _MyHomePageState extends State<MyHomePage> {
     // Attach a listener so that any stroke changes trigger a debounced save
     _drawingController.addListener(_scheduleSave);
 
+    // resolve the board id
+    _boardId = _boardIdResolver.resolveBoardId();
+    
+    // get status of firestore connection
+    connectionStatus = FirestoreConnectionStatus(
+      () => _store.boardDoc(_boardId).snapshots(),
+    );
+    connectionStatus.start();
+
+    _startBoardStream();
+
     // Restore previously saved state: board contents, notes, and viewport
-    _restoreBoard();
-    _restoreNotes();
-    _restoreTransform();
+    //_restoreBoard();
+    //_restoreNotes();
+    //_restoreTransform();
   }
 
   /// Cleans up resources when the widget is removed from the tree.
@@ -379,9 +379,76 @@ class _MyHomePageState extends State<MyHomePage> {
     // Dispose of the drawing controller to free resources
     _drawingController.dispose();
 
+    connectionStatus.dispose();
+
+    // Unsubscribe from board updates
+    _streamSub?.cancel();
+
     // Teardown
     super.dispose();
   }
+
+  _startBoardStream() {
+    _streamSub = _store.boardStream(_boardId).listen((json) async {
+      if (!mounted) return;
+
+      if (json == null) {
+        debugPrint('boardStream: no content for board $_boardId yet');
+        return;
+      }
+
+      try {
+        await _restoreBoardFromJson(json);
+      } catch (e, st) {
+        debugPrint('Restore failed: $e\n$st');
+      }
+
+    });
+  }
+
+  Future<void> _restoreBoardFromJson(Map<String, dynamic> json) async {
+    _boardJson = json;
+
+    // ----- shapes -----
+    final items = (json['shapes'] as List?)?.cast<Map<String, dynamic>>() ?? [];
+    if (items.isNotEmpty) {
+      final contents = <PaintContent>[];
+      for (final m in items) {
+        final c = await _contentFromJson(m);
+        if (c != null) contents.add(c);
+      }
+      _drawingController
+        ..clear()
+        ..addContents(contents);
+    } else {
+      _drawingController.clear();
+    }
+
+    // ----- notes -----
+    final notesData = (json['notes'] as List?)?.cast<Map<String, dynamic>>() ?? [];
+    setState(() {
+      _notes
+        ..clear()
+        ..addAll(notesData.map(StickyNoteJson.fromMap));
+      _nextNoteId = _notes.isEmpty
+          ? 0
+          : _notes.map((n) => n.id).reduce((a, b) => a > b ? a : b) + 1;
+    });
+
+    // ----- transform -----
+    final transformData = json['transform'];
+    if (transformData is Map) {
+      final zoom = (transformData['zoom'] ?? 1.0).toDouble();
+      final panX = (transformData['panX'] ?? 0.0).toDouble();
+      final panY = (transformData['panY'] ?? 0.0).toDouble();
+      final mat = Matrix4.identity()
+        ..translate(panX, panY)
+        ..scale(zoom);
+      setState(() => _transformationController.value = mat);
+    } else {
+      await _restoreTransform();
+    }
+}
 
   // ----- Utilities: export image, view JSON, reset transform -----
 
@@ -861,6 +928,27 @@ class _MyHomePageState extends State<MyHomePage> {
                           );
                         }),
 
+                        StreamBuilder<RealTimeConnectionStatus>(
+                          stream: connectionStatus.statusStream,
+                          builder: (context, snapshot) {
+                            final status = snapshot.data ?? RealTimeConnectionStatus.connecting;
+
+                            return Text(
+                              {
+                                RealTimeConnectionStatus.connecting: 'Connecting...',
+                                RealTimeConnectionStatus.connected: 'Connected',
+                                RealTimeConnectionStatus.disconnected: 'Disconnected',
+                                RealTimeConnectionStatus.reconnecting: 'Reconnecting...',
+                              }[status]!,
+                              style: TextStyle(
+                                color: status == RealTimeConnectionStatus.connected
+                                  ? Colors.green
+                                  : Colors.red,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            );
+                          },
+                        ),
                       ],
                     );
                   },
