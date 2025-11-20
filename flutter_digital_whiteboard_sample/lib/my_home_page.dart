@@ -11,6 +11,7 @@ import 'package:flutter_drawing_board/paint_contents.dart';
 import 'package:flutter_drawing_board/paint_extension.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 import 'store.dart'; // Firestore backed WhiteboardStore file
 import 'triangle.dart'; // Custom triangle draw class
@@ -22,7 +23,7 @@ import 'utils/image_utils.dart'; // getImage url + ui.Image loader
 import 'sticky_note.dart'; // Sticky notes widget + model
 import 'login_screen.dart'; // for initial login screen
 import 'movable_textbox.dart';
-
+import 'firestore_connection_status.dart';
 
 import 'test_data.dart'; //required to put predefined "test lines" on the white board
 
@@ -70,6 +71,8 @@ class _MyHomePageState extends State<MyHomePage> {
   late final FirestoreStore _store;
 
   final BoardIdResolver _boardIdResolver = BoardIdResolver();
+
+  late final FirestoreConnectionStatus connectionStatus;
 
   StreamSubscription<Map<String, dynamic>?>? _streamSub;
   Map<String, dynamic>? _boardJson;
@@ -332,6 +335,12 @@ class _MyHomePageState extends State<MyHomePage> {
 
     // resolve the board id
     _boardId = _boardIdResolver.resolveBoardId();
+    
+    // get status of firestore connection
+    connectionStatus = FirestoreConnectionStatus(
+      () => _store.boardDoc(_boardId).snapshots(),
+    );
+    connectionStatus.start();
 
     _startBoardStream();
 
@@ -369,6 +378,8 @@ class _MyHomePageState extends State<MyHomePage> {
 
     // Dispose of the drawing controller to free resources
     _drawingController.dispose();
+
+    connectionStatus.dispose();
 
     // Unsubscribe from board updates
     _streamSub?.cancel();
@@ -917,6 +928,27 @@ class _MyHomePageState extends State<MyHomePage> {
                           );
                         }),
 
+                        StreamBuilder<RealTimeConnectionStatus>(
+                          stream: connectionStatus.statusStream,
+                          builder: (context, snapshot) {
+                            final status = snapshot.data ?? RealTimeConnectionStatus.connecting;
+
+                            return Text(
+                              {
+                                RealTimeConnectionStatus.connecting: 'Connecting...',
+                                RealTimeConnectionStatus.connected: 'Connected',
+                                RealTimeConnectionStatus.disconnected: 'Disconnected',
+                                RealTimeConnectionStatus.reconnecting: 'Reconnecting...',
+                              }[status]!,
+                              style: TextStyle(
+                                color: status == RealTimeConnectionStatus.connected
+                                  ? Colors.green
+                                  : Colors.red,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            );
+                          },
+                        ),
                       ],
                     );
                   },

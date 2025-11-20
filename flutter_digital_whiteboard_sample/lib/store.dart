@@ -3,17 +3,17 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 //saving whiteboards and sticky notes to firebase
 class FirestoreStore{
-  final FirebaseFirestore _db;
+  final FirebaseFirestore db;
 
   FirestoreStore({FirebaseFirestore? firestoreInstance})
-      : _db = firestoreInstance ?? FirebaseFirestore.instance;
+      : db = firestoreInstance ?? FirebaseFirestore.instance;
   
-  DocumentReference<Map<String, dynamic>> _boardDoc(String boardId) {
-    return _db.collection('boards').doc(boardId);
+  DocumentReference<Map<String, dynamic>> boardDoc(String boardId) {
+    return db.collection('boards').doc(boardId);
   }
   
   Stream<Map<String, dynamic>?> boardStream(String boardId) {
-    return _boardDoc(boardId).snapshots().map((snap) {
+    return boardDoc(boardId).snapshots().map((snap) {
       if (!snap.exists) {return null;}
 
       final data = snap.data();
@@ -44,7 +44,7 @@ class FirestoreStore{
       'updatedAt': FieldValue.serverTimestamp(),
     };
 
-    await _db
+    await db
         .collection('boards')
         .doc(boardId)
         .set(boardData, SetOptions(merge: true));
@@ -52,7 +52,7 @@ class FirestoreStore{
 
   //loading boards (includes sticky notes)
   Future<Map<String, dynamic>?> loadBoard(String boardId) async {
-    final doc = await _boardDoc(boardId).get();
+    final doc = await boardDoc(boardId).get();
 
     if (!doc.exists) return null;
     final data = doc.data();
