@@ -336,12 +336,12 @@ class _LoginForm extends StatelessWidget {
         // --- DIVIDER AND SOCIAL BUTTONS ---
         Row(
           children: [
-            Expanded(child: Divider(color: Colors.white.withOpacity(0.6))),
+            Expanded(child: Divider(color: Colors.blueAccent.withOpacity(0.6))),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Text("OR", style: TextStyle(color: Colors.white.withOpacity(0.8))),
+              child: Text("OR", style: TextStyle(color: Colors.blueAccent.withOpacity(0.8))),
             ),
-            Expanded(child: Divider(color: Colors.white.withOpacity(0.6))),
+            Expanded(child: Divider(color: Colors.blueAccent.withOpacity(0.6))),
           ],
         ),
         const SizedBox(height: 20),
