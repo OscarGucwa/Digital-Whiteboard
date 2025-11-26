@@ -7,7 +7,7 @@ import 'widgets/login_button.dart';
 import 'widgets/sign_up_button.dart';
 
 import 'auth_service.dart'; 
-
+import 'widgets/microsoft_sign_in_button.dart';
 import 'forgot_reset.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -347,24 +347,25 @@ class _LoginForm extends StatelessWidget {
         const SizedBox(height: 20),
 
         Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            // Google Button
-            _SocialButton(
-              label: "Google",
-              // You can replace this Icon with an Image.asset('assets/google_logo.png')
-              icon: Icons.g_mobiledata, 
-              color: Colors.redAccent, 
-              onPressed: isLoading ? null : onGoogleLogin,
+  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+  children: [
+    // Google Button
+    _SocialButton(
+      label: "Google",
+      icon: Image.asset('assets/google_logo.png', height: 24), 
+      // Google buttons
+      color: Colors.white, 
+      // Text needs to be black to be visible on white
+      textColor: Colors.black87, 
+      onPressed: isLoading ? null : onGoogleLogin,
+    ),
+
+    // Microsoft Button
+    MicrosoftSignInButton(
+              onPressed: onMicrosoftLogin,
+              isLoading: isLoading,
             ),
-            // Microsoft Button
-            _SocialButton(
-              label: "Microsoft",
-              // You can replace this Icon with an Image.asset('assets/microsoft_logo.png')
-              icon: Icons.window, 
-              color: Colors.blue.shade800,
-              onPressed: isLoading ? null : onMicrosoftLogin,
-            ),
+            // ----------------------------
           ],
         ),
 
@@ -381,23 +382,29 @@ class _LoginForm extends StatelessWidget {
 // Simple Helper Widget for Social Buttons
 class _SocialButton extends StatelessWidget {
   final String label;
-  final IconData icon;
+  final Widget icon;
   final Color color;
+  final Color textColor;
   final VoidCallback? onPressed;
 
   const _SocialButton({
     required this.label,
     required this.icon,
     required this.color,
+    this.textColor = Colors.white,
     required this.onPressed,
   });
 
   @override
-  Widget build(BuildContext context) {
+Widget build(BuildContext context) {
     return ElevatedButton.icon(
       onPressed: onPressed,
-      icon: Icon(icon, color: Colors.white),
-      label: Text(label, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+      // Pass the widget directly (allows Image.asset or Icon)
+      icon: icon, 
+      label: Text(
+        label, 
+        style: TextStyle(color: textColor, fontWeight: FontWeight.bold),
+      ),
       style: ElevatedButton.styleFrom(
         backgroundColor: color,
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
