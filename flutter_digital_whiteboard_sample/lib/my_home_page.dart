@@ -306,6 +306,12 @@ class _MyHomePageState extends State<MyHomePage> {
       // Custom shape
       case 'Triangle':
         return Triangle.fromJson(data);
+      case 'BoxNode':
+        return BoxNode.fromJson(data);
+      case 'EllipseNode':
+        return EllipseNode.fromJson(data);
+      case 'ArrowLine':
+        return ArrowLine.fromJson(data);
 
       // Custom image content
       case 'ImageContent':
