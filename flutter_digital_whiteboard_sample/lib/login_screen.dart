@@ -6,7 +6,8 @@ import 'package:flutter_digital_whiteboard/widgets/resend_email_button.dart';
 import 'widgets/login_button.dart';
 import 'widgets/sign_up_button.dart';
 
-// NEW: password-only reset card
+import 'auth_service.dart'; 
+import 'widgets/microsoft_sign_in_button.dart';
 import 'forgot_reset.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -21,6 +22,9 @@ class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
+  // Services
+  final OAuthService _oauthService = OAuthService();
+
   // Firebase
   final user = FirebaseAuth.instance.currentUser;
   final actionCodeSettings = ActionCodeSettings(
@@ -33,8 +37,6 @@ class _LoginScreenState extends State<LoginScreen> {
   bool isLoggedIn = false;
   bool _obscure = true;
   bool _isLoading = false;
-
-  // Toggle between Login form and ResetPasswordCard
   bool _showForgot = false;
 
   Future<void> _handleLogin() async {
@@ -76,6 +78,36 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
+  Future<void> _handleGoogleLogin() async {
+    setState(() => _isLoading = true);
+    final userCred = await _oauthService.signInWithGoogle();
+    _handleOAuthResult(userCred);
+  }
+
+  Future<void> _handleMicrosoftLogin() async {
+    setState(() => _isLoading = true);
+    final userCred = await _oauthService.signInWithMicrosoft();
+    _handleOAuthResult(userCred);
+  }
+
+  void _handleOAuthResult(UserCredential? cred) {
+    if (cred != null && cred.user != null) {
+      // Successful login
+      setState(() {
+        isLoggedIn = true;
+        _isLoading = false;
+        error = null;
+      });
+      debugPrint("OAuth Sign in successful: ${cred.user?.email}");
+    } else {
+      // User likely cancelled the popup or an error occurred
+      setState(() {
+        _isLoading = false;
+        // We don't necessarily show an error text if they just closed the popup
+      });
+    }
+  }
+
   @override
   void dispose() {
     _emailController.dispose();
@@ -104,10 +136,7 @@ class _LoginScreenState extends State<LoginScreen> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Background image (same as landing page)
           Image.asset('assets/temppic.png', fit: BoxFit.cover),
-
-          // Gradient overlay for contrast
           Container(
             decoration: const BoxDecoration(
               gradient: LinearGradient(
@@ -117,8 +146,6 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ),
           ),
-
-          // Frosted card (we swap inner content only)
           Center(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
@@ -159,6 +186,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               onToggleObscure: () =>
                                   setState(() => _obscure = !_obscure),
                               onLogin: _handleLogin,
+                              onGoogleLogin: _handleGoogleLogin,
+                              onMicrosoftLogin: _handleMicrosoftLogin,
                               onForgot: () => setState(() => _showForgot = true),
                             ),
                     ),
@@ -173,7 +202,6 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 }
 
-/// Login form (SRP: stateless; parent owns state/mutations).
 class _LoginForm extends StatelessWidget {
   const _LoginForm({
     super.key,
@@ -185,6 +213,8 @@ class _LoginForm extends StatelessWidget {
     required this.obscure,
     required this.onToggleObscure,
     required this.onLogin,
+    required this.onGoogleLogin,
+    required this.onMicrosoftLogin,
     required this.onForgot,
   });
 
@@ -197,6 +227,8 @@ class _LoginForm extends StatelessWidget {
 
   final VoidCallback onToggleObscure;
   final VoidCallback onLogin;
+  final VoidCallback onGoogleLogin;
+  final VoidCallback onMicrosoftLogin;
   final VoidCallback onForgot;
 
   @override
@@ -205,7 +237,6 @@ class _LoginForm extends StatelessWidget {
       key: key,
       mainAxisSize: MainAxisSize.min,
       children: [
-        // Title
         const Text(
           'Welcome to the Digital Whiteboard',
           textAlign: TextAlign.center,
@@ -223,8 +254,6 @@ class _LoginForm extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 24),
-
-        // Error banner
         if (error != null) ...[
           Container(
             width: double.infinity,
@@ -237,8 +266,6 @@ class _LoginForm extends StatelessWidget {
           ),
           const SizedBox(height: 16),
         ],
-
-        // Email
         TextField(
           controller: emailController,
           keyboardType: TextInputType.emailAddress,
@@ -254,8 +281,6 @@ class _LoginForm extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
-
-        // Password
         TextField(
           controller: passwordController,
           obscureText: obscure,
@@ -275,14 +300,11 @@ class _LoginForm extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 22),
-
-        // Action buttons (Login / Sign Up / Forgot Password)
         Wrap(
           alignment: WrapAlignment.center,
           spacing: 10,
           runSpacing: 10,
           children: [
-            // Login button (disabled while loading)
             Opacity(
               opacity: isLoading ? 0.6 : 1.0,
               child: AbsorbPointer(
@@ -290,39 +312,104 @@ class _LoginForm extends StatelessWidget {
                 child: LoginButton(onPressed: onLogin),
               ),
             ),
-
-            // Sign up button (existing)
             if (!isLoggedIn) const SignUpButton(),
-
-            // NEW: Forgot password button styled like action buttons
             ElevatedButton(
               onPressed: onForgot,
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white,
                 foregroundColor: Colors.blueAccent,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 48, vertical: 16),
+                padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 16),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
               child: const Text(
                 'Forgot my password',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
             ),
           ],
         ),
+        
+        const SizedBox(height: 20),
+        
+        // --- DIVIDER AND SOCIAL BUTTONS ---
+        Row(
+          children: [
+            Expanded(child: Divider(color: Colors.blueAccent.withOpacity(0.6))),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Text("OR", style: TextStyle(color: Colors.blueAccent.withOpacity(0.8))),
+            ),
+            Expanded(child: Divider(color: Colors.blueAccent.withOpacity(0.6))),
+          ],
+        ),
+        const SizedBox(height: 20),
 
-        const SizedBox(height: 12),
+        Row(
+  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+  children: [
+    // Google Button
+    _SocialButton(
+      label: "Google",
+      icon: Image.asset('assets/google_logo.png', height: 24), 
+      // Google buttons
+      color: Colors.white, 
+      // Text needs to be black to be visible on white
+      textColor: Colors.black87, 
+      onPressed: isLoading ? null : onGoogleLogin,
+    ),
 
-        // Loading spinner
+    // Microsoft Button
+    MicrosoftSignInButton(
+              onPressed: onMicrosoftLogin,
+              isLoading: isLoading,
+            ),
+            // ----------------------------
+          ],
+        ),
+
         if (isLoading)
           const Padding(
-            padding: EdgeInsets.only(top: 8.0),
-            child: CircularProgressIndicator(),
+            padding: EdgeInsets.only(top: 16.0),
+            child: CircularProgressIndicator(color: Colors.white),
           ),
       ],
+    );
+  }
+}
+
+// Simple Helper Widget for Social Buttons
+class _SocialButton extends StatelessWidget {
+  final String label;
+  final Widget icon;
+  final Color color;
+  final Color textColor;
+  final VoidCallback? onPressed;
+
+  const _SocialButton({
+    required this.label,
+    required this.icon,
+    required this.color,
+    this.textColor = Colors.white,
+    required this.onPressed,
+  });
+
+  @override
+Widget build(BuildContext context) {
+    return ElevatedButton.icon(
+      onPressed: onPressed,
+      // Pass the widget directly (allows Image.asset or Icon)
+      icon: icon, 
+      label: Text(
+        label, 
+        style: TextStyle(color: textColor, fontWeight: FontWeight.bold),
+      ),
+      style: ElevatedButton.styleFrom(
+        backgroundColor: color,
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      ),
     );
   }
 }
