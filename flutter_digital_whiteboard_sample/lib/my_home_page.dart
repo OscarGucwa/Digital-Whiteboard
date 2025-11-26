@@ -1,6 +1,10 @@
 import 'dart:async'; // Timer
 import 'dart:convert'; // JsonEncode/Decode
 import 'dart:ui' as ui; // low-level drawing types
+import 'package:pdf/widgets.dart' as pw;
+import 'package:pdf/pdf.dart';
+import 'dart:html' as html; // used to trigger browser download
+
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
