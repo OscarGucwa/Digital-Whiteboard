@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flutter Test Report</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; background: #f7f7f7; }
+  h1 { color: #333; }
+  table { border-collapse: collapse; width: 100%; margin-top: 20px; background: #fff; }
+  th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+  th { background-color: #eee; }
+  .success { color: green; font-weight: bold; }
+  .failure { color: red; font-weight: bold; }
+  .hidden { color: gray; font-style: italic; }
+</style>
+</head>
+<body>
+<h1>Flutter Test Report</h1>
+
+<table id="test-table">
+  <thead>
+    <tr>
+      <th>Test Name</th>
+      <th>Line</th>
+      <th>Result</th>
+      <th>Hidden</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+// Paste your raw Flutter machine JSON here as a string
+const rawJson = `
+    {"protocolVersion":"0.1.1","runnerVersion":"1.26.2","pid":1028,"type":"start","time":0}
+    {"suite":{"id":0,"platform":"vm","path":"C:/Users/mason/Desktop/School/Software Engineering/digitalwhiteboard/flutter_digital_whiteboard_sample/test/login_test.dart"},"type":"suite","time":0}
+    {"test":{"id":1,"name":"loading C:/Users/mason/Desktop/School/Software Engineering/digitalwhiteboard/flutter_digital_whiteboard_sample/test/login_test.dart","suiteID":0,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":1}
+    {"count":1,"time":5,"type":"allSuites"}
+
+    [{"event":"test.startedProcess","params":{"vmServiceUri":null}}]
+    {"testID":1,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":2272}
+    {"group":{"id":2,"suiteID":0,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":3,"line":null,"column":null,"url":null},"type":"group","time":2275}
+    {"test":{"id":3,"name":"(setUpAll)","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":80,"column":3,"url":"file:///C:/Users/mason/Desktop/School/Software%20Engineering/digitalwhiteboard/flutter_digital_whiteboard_sample/test/login_test.dart"},"type":"testStart","time":2277}
+    {"testID":3,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":2307}
+    {"test":{"id":4,"name":"successful sign-in sets isLoggedIn true and clears loading","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":92,"column":3,"url":"file:///C:/Users/mason/Desktop/School/Software%20Engineering/digitalwhiteboard/flutter_digital_whiteboard_sample/test/login_test.dart"},"type":"testStart","time":2308}
+    {"testID":4,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2341}
+    {"test":{"id":5,"name":"FirebaseAuthException sets error message and clears loading","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":130,"column":3,"url":"file:///C:/Users/mason/Desktop/School/Software%20Engineering/digitalwhiteboard/flutter_digital_whiteboard_sample/test/login_test.dart"},"type":"testStart","time":2341}
+    {"testID":5,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2346}
+    {"test":{"id":6,"name":"unverified existing user -> sendEmailVerification and signOut called, loading cleared","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":158,"column":3,"url":"file:///C:/Users/mason/Desktop/School/Software%20Engineering/digitalwhiteboard/flutter_digital_whiteboard_sample/test/login_test.dart"},"type":"testStart","time":2346}
+    {"testID":6,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2354}
+    {"test":{"id":7,"name":"(tearDownAll)","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":2354}
+    {"testID":7,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":2358}
+    {"success":true,"type":"done","time":2390}
+`;
+
+function generateReport() {
+  const lines = rawJson.trim().split('\n');
+
+  const testStartEvents = {};
+  const testDoneEvents = [];
+
+  lines.forEach(line => {
+    line = line.trim();
+    if (!line) return;
+
+    try {
+      if (line.startsWith('[')) return; // ignore array lines
+      const obj = JSON.parse(line);
+
+      if (obj.type === 'testStart') {
+        testStartEvents[obj.test.id] = obj;
+      } else if (obj.type === 'testDone' && obj.hidden == false) {
+        testDoneEvents.push(obj);
+      }
+    } catch (e) {
+      console.warn('Skipping line:', line);
+    }
+  });
+
+  const tbody = document.querySelector('#test-table tbody');
+  tbody.innerHTML = '';
+
+  testDoneEvents.forEach(test => {
+    const startEvent = testStartEvents[test.testID];
+    const testName = startEvent?.test.name || 'Unknown';
+    const lineNum = startEvent?.test.line || '';
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${testName}</td>
+      <td>${lineNum}</td>
+      <td class="${test.result}">${test.result}</td>
+      <td class="${test.hidden ? 'hidden' : ''}">${test.hidden}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// Generate report immediately on page load
+generateReport();
+</script>
+</body>
+</html>
