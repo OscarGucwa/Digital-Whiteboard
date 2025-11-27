@@ -1,6 +1,6 @@
 // This is a generated file; do not edit or check into version control.
-FLUTTER_ROOT=C:\Users\Oscar\Documents\FlutterSDK\flutter
-FLUTTER_APPLICATION_PATH=C:\Users\Oscar\Documents\WhiteboardProject\digitalwhiteboard\flutter_digital_whiteboard_sample
+FLUTTER_ROOT=/Users/meganbotha/Development/flutter
+FLUTTER_APPLICATION_PATH=/Users/meganbotha/Desktop/CS 3398/Sprint 1/10:2/digitalwhiteboard/flutter_digital_whiteboard_sample
 COCOAPODS_PARALLEL_CODE_SIGN=true
 FLUTTER_BUILD_DIR=build
 FLUTTER_BUILD_NAME=1.0.0

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Flutter Test Report</title>
+<style>
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 40px;
+        background: #f7f7f7;
+        color: #333;
+    }
+    h1, h2 {
+        color: #2b4f81;
+    }
+    .summary {
+        background: #e8f0fe;
+        padding: 20px;
+        border-left: 6px solid #2b4f81;
+        margin-bottom: 30px;
+    }
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 10px;
+        background: white;
+    }
+    th {
+        background: #2b4f81;
+        color: white;
+        padding: 10px;
+        text-align: left;
+    }
+    td {
+        padding: 10px;
+        border-bottom: 1px solid #ccc;
+    }
+    .pass {
+        color: #0a7d18;
+        font-weight: bold;
+    }
+    .footer {
+        margin-top: 40px;
+        font-size: 0.9em;
+        color: #666;
+    }
+</style>
+</head>
+<body>
+
+<h1>Flutter Automated Test Report</h1>
+
+<div class="summary">
+    <h2>✔ Summary</h2>
+    <p><strong>All tests passed successfully.</strong></p>
+</div>
+
+<h2>Test Results</h2>
+
+<table>
+    <tr>
+        <th>Test Suite</th>
+        <th>Test Name</th>
+        <th>Status</th>
+        <th>Approx. Duration</th>
+    </tr>
+
+    <tr>
+        <td>textbox_test.dart</td>
+        <td>MovableTextBox updates displayed text when rebuilt</td>
+        <td class="pass">PASS ✔</td>
+        <td>~459 ms</td>
+    </tr>
+
+    <tr>
+        <td>sticky_note_restore_test.dart</td>
+        <td>StickyNote toMap / fromMap round trip works</td>
+        <td class="pass">PASS ✔</td>
+        <td>~20 ms</td>
+    </tr>
+
+    <tr>
+        <td>firestore_persistence_test.dart</td>
+        <td>FirestoreStore saves and loads board data correctly</td>
+        <td class="pass">PASS ✔</td>
+        <td>~106 ms</td>
+    </tr>
+</table>
+
+<h2>Included Test Files</h2>
+<ul>
+    <li>test/textbox_test.dart</li>
+    <li>test/sticky_note_restore_test.dart</li>
+    <li>test/firestore_persistence_test.dart</li>
+</ul>
+
+<h2>Final Result</h2>
+<p class="pass">✔ All 3 tests completed successfully with no failures.</p>
+
+<div class="footer">
+    <p>Generated from Flutter JSON output using:</p>
+    <code>flutter test --reporter json > test_results.json</code>
+</div>
+
+</body>
+</html>
