@@ -785,7 +785,17 @@ class _MyHomePageState extends State<MyHomePage> {
                                     isActive: false,
                                     onTap: _addTextBox,
                                   ),
+                                )..insert(
+                                  8,
+                                  DefToolItem(
+                                    icon: Icons.picture_as_pdf,
+                                    isActive:false,
+                                    onTap:_exportToPdf,
+
+                                    
+                                    )
                                 );
+                      
 
                           },
                         ),

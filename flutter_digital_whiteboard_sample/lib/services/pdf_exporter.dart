@@ -2,14 +2,17 @@
 
 import 'package:pdf/widgets.dart' as pw;
 import 'package:pdf/pdf.dart';
+import 'dart:typed_data';
+
 
 // CONDITIONAL IMPORT HERE (Step 3)
 import 'web_download.dart'
+
     if (dart.library.io) 'web_download_stub.dart';
 
 class PdfExporter {
   static Future<void> exportWhiteboardPdf({
-    required List<int> pngBytes,
+    required Uint8List pngBytes,
     String filename = 'whiteboard.pdf',
   }) async {
     final doc = pw.Document();
