@@ -1,0 +1,24 @@
+Code Structure to be Tested
+Class: Connectables (Singleton Registry)
+
+Method: nearestAnchor(Offset probe, {String? excludeId})
+
+File: connectable.dart
+
+Fields & Return Objects
+Fields Used:
+
+probe (The current cursor position as an Offset).
+
+excludeId (Optional field to prevent an arrow from snapping to its own start point).
+
+Return Object (Output):
+
+Returns: AnchorHit? object.
+
+Validation: We will verify the id field of the returned object matches the closest shape, and the distance field matches the exact Euclidean distance between the probe and the anchor.
+
+Test Scenarios
+Proximity Snap: Register a shape at (0,0). Probe a point 10 pixels away. Expect an AnchorHit object returning that shape's ID with a distance of 10.0.
+
+Exclusion Logic: Probe a point directly on top of a shape but pass that shape's ID to excludeId. Expect the return object to be null (simulating preventing a self-loop).
