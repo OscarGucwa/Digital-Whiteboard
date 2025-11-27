@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart'; // System UI overlays
 import 'package:flutter_digital_whiteboard/board_id_resolver.dart';
+import 'package:flutter_digital_whiteboard/highlight.dart';
 import 'package:flutter_drawing_board/flutter_drawing_board.dart';
 import 'package:flutter_drawing_board/paint_contents.dart';
 import 'package:flutter_drawing_board/paint_extension.dart';
@@ -92,6 +93,8 @@ class _MyHomePageState extends State<MyHomePage> {
   final DrawingController _drawingController = DrawingController();
 
   int? _selectedTextBoxId;
+
+  static const IconData highlighterIcon = IconData(0xf364, fontFamily: 'MaterialSymbolsOutlined');
 
   // Handels 4x4 pan/zoom
   final TransformationController _transformationController =
@@ -820,9 +823,18 @@ class _MyHomePageState extends State<MyHomePage> {
 
                                     
                                     )
-                                );
-                      
-
+                                )
+                              ..insert(
+                                9,
+                                DefToolItem(
+                                  icon: highlighterIcon,
+                                  isActive: t == Highlight,
+                                  onTap: () {
+                                    _drawingController.setPaintContent(Highlight());
+                                  }
+                                ),
+                              );
+                            
                           },
                         ),
 
