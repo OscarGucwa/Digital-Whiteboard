@@ -1,0 +1,18 @@
+Code Structure to be Tested
+•	Class: BoxNode
+•	Method: getAnchorPoints()
+•	File: box_node.dart
+Fields & Return Objects
+•	Fields Used:
+	startPoint (Top-left corner of the box).
+	endPoint (Bottom-right corner of the box).
+	Return Object (Output):
+	Returns: List<Offset>.
+	Validation: We will verify that the returned list contains exactly 4 Offset objects. We will assert that the coordinates of these offsets correspond exactly to the calculated midpoints of the box's four sides.
+Test Scenarios
+1.	Anchor Calculation: Initialize a BoxNode from (0,0) to (100,100).
+	Expect List to contain (50, 0) [Top].
+	Expect List to contain (50, 100) [Bottom].
+	Expect List to contain (0, 50) [Left].
+	Expect List to contain (100, 50) [Right].
+
