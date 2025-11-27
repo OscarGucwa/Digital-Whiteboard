@@ -38,6 +38,9 @@ migrate_working_dir/
 /coverage/
 /android/
 /ios/
+/linux/
+/macos/
+/windows/
 flutter_export_environment.sh
 # Symbolication related
 app.*.symbols

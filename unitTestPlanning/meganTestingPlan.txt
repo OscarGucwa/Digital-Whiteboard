@@ -1,0 +1,55 @@
+Testing Plan for Sticky Note and Text Box Features
+
+Test 1 - Sticky Note Serialization
+
+    Methods Tested:
+    StickyNoteJson.fromMap()
+    StickyNote.toMap()
+
+    Inputs:
+    id = 1
+    position = Offset(60, 120)
+    size = Size(220, 160)
+    color = amber
+    text = "Hello world"
+    selected = false
+
+    Expected:
+    same sticky note with correct fields toMap and fromMap
+
+
+Test 2 - FireStore Saves and Loads Board Data Correctly
+
+    Methods Tested:
+    FirestoreStore.saveBoard()
+    FirestoreStore.loadBoard()
+
+    Inputs:
+    boardId = "testing"
+    shapes = [{ 'type': 'SimpleLine', 'points': [...] }]
+    notes = [{ 'id': 1, 'text': 'Hi', 'position': {...}, 'size': {...}, 'color': ... }]
+    transform = { 'zoom': 1.25, 'panX': 100, 'panY': 50 }
+
+    Expected:
+    Firestore receives:
+        shapes array
+        notes array
+        transform map 
+        updatedAt timestamp
+    loadBoard returns the same
+    
+
+Test 3 - Text Editing Sync Test
+    Tests the text boxes when rebuilt
+
+    Methods Tested:
+    didUpdateWidget()
+    _controller.text
+
+    Inputs:
+    create text box with "Hello"
+    rebuild with "Updated"
+    _editing remains false
+
+    Expected:
+    _controller.text becomes "Updated"
