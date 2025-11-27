@@ -826,6 +826,17 @@ class _MyHomePageState extends State<MyHomePage> {
                                 );
                       
 
+                              ..insert(
+                                9,
+                                DefToolItem(
+                                  icon: highlighterIcon,
+                                  isActive: t == Highlight,
+                                  onTap: () {
+                                    _drawingController.setPaintContent(Highlight());
+                                  }
+                                ),
+                              );
+
                           },
                         ),
 
