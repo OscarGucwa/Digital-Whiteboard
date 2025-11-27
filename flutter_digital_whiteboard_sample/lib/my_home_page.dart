@@ -1,6 +1,8 @@
 import 'dart:async'; // Timer
 import 'dart:convert'; // JsonEncode/Decode
 import 'dart:ui' as ui; // low-level drawing types
+import 'package:pdf/widgets.dart' as pw;
+import 'package:pdf/pdf.dart';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -24,6 +26,10 @@ import 'sticky_note.dart'; // Sticky notes widget + model
 import 'login_screen.dart'; // for initial login screen
 import 'movable_textbox.dart';
 import 'firestore_connection_status.dart';
+
+import 'services/pdf_exporter.dart';
+import 'services/web_download.dart';
+import 'services/web_download_stub.dart';
 
 import 'test_data.dart'; //required to put predefined "test lines" on the white board
 
@@ -96,6 +102,30 @@ class _MyHomePageState extends State<MyHomePage> {
   double _colorRed = 1;
   double _colorGreen = 0.3215686;
   double _colorBlue = 0.3215686;
+
+  //for exporting to pdf
+  Future<void> _exportToPdf() async {
+  // Capture the whiteboard image
+  Uint8List? data =
+      (await _drawingController.getImageData())?.buffer.asUint8List();
+
+  if (data == null) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Failed to capture whiteboard.')),
+    );
+    return;
+  }
+
+  // Export using the service
+  await PdfExporter.exportWhiteboardPdf(pngBytes: data);
+
+  if (!mounted) return;
+  ScaffoldMessenger.of(context).showSnackBar(
+    const SnackBar(content: Text('PDF exported successfully!')),
+  );
+}
+
 
   // generate SharedPreference key for stickynotes
   static String _notesKey(String boardId) => 'wb.$boardId.notes.v1';
@@ -781,7 +811,17 @@ class _MyHomePageState extends State<MyHomePage> {
                                     isActive: false,
                                     onTap: _addTextBox,
                                   ),
+                                )..insert(
+                                  8,
+                                  DefToolItem(
+                                    icon: Icons.picture_as_pdf,
+                                    isActive:false,
+                                    onTap:_exportToPdf,
+
+                                    
+                                    )
                                 );
+                      
 
                           },
                         ),
