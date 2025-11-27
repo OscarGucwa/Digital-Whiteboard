@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_digital_whiteboard/connectable.dart';
 import 'package:flutter_digital_whiteboard/box_node.dart'; // Using BoxNode to test the registry
