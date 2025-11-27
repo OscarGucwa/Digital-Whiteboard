@@ -1,0 +1,28 @@
+Code Structure to be Tested
+Class: Triangle
+
+Method: drawing(Offset nowPoint)
+
+File: triangle.dart
+
+Fields & Return Objects
+Fields Used:
+
+startPoint (Where the user clicked).
+
+nowPoint (Where the user dragged to).
+
+Return Object (State Change):
+
+Returns: This method is void, but it updates the public properties A, B, and C.
+
+Validation: We will treat the resulting state of the Triangle instance as the return object. We will verify that point A is correctly centered horizontally between startPoint and nowPoint.
+
+Test Scenarios
+Vertex Calculation: Simulate a drag from (0,0) to (100,100).
+
+Expect A (Top Vertex) to be at (50, 0).
+
+Expect B (Bottom-Left) to be at (0, 100).
+
+Expect C (Bottom-Right) to be at (100, 100).
