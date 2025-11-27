@@ -1,0 +1,8 @@
+Ellipse Node Test:
+- EllipseNode generates correct anchor points : TRUE
+
+Color Change Test:
+- Color Turns Blue from Red : TRUE
+
+Simple Line Test:
+- Line goes from 0,0 to 100,100 : TRUE

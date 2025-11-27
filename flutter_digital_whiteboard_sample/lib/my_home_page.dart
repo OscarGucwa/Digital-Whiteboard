@@ -100,7 +100,7 @@ class _MyHomePageState extends State<MyHomePage> {
   final TransformationController _transformationController =
       TransformationController();    
 
-  // Current alpha value assigned to color
+  // Current values assigned to color
   double _colorOpacity = 1;
   double _colorRed = 1;
   double _colorGreen = 0.3215686;
