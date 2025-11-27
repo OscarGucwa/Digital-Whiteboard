@@ -94,6 +94,8 @@ class _MyHomePageState extends State<MyHomePage> {
 
   int? _selectedTextBoxId;
 
+  static const IconData highlighterIcon = IconData(0xf364, fontFamily: 'MaterialSymbolsOutlined');
+
   // Handels 4x4 pan/zoom
   final TransformationController _transformationController =
       TransformationController();    
