@@ -1,19 +1,19 @@
-﻿{"protocolVersion":"0.1.1","runnerVersion":"1.26.2","pid":2836,"type":"start","time":0}
+﻿{"protocolVersion":"0.1.1","runnerVersion":"1.26.2","pid":1028,"type":"start","time":0}
 {"suite":{"id":0,"platform":"vm","path":"C:/Users/mason/Desktop/School/Software Engineering/digitalwhiteboard/flutter_digital_whiteboard_sample/test/login_test.dart"},"type":"suite","time":0}
 {"test":{"id":1,"name":"loading C:/Users/mason/Desktop/School/Software Engineering/digitalwhiteboard/flutter_digital_whiteboard_sample/test/login_test.dart","suiteID":0,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":1}
-{"count":1,"time":6,"type":"allSuites"}
+{"count":1,"time":5,"type":"allSuites"}
 
 [{"event":"test.startedProcess","params":{"vmServiceUri":null}}]
-{"testID":1,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":2358}
-{"group":{"id":2,"suiteID":0,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":3,"line":null,"column":null,"url":null},"type":"group","time":2362}
-{"test":{"id":3,"name":"(setUpAll)","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":80,"column":3,"url":"file:///C:/Users/mason/Desktop/School/Software%20Engineering/digitalwhiteboard/flutter_digital_whiteboard_sample/test/login_test.dart"},"type":"testStart","time":2363}
-{"testID":3,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":2401}
-{"test":{"id":4,"name":"successful sign-in sets isLoggedIn true and clears loading","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":92,"column":3,"url":"file:///C:/Users/mason/Desktop/School/Software%20Engineering/digitalwhiteboard/flutter_digital_whiteboard_sample/test/login_test.dart"},"type":"testStart","time":2402}
-{"testID":4,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2448}
-{"test":{"id":5,"name":"FirebaseAuthException sets error message and clears loading","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":130,"column":3,"url":"file:///C:/Users/mason/Desktop/School/Software%20Engineering/digitalwhiteboard/flutter_digital_whiteboard_sample/test/login_test.dart"},"type":"testStart","time":2448}
-{"testID":5,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2455}
-{"test":{"id":6,"name":"unverified existing user -> sendEmailVerification and signOut called, loading cleared","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":158,"column":3,"url":"file:///C:/Users/mason/Desktop/School/Software%20Engineering/digitalwhiteboard/flutter_digital_whiteboard_sample/test/login_test.dart"},"type":"testStart","time":2456}
-{"testID":6,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2466}
-{"test":{"id":7,"name":"(tearDownAll)","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":2467}
-{"testID":7,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":2471}
-{"success":true,"type":"done","time":2535}
+{"testID":1,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":2272}
+{"group":{"id":2,"suiteID":0,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":3,"line":null,"column":null,"url":null},"type":"group","time":2275}
+{"test":{"id":3,"name":"(setUpAll)","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":80,"column":3,"url":"file:///C:/Users/mason/Desktop/School/Software%20Engineering/digitalwhiteboard/flutter_digital_whiteboard_sample/test/login_test.dart"},"type":"testStart","time":2277}
+{"testID":3,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":2307}
+{"test":{"id":4,"name":"successful sign-in sets isLoggedIn true and clears loading","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":92,"column":3,"url":"file:///C:/Users/mason/Desktop/School/Software%20Engineering/digitalwhiteboard/flutter_digital_whiteboard_sample/test/login_test.dart"},"type":"testStart","time":2308}
+{"testID":4,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2341}
+{"test":{"id":5,"name":"FirebaseAuthException sets error message and clears loading","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":130,"column":3,"url":"file:///C:/Users/mason/Desktop/School/Software%20Engineering/digitalwhiteboard/flutter_digital_whiteboard_sample/test/login_test.dart"},"type":"testStart","time":2341}
+{"testID":5,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2346}
+{"test":{"id":6,"name":"unverified existing user -> sendEmailVerification and signOut called, loading cleared","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":158,"column":3,"url":"file:///C:/Users/mason/Desktop/School/Software%20Engineering/digitalwhiteboard/flutter_digital_whiteboard_sample/test/login_test.dart"},"type":"testStart","time":2346}
+{"testID":6,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2354}
+{"test":{"id":7,"name":"(tearDownAll)","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":2354}
+{"testID":7,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":2358}
+{"success":true,"type":"done","time":2390}
