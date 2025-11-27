@@ -8,10 +8,10 @@ Test 1 - Sticky Note Serialization
 
     Inputs:
     id = 1
-    position = Offset(60, 120)
-    size = Size(220, 160)
-    color = amber
-    text = "Hello world"
+    position = Offset(50, 100)
+    size = Size(200, 150)
+    color = Colors.amber
+    text = "Hello!"
     selected = false
 
     Expected:
