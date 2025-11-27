@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_digital_whiteboard/sticky_note.dart';
+import '../lib/sticky_note.dart';
 
 void main() {
   test('StickyNote toMap / fromMap round trip works', () {
