@@ -1,0 +1,1 @@
+I'm planning to use the ellipse node, the color change feature, and the simple line tool for unit testing, because those are the ones I am most familiar with.
