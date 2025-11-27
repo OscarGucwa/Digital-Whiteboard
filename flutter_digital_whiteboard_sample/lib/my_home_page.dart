@@ -823,9 +823,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
                                     
                                     )
-                                );
-                      
-
+                                )
                               ..insert(
                                 9,
                                 DefToolItem(
@@ -836,7 +834,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                   }
                                 ),
                               );
-
+                            
                           },
                         ),
 
