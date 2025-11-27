@@ -1,40 +1,43 @@
-// pdf_exporter.dart
-
-import 'package:pdf/widgets.dart' as pw;
-import 'package:pdf/pdf.dart';
 import 'dart:typed_data';
-
-
-// CONDITIONAL IMPORT HERE (Step 3)
-import 'web_download.dart'
-
-    if (dart.library.io) 'web_download_stub.dart';
+import 'dart:html' as html;
+import 'package:pdf/widgets.dart' as pw;
 
 class PdfExporter {
   static Future<void> exportWhiteboardPdf({
     required Uint8List pngBytes,
     String filename = 'whiteboard.pdf',
   }) async {
-    final doc = pw.Document();
 
-    final pdfImage = pw.MemoryImage(pngBytes);
+    final pdf = pw.Document();
 
-    doc.addPage(
+    pdf.addPage(
       pw.Page(
-        pageFormat: PdfPageFormat.a4,
-        build: (pw.Context ctx) {
+        build: (pw.Context context) {
           return pw.Center(
-            child: pw.FittedBox(
-              child: pw.Image(pdfImage),
+            child: pw.Image(
+              pw.MemoryImage(pngBytes),
             ),
           );
         },
       ),
     );
 
-    final pdfBytes = await doc.save();
+    final pdfBytes = await pdf.save();
 
-    // This call works on web, and safely fails on non-web.
-    downloadBytesWeb(pdfBytes, filename);
+    _downloadBytesWeb(pdfBytes, filename);
+  }
+
+  // ------------------------------
+  // Web download helper
+  // ------------------------------
+  static void _downloadBytesWeb(Uint8List bytes, String filename) {
+    final blob = html.Blob([bytes], 'application/pdf');
+    final url = html.Url.createObjectUrlFromBlob(blob);
+
+    final anchor = html.AnchorElement(href: url)
+      ..download = filename
+      ..click();
+
+    html.Url.revokeObjectUrl(url);
   }
 }
