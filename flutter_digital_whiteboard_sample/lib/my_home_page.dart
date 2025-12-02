@@ -106,6 +106,9 @@ class _MyHomePageState extends State<MyHomePage> {
   double _colorGreen = 0.3215686;
   double _colorBlue = 0.3215686;
 
+  // List to keep track of undos
+  List<Map<String, dynamic>> _undone = List.empty();
+
   //for exporting to pdf
   Future<void> _exportToPdf() async {
   // Capture the whiteboard image
@@ -196,6 +199,11 @@ class _MyHomePageState extends State<MyHomePage> {
     try {
       // Extract current list of strokes/shapes as JSON objects
       final list = _drawingController.getJsonList();
+      _undone.clear();
+      for (int v = list.length - 1; v >= _drawingController.currentIndex; v--) {
+        _undone.insert(0, list[v]);
+        list.removeAt(v);
+      }
       final notes = _notes.map((n) => n.toMap()).toList();
       final zoom = _currentScale;
       final pan = _currentPan;
@@ -306,6 +314,12 @@ class _MyHomePageState extends State<MyHomePage> {
       // Custom shape
       case 'Triangle':
         return Triangle.fromJson(data);
+      case 'BoxNode':
+        return BoxNode.fromJson(data);
+      case 'EllipseNode':
+        return EllipseNode.fromJson(data);
+      case 'ArrowLine':
+        return ArrowLine.fromJson(data);
 
       // Custom image content
       case 'ImageContent':
@@ -450,9 +464,16 @@ class _MyHomePageState extends State<MyHomePage> {
         final c = await _contentFromJson(m);
         if (c != null) contents.add(c);
       }
+      for (int v = 0; v < _undone.length; v++) {
+        final c = await _contentFromJson(_undone[v]);
+        if (c != null) contents.add(c);
+      }
       _drawingController
         ..clear()
         ..addContents(contents);
+      for (int v = 0; v < _undone.length; v++) {
+        _drawingController.undo();
+      }
     } else {
       _drawingController.clear();
     }
