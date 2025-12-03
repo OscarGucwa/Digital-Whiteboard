@@ -307,6 +307,19 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 
 #### Julia Macron
 
+### What Might Be Impeding Us from Performing Better?
+
+### What Can I do to Improve?
+#### Oscar Gucwa
+
+#### Angelica Barrientos
+
+#### Mason Meinscher
+
+#### Megan Botha
+
+#### Julia Macron
+
 ### Description of how AI assisted the team during Sprint 2
 
 ### What AI was especially good at
@@ -325,19 +338,19 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 #### Angelica Barrientos
 
 #### Mason Meinscher
-**KAN-39 Shape Library $ Data Model**
+**KAN-39 Shape Library & Data Model**  
 [Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-39-shape-library-data-model-rect-cir) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-39-shape-library-data-model-rect-cir) | [Pull Request](https://bitbucket.org/%7B296e5f6e-ede3-4ce5-ab0f-68a0f798d112%7D/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/pull-requests/32)
 
-**KAN-69 Restore web/**
+**KAN-69 Restore web/**  
 [Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/hotfix/KAN-69-hotfix-restore-web-for-building) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/hotfix%2FKAN-69-hotfix-restore-web-for-building)
 
-**KAN-26 Collaboration & Sync**
+**KAN-26 Collaboration & Sync**  
 [Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-26-collaboration-sync-websockets-ope) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-26-collaboration-sync-websockets-ope) | [Pull Request](https://bitbucket.org/%7B296e5f6e-ede3-4ce5-ab0f-68a0f798d112%7D/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/pull-requests/37)
 
-**KAN-76 Login Unit Tests**
+**KAN-76 Login Unit Tests**  
 [Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/KAN-76-planning-and-executing-unit-tests) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/KAN-76-planning-and-executing-unit-tests)
 
-**KAN-65 Add Brushes**
+**KAN-65 Add Brushes**  
 [Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-65-add-more-types-of-brushes) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-65-add-more-types-of-brushes) | [Pull Request](https://bitbucket.org/%7B296e5f6e-ede3-4ce5-ab0f-68a0f798d112%7D/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/pull-requests/40)
 
 #### Megan Botha
