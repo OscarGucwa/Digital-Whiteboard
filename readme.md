@@ -295,7 +295,7 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 - Unit testing
 
 # Sprint 3
-## [Retrospective](https://docs.google.com/presentation/d/1u6fGPLnhX_cRp_3pJXStTMvhonjwtugDZ6Le_V2JFJ4/edit?slide=id.g3ad56b4acf4_0_5#slide=id.g3ad56b4acf4_0_5)
+## [Retrospective](https://docs.google.com/presentation/d/1u6fGPLnhX_cRp_3pJXStTMvhonjwtugDZ6Le_V2JFJ4/edit?usp=sharing)
 ## Contributions
 #### Oscar Gucwa
 **KAN-57 Backend for Forgot my Password Feature** 
