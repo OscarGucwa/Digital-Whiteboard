@@ -363,3 +363,4 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 #### Julia Macron
 
 ## Reports
+![burnup3](./images/Sprint3Burnup.png)
