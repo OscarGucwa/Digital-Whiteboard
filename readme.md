@@ -1,4 +1,4 @@
-# DIGITAL WHITEBOARD
+﻿# DIGITAL WHITEBOARD
 ![Icon](images/icon.png)
 > We are creating a digital whiteboard that allows a user to collaborate with others 
   and use various fonts, colors and tools on the whiteboard.
@@ -340,7 +340,24 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 
 ## Contributions
 #### Oscar Gucwa
-
+**KAN-57 Backend for Forgot my Password Feature** 
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/12279e58209a0e907f9275e7101f583afce0dee5/?at=feature%2FKAN-57-backend-for-forgot-my-password-fe) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-57-backend-for-forgot-my-password-fe) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/33)
+**KAN-32 Back arrow on the reset login screen**  
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/2e0e3b2ddcd51c3db148754744fed248853dc580/?at=feature%2FKAN-32-back-arrow-on-the-reset-login-scr) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-32-back-arrow-on-the-reset-login-scr) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/38)
+**KAN-58 Hook up OAuth to firebase to allow users to login with other services (Real PR)**  
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/b1d7417b033525e268b0dc4cc62f77b7a8829ead/?at=feature%2FKAN-58-hook-up-oauth-to-firebase-to-allo) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-58-hook-up-oauth-to-firebase-to-allo) | [Pull Request](https://bitbucket.org/%7B296e5f6e-ede3-4ce5-ab0f-68a0f798d112%7D/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/pull-requests/39)
+**KAN-72 Unit test for arrow connection**  
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/e6ac072e2dd69ab09ffa176618520b0ff405f84c/?at=feature%2FKAN-72-unit-test-for-arrow-connection) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-72-unit-test-for-arrow-connection) | [Pull Request](https://bitbucket.org/%7B296e5f6e-ede3-4ce5-ab0f-68a0f798d112%7D/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/pull-requests/42)
+**KAN-73 Unit test for triangle class**  
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/cf2a72b1e0ba2cbca585e4288c069f2ce5094b50/?at=feature%2FKAN-73-unit-test-for-triangle-class) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-73-unit-test-for-triangle-class) | [Pull Request](https://bitbucket.org/%7B296e5f6e-ede3-4ce5-ab0f-68a0f798d112%7D/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/pull-requests/44)
+**KAN-74 Unit test for connection anchor points on shapes**  
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/50ac5537a58bd226df5c7c0efee376f0b5a58335/?at=feature%2FKAN-74-unit-test-for-connection-anchor-p) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-74-unit-test-for-connection-anchor-p) | [Pull Request](https://bitbucket.org/%7B296e5f6e-ede3-4ce5-ab0f-68a0f798d112%7D/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/pull-requests/43)
+**KAN-79 testing plan for anchor points unit test**  
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/244014b12332f3d68c9d2846e315509fa0d29298/?at=feature%2FKAN-79-testing-plan-for-anchor-points-un) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-79-testing-plan-for-anchor-points-un) | [Pull Request](https://bitbucket.org/%7B296e5f6e-ede3-4ce5-ab0f-68a0f798d112%7D/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/pull-requests/49)
+**KAN-78 testing plan for triangle unit test**  
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/b6bcc3b700cafb308dffb5ef089e3853035b29da/?at=feature%2FKAN-78-testing-plan-for-triangle-unit-te) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-78-testing-plan-for-triangle-unit-te) | [Pull Request](https://bitbucket.org/%7B296e5f6e-ede3-4ce5-ab0f-68a0f798d112%7D/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/pull-requests/48)
+**KAN-77 testing plan for arrow connection**  
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/2049214258df7dc3c2c63d97e1e2a19a8be3411c/?at=feature%2FKAN-77-testing-plan-for-arrow-connection) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-77-testing-plan-for-arrow-connection) | [Pull Request](https://bitbucket.org/%7B296e5f6e-ede3-4ce5-ab0f-68a0f798d112%7D/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/pull-requests/50)
 #### Angelica Barrientos
 
 #### Mason Meinscher
@@ -360,21 +377,6 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 [Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-65-add-more-types-of-brushes) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-65-add-more-types-of-brushes) | [Pull Request](https://bitbucket.org/%7B296e5f6e-ede3-4ce5-ab0f-68a0f798d112%7D/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/pull-requests/40)
 
 #### Megan Botha
-**KAN-68 File Management**
-
-[Branch](https://bitbucket.org/cs3398-callisto-f25/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/branch/KAN-68-file-management)|[Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/KAN-68-file-management)|[Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/31)
-
-**KAN-27 Unit & Integration Testing**
-
-[Branch](https://bitbucket.org/cs3398-callisto-f25/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/branch/KAN-27-stickynote-unit-testing)|[Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/KAN-27-stickynote-unit-testing)[Pull Request](https://bitbucket.org/%7B296e5f6e-ede3-4ce5-ab0f-68a0f798d112%7D/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/pull-requests/45)
-
-**KAN-71 Testing Plan Task for Test Features**
-
-[Branch](https://bitbucket.org/cs3398-callisto-f25/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/branch/KAN-71-testing-plan-task)|[Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/KAN-71-testing-plan-task)|[Pull Request](https://bitbucket.org/%7B296e5f6e-ede3-4ce5-ab0f-68a0f798d112%7D/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/pull-requests/45)
-
-**KAN-31 LaTex Equations**
-
-[Branch](https://bitbucket.org/cs3398-callisto-f25/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/branch/feature/KAN-31-latex-equations)|[Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-31-latex-equations)
 
 #### Julia Macron
 
