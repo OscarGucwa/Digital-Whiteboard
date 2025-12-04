@@ -351,6 +351,17 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 [Branch](https://bitbucket.org/cs3398-callisto-f25/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/branch/feature/KAN-31-latex-equations)|[Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-31-latex-equations)
 
 #### Julia Macron
+**KAN-75 Unit Tests**
+
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/KAN-75-unit-tests) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/KAN-75-unit-tests) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/51)
+
+**KAN-70 Fix "Latency" Issues**
+
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/bugfix/KAN-70-fix-latency-issues) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/bugfix%2FKAN-70-fix-latency-issues) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/52)
+
+**KAN-6 Recent Colors & Palettes**
+
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-6-recent-colors-and-palettes) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-6-recent-colors-and-palettes) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/54)
 
 ## Reports
 ![burnup3](./images/Sprint3Burnup.png)
