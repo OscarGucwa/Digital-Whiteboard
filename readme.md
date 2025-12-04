@@ -295,49 +295,7 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 - Unit testing
 
 # Sprint 3
-## Retrospective
-### What Went Well, or Maybe Not?
-#### Oscar Gucwa
-
-#### Angelica Barrientos
-
-#### Mason Meinscher
- - Unlike the last 2 sprints, I was blocked on a couple of my tasks
-#### Megan Botha
-
-#### Julia Macron
-
-### What Might Be Impeding Us from Performing Better?
-
-### What Can I do to Improve?
-#### Oscar Gucwa
-
-#### Angelica Barrientos
-
-#### Mason Meinscher
- - Check in with my teammates to see if I can help them complete a task
-#### Megan Botha
-
-#### Julia Macron
-
-### Description of how AI assisted the team during Sprint 2
-
-### What AI was especially good at
- - Working out dependencies (what package do i need for this?)
-    - The icon I want does not exist in any included packages -> add font file in assets/, make it a dependency
- - Generating ideas/insights
-    - How do I get arrows to snap to a shape for diagrams? -> check a registry containing each shape and their anchor points
- -
-### What needed to be done to get good results with AI, or if it was decided to avoid AI assistance entirely
- -   
- -  
- -  
-### What was good about the rebasing only process?
- -  
-### What was problematic and how could it be improved?
- -  
-### How well did rebasing with squashing improve or worsen your ability to understand what your team's understanding of the state of the commits, branches and workflow?
-
+## [Retrospective](https://docs.google.com/presentation/d/1u6fGPLnhX_cRp_3pJXStTMvhonjwtugDZ6Le_V2JFJ4/edit?slide=id.g3ad56b4acf4_0_5#slide=id.g3ad56b4acf4_0_5)
 ## Contributions
 #### Oscar Gucwa
 **KAN-57 Backend for Forgot my Password Feature** 
