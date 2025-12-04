@@ -324,8 +324,9 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 
 ### What AI was especially good at
  - Working out dependencies (what package do i need for this?)
-   - The icon I want does not exist in any included packages -> add font file in assets/, make it a dependency
- - 
+    - The icon I want does not exist in any included packages -> add font file in assets/, make it a dependency
+ - Generating ideas/insights
+    - How do I get arrows to snap to a shape for diagrams? -> check a registry containing each shape and their anchor points
  -
 ### What needed to be done to get good results with AI, or if it was decided to avoid AI assistance entirely
  - 
