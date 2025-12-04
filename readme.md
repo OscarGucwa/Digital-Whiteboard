@@ -317,9 +317,9 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 **KAN-77 testing plan for arrow connection**  
 [Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/src/2049214258df7dc3c2c63d97e1e2a19a8be3411c/?at=feature%2FKAN-77-testing-plan-for-arrow-connection) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-77-testing-plan-for-arrow-connection) | [Pull Request](https://bitbucket.org/%7B296e5f6e-ede3-4ce5-ab0f-68a0f798d112%7D/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/pull-requests/50)  
 #### Angelica Barrientos
-**KAN-8 textboxes**
-[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-8-textboxes) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-8-textboxes) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/35)
-**KAN-7 Convert-to-pdf**
+**KAN-8 textboxes**  
+[Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-8-textboxes) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-8-textboxes) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/35)  
+**KAN-7 Convert-to-pdf**  
 [Branch](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/branch/feature/KAN-7-convert-to-pdf) | [Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-7-convert-to-pdf) | [Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/41)
 #### Mason Meinscher
 **KAN-39 Shape Library & Data Model**  
