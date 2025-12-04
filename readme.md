@@ -302,7 +302,7 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 #### Angelica Barrientos
 
 #### Mason Meinscher
-
+ 
 #### Megan Botha
 
 #### Julia Macron
@@ -323,13 +323,18 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 ### Description of how AI assisted the team during Sprint 2
 
 ### What AI was especially good at
-
+ - Working out dependencies (what package do i need for this?)
+   - The icon I want does not exist in any included packages -> add font file in assets/, make it a dependency
+ - 
+ -
 ### What needed to be done to get good results with AI, or if it was decided to avoid AI assistance entirely
-
+ - 
+ - 
+ -
 ### What was good about the rebasing only process?
-
+ - 
 ### What was problematic and how could it be improved?
-
+ - 
 ### How well did rebasing with squashing improve or worsen your ability to understand what your team's understanding of the state of the commits, branches and workflow?
 
 ## Contributions
