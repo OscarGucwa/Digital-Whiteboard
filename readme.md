@@ -302,7 +302,7 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 #### Angelica Barrientos
 
 #### Mason Meinscher
- 
+ - Unlike the last 2 sprints, I was blocked on a couple of my tasks
 #### Megan Botha
 
 #### Julia Macron
@@ -315,7 +315,7 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 #### Angelica Barrientos
 
 #### Mason Meinscher
-
+ - Check in with my teammates to see if I can help them complete a task
 #### Megan Botha
 
 #### Julia Macron
@@ -329,13 +329,13 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
     - How do I get arrows to snap to a shape for diagrams? -> check a registry containing each shape and their anchor points
  -
 ### What needed to be done to get good results with AI, or if it was decided to avoid AI assistance entirely
- - 
- - 
- -
+ -   
+ -  
+ -  
 ### What was good about the rebasing only process?
- - 
+ -  
 ### What was problematic and how could it be improved?
- - 
+ -  
 ### How well did rebasing with squashing improve or worsen your ability to understand what your team's understanding of the state of the commits, branches and workflow?
 
 ## Contributions
