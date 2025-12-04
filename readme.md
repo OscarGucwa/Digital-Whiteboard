@@ -361,12 +361,19 @@ Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
 
 #### Megan Botha
 **KAN-68 File Management**
+
 [Branch](https://bitbucket.org/cs3398-callisto-f25/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/branch/KAN-68-file-management)|[Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/KAN-68-file-management)|[Pull Request](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/pull-requests/31)
+
 **KAN-27 Unit & Integration Testing**
+
 [Branch](https://bitbucket.org/cs3398-callisto-f25/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/branch/KAN-27-stickynote-unit-testing)|[Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/KAN-27-stickynote-unit-testing)[Pull Request](https://bitbucket.org/%7B296e5f6e-ede3-4ce5-ab0f-68a0f798d112%7D/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/pull-requests/45)
+
 **KAN-71 Testing Plan Task for Test Features**
+
 [Branch](https://bitbucket.org/cs3398-callisto-f25/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/branch/KAN-71-testing-plan-task)|[Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/KAN-71-testing-plan-task)|[Pull Request](https://bitbucket.org/%7B296e5f6e-ede3-4ce5-ab0f-68a0f798d112%7D/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/pull-requests/45)
+
 **KAN-31 LaTex Equations**
+
 [Branch](https://bitbucket.org/cs3398-callisto-f25/%7B5991e0e1-9a2d-4fbb-bc97-0fa74a5d0d6a%7D/branch/feature/KAN-31-latex-equations)|[Commits](https://bitbucket.org/cs3398-callisto-f25/digitalwhiteboard/commits/branch/feature%2FKAN-31-latex-equations)
 
 #### Julia Macron
